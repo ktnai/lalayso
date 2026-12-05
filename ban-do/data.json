@@ -11,8 +11,7 @@
       "status": "reference",
       "source": "https://mapcarta.com/29647158",
       "description": "Điểm định danh địa lý trên dữ liệu mở, không phải tọa độ trụ sở và không đại diện cho ranh giới hành chính.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "gate",
@@ -25,7 +24,12 @@
       "source": "https://mapcarta.com/N2944284076",
       "description": "Điểm cửa khẩu theo OpenStreetMap; cần xác minh điểm đến phục vụ người dân trước khi công bố chính thức.",
       "contact": "",
-      "photo": "assets/cuakhau.webp"
+      "photos": [
+        {
+          "src": "assets/cuakhau.webp",
+          "caption": "Cửa khẩu quốc tế La Lay"
+        }
+      ]
     },
     {
       "id": "health-old",
@@ -37,8 +41,7 @@
       "status": "pending",
       "source": "https://mapcarta.com/W1226537481",
       "description": "Theo OpenStreetMap, vị trí này nằm ngoài ranh giới xã La Lay (khu vực Tà Rụt). Cần xác nhận tên, đơn vị quản lý và vị trí trước khi hiển thị.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "ubnd",
@@ -51,7 +54,12 @@
       "source": "https://lalay.quangtri.gov.vn/chi-tiet-tin/-/view-article/1/1651566410505/1765783992393",
       "description": "Trung tâm hành chính xã theo trang thông tin điện tử. Chưa có tọa độ thực địa đã xác minh.",
       "contact": "",
-      "photo": "assets/ubnd.webp"
+      "photos": [
+        {
+          "src": "assets/ubnd.webp",
+          "caption": "Trụ sở HĐND – UBND xã La Lay"
+        }
+      ]
     },
     {
       "id": "public",
@@ -63,8 +71,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục cần xác nhận địa chỉ, tọa độ và thông tin liên hệ công khai.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "station",
@@ -76,8 +83,7 @@
       "status": "pending",
       "source": "",
       "description": "Cần xác nhận tên, địa chỉ, tọa độ và các điểm trực thuộc.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "village0",
@@ -89,8 +95,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần đối chiếu danh sách thôn hiện hành và xác minh điểm đại diện.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "culture0",
@@ -102,8 +107,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục khảo sát; cần xác nhận cơ sở, tên và vị trí.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "digital0",
@@ -115,8 +119,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến; cần xác nhận địa điểm phục vụ và lịch hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "village1",
@@ -128,8 +131,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần đối chiếu danh sách thôn hiện hành và xác minh điểm đại diện.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "culture1",
@@ -141,8 +143,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục khảo sát; cần xác nhận cơ sở, tên và vị trí.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "digital1",
@@ -154,8 +155,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến; cần xác nhận địa điểm phục vụ và lịch hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "village2",
@@ -167,8 +167,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần đối chiếu danh sách thôn hiện hành và xác minh điểm đại diện.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "culture2",
@@ -180,8 +179,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục khảo sát; cần xác nhận cơ sở, tên và vị trí.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "digital2",
@@ -193,8 +191,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến; cần xác nhận địa điểm phục vụ và lịch hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "village3",
@@ -206,8 +203,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần đối chiếu danh sách thôn hiện hành và xác minh điểm đại diện.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "culture3",
@@ -219,8 +215,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục khảo sát; cần xác nhận cơ sở, tên và vị trí.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "digital3",
@@ -232,8 +227,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến; cần xác nhận địa điểm phục vụ và lịch hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "village4",
@@ -245,8 +239,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần đối chiếu danh sách thôn hiện hành và xác minh điểm đại diện.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "culture4",
@@ -258,8 +251,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục khảo sát; cần xác nhận cơ sở, tên và vị trí.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "digital4",
@@ -271,8 +263,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến; cần xác nhận địa điểm phục vụ và lịch hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "school0",
@@ -284,8 +275,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần rà soát tên trường, điểm trường và tọa độ hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "school1",
@@ -297,8 +287,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần rà soát tên trường, điểm trường và tọa độ hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "school2",
@@ -310,8 +299,7 @@
       "status": "pending",
       "source": "",
       "description": "Danh mục dự kiến theo thông tin công tác; cần rà soát tên trường, điểm trường và tọa độ hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "market",
@@ -323,8 +311,7 @@
       "status": "pending",
       "source": "https://lalay.quangtri.gov.vn/chi-tiet-tin/-/view-article/1/1651566455970/1710144596978",
       "description": "Có đề cập chợ Ty Nê trong thông tin năm 2024; cần kiểm tra tình trạng hoạt động hiện tại.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-abung",
@@ -336,8 +323,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536972",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-arongtren",
@@ -349,8 +335,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536968",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-adeng",
@@ -362,8 +347,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536970",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-pire1",
@@ -375,8 +359,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536965",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-pire2",
@@ -388,8 +371,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111520158",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-langhang",
@@ -401,8 +383,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/4200121935",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-nhanghi",
@@ -414,8 +395,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/4733685081",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-xd-anphu2",
@@ -427,8 +407,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/5235752828",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-xd-2",
@@ -440,8 +419,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/7125775885",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-thac",
@@ -453,8 +431,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/14141323802",
       "description": "Theo OpenStreetMap; cần xác minh tại thực địa.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     },
     {
       "id": "osm-cacut",
@@ -466,8 +443,7 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/1336472910",
       "description": "Theo OpenStreetMap; cần xác minh tại thực địa. Đỉnh núi nằm trên ranh giới phía Bắc của xã.",
-      "contact": "",
-      "photo": ""
+      "contact": ""
     }
   ],
   "boundary": {
@@ -1114,5 +1090,5 @@
     ]
   },
   "boundarySource": "OpenStreetMap, relation 19411543 – ranh giới tham khảo, không có giá trị pháp lý",
-  "updated": "2026-12-06"
+  "updated": "2026-12-06b"
 }
