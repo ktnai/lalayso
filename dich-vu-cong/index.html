@@ -70,6 +70,11 @@ table.st{width:100%;border-collapse:collapse;font-size:15px}table.st th,table.st
 .bar{height:8px;background:#e3e9ed;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
 details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}details.faq summary{font-weight:700;cursor:pointer}
 footer{background:#0c2b3f;color:#d8e6ef;padding:26px 0;font-size:14.5px;margin-top:30px}footer a{color:#fff}
+.tt-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}@media (max-width:900px){.tt-layout{grid-template-columns:1fr}}
+table.tt td{vertical-align:top;padding:10px 8px}table.tt thead th{background:var(--soft);font-size:14px}.ttlink{font-weight:600;text-decoration:none;color:var(--ink)}.ttlink:hover{color:var(--brand);text-decoration:underline}
+.pager{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}.pager a{padding:5px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.pager a[aria-current="page"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.lvlist{list-style:none;margin:0;padding:0;font-size:15px}.lvlist a{display:flex;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--ink)}.lvlist a:hover,.lvlist a[aria-current]{color:var(--brand);font-weight:600}.lvlist span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:16px}.tabs a{padding:10px 16px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:#e9eef1;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}.tabs a[aria-selected="true"]{background:var(--surface);color:var(--brand)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16232b;color:#fff;padding:10px 18px;border-radius:10px;z-index:30}.toast[hidden]{display:none}
 .print-only{display:none}
 @media print{body{background:#fff}.top,.thonbar,footer,.noprint{display:none!important}body.pp main .wrap>*:not(.poster){display:none!important}body.pp .poster{display:block!important}}
@@ -112,22 +117,59 @@ const CFG={
     {ten:"Thôn 5",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""}
   ]
 };
-/* Danh mục thủ tục ưu tiên (tham khảo, chờ Trung tâm PVHCC xã rà soát theo danh mục TTHC được công bố).
-   Khi đã rà soát: điền noiNop, hoSo[], thoiHan, phi, luuY[], đặt duyet:true, ngayDuyet:"dd/mm/yyyy". */
-const TTHC=[
- {id:"khai-sinh",ten:"Đăng ký khai sinh",lv:"Hộ tịch",tu:"sinh con giấy khai sinh em bé trẻ"},
- {id:"lien-thong-khai-sinh",ten:"Liên thông: Đăng ký khai sinh - Đăng ký thường trú - Cấp thẻ BHYT cho trẻ dưới 6 tuổi",lv:"Liên thông",tu:"sinh con thường trú bảo hiểm y tế trẻ em"},
- {id:"khai-tu",ten:"Đăng ký khai tử",lv:"Hộ tịch",tu:"mất qua đời chết"},
- {id:"lien-thong-khai-tu",ten:"Liên thông: Đăng ký khai tử - Xóa đăng ký thường trú - Hưởng chế độ tử tuất, hỗ trợ chi phí mai táng",lv:"Liên thông",tu:"mất qua đời mai táng tử tuất"},
- {id:"ket-hon",ten:"Đăng ký kết hôn",lv:"Hộ tịch",tu:"cưới vợ chồng hôn nhân"},
- {id:"tinh-trang-hon-nhan",ten:"Cấp Giấy xác nhận tình trạng hôn nhân",lv:"Hộ tịch",tu:"độc thân xác nhận hôn nhân"},
- {id:"trich-luc",ten:"Cấp bản sao trích lục hộ tịch",lv:"Hộ tịch",tu:"bản sao giấy khai sinh trích lục"},
- {id:"chung-thuc-ban-sao",ten:"Chứng thực bản sao từ bản chính",lv:"Chứng thực",tu:"công chứng photo sao y"},
- {id:"chung-thuc-chu-ky",ten:"Chứng thực chữ ký trong giấy tờ, văn bản",lv:"Chứng thực",tu:"chữ ký xác nhận"},
- {id:"thuong-tru",ten:"Đăng ký thường trú",lv:"Cư trú",tu:"nhập hộ khẩu chuyển hộ khẩu cư trú"},
- {id:"ho-kinh-doanh",ten:"Đăng ký thành lập hộ kinh doanh",lv:"Kinh tế",tu:"buôn bán quán kinh doanh"},
- {id:"tro-cap-xa-hoi",ten:"Thực hiện, điều chỉnh, thôi hưởng trợ cấp xã hội hằng tháng",lv:"Bảo trợ xã hội",tu:"người già khuyết tật trợ cấp hộ nghèo"}
-].map(t=>Object.assign({noiNop:"",hoSo:[],thoiHan:"",phi:"",luuY:[],duyet:false,ngayDuyet:""},t));
+/* Danh mục thủ tục hành chính cấp xã (THAM KHẢO).
+   Tên thủ tục tổng hợp theo danh mục thủ tục cấp xã đang công khai (tham chiếu bố cục tra cứu của tthc.hue.gov.vn),
+   đã lọc theo điều kiện xã miền núi, biên giới La Lay. CHƯA phải danh mục công bố của tỉnh Quảng Trị:
+   Trung tâm PVHCC xã đối chiếu với Quyết định công bố của Chủ tịch UBND tỉnh Quảng Trị rồi điền
+   noiNop, trinhTu[], hoSo[], yeuCau[], thoiHan, phi, mucDo, canCu[], qdCongBo; đặt duyet:true, ngayDuyet. */
+const UU_TIEN=[
+ {id:"khai-sinh",lv:"Hộ tịch",ten:"Đăng ký khai sinh",tu:"sinh con giấy khai sinh em bé trẻ"},
+ {id:"lien-thong-khai-sinh",lv:"Liên thông",ten:"Đăng ký khai sinh, đăng ký thường trú, cấp thẻ bảo hiểm y tế cho trẻ em dưới 6 tuổi",tu:"sinh con thường trú bảo hiểm y tế trẻ em liên thông"},
+ {id:"khai-tu",lv:"Hộ tịch",ten:"Đăng ký khai tử",tu:"mất qua đời chết"},
+ {id:"lien-thong-khai-tu",lv:"Liên thông",ten:"Đăng ký khai tử, xóa đăng ký thường trú, giải quyết mai táng phí, tử tuất",tu:"mất qua đời mai táng tử tuất liên thông"},
+ {id:"ket-hon",lv:"Hộ tịch",ten:"Đăng ký kết hôn",tu:"cưới vợ chồng hôn nhân"},
+ {id:"tinh-trang-hon-nhan",lv:"Hộ tịch",ten:"Cấp Giấy xác nhận tình trạng hôn nhân",tu:"độc thân xác nhận hôn nhân"},
+ {id:"trich-luc",lv:"Hộ tịch",ten:"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",tu:"bản sao giấy khai sinh trích lục"},
+ {id:"chung-thuc-ban-sao",lv:"Chứng thực",ten:"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan, tổ chức có thẩm quyền cấp hoặc chứng nhận",tu:"công chứng photo sao y"},
+ {id:"chung-thuc-chu-ky",lv:"Chứng thực",ten:"Chứng thực chữ ký trong các văn bản (kể cả trường hợp điểm chỉ)",tu:"chữ ký xác nhận điểm chỉ"},
+ {id:"thuong-tru",lv:"Cư trú",ten:"Đăng ký thường trú",tu:"nhập hộ khẩu chuyển hộ khẩu cư trú công an"},
+ {id:"ho-kinh-doanh",lv:"Hộ kinh doanh",ten:"Đăng ký thành lập hộ kinh doanh",tu:"buôn bán quán kinh doanh"},
+ {id:"tro-cap-xa-hoi",lv:"Bảo trợ xã hội",ten:"Thực hiện, điều chỉnh, thôi hưởng trợ cấp xã hội hằng tháng, hỗ trợ kinh phí chăm sóc, nuôi dưỡng hằng tháng",tu:"người già khuyết tật trợ cấp"}
+];
+const DANH_MUC={
+"Hộ tịch":["Đăng ký khai sinh lưu động","Đăng ký kết hôn lưu động","Đăng ký khai tử lưu động","Đăng ký lại khai sinh","Đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân","Đăng ký lại kết hôn","Đăng ký lại khai tử","Đăng ký nhận cha, mẹ, con","Đăng ký khai sinh kết hợp đăng ký nhận cha, mẹ, con","Đăng ký giám hộ","Đăng ký chấm dứt giám hộ","Đăng ký giám sát việc giám hộ","Đăng ký chấm dứt giám sát việc giám hộ","Thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc","Xác nhận thông tin hộ tịch","Đăng ký khai sinh có yếu tố nước ngoài tại khu vực biên giới","Đăng ký kết hôn có yếu tố nước ngoài tại khu vực biên giới","Đăng ký nhận cha, mẹ, con có yếu tố nước ngoài tại khu vực biên giới","Đăng ký khai tử có yếu tố nước ngoài tại khu vực biên giới","Đăng ký khai sinh có yếu tố nước ngoài","Đăng ký kết hôn có yếu tố nước ngoài","Đăng ký khai tử có yếu tố nước ngoài","Đăng ký nhận cha, mẹ, con có yếu tố nước ngoài","Đăng ký khai sinh kết hợp đăng ký nhận cha, mẹ, con có yếu tố nước ngoài","Đăng ký lại khai sinh có yếu tố nước ngoài","Đăng ký lại kết hôn có yếu tố nước ngoài","Đăng ký lại khai tử có yếu tố nước ngoài","Đăng ký khai sinh có yếu tố nước ngoài cho người đã có hồ sơ, giấy tờ cá nhân","Đăng ký giám hộ có yếu tố nước ngoài","Đăng ký chấm dứt giám hộ có yếu tố nước ngoài","Thay đổi, cải chính, bổ sung thông tin hộ tịch, xác định lại dân tộc có yếu tố nước ngoài","Ghi vào Sổ hộ tịch việc kết hôn của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài","Ghi vào Sổ hộ tịch việc ly hôn, hủy việc kết hôn của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài","Ghi vào Sổ hộ tịch việc hộ tịch khác của công dân Việt Nam đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài"],
+"Nuôi con nuôi":["Đăng ký việc nuôi con nuôi trong nước","Đăng ký lại việc nuôi con nuôi trong nước","Cấp giấy xác nhận công dân Việt Nam thường trú ở khu vực biên giới đủ điều kiện nhận trẻ em của nước láng giềng cư trú ở khu vực biên giới làm con nuôi","Giải quyết việc người nước ngoài cư trú ở khu vực biên giới nước láng giềng nhận trẻ em Việt Nam làm con nuôi","Ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài"],
+"Chứng thực":["Cấp bản sao từ sổ gốc","Chứng thực chữ ký người dịch là cộng tác viên dịch thuật của Ủy ban nhân dân cấp xã, tổ chức hành nghề công chứng","Chứng thực chữ ký người dịch không phải là cộng tác viên dịch thuật","Chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở","Chứng thực việc sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch","Sửa lỗi sai sót trong hợp đồng, giao dịch","Cấp bản sao có chứng thực từ bản chính hợp đồng, giao dịch đã được chứng thực","Chứng thực di chúc","Chứng thực văn bản từ chối nhận di sản","Chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở","Chứng thực văn bản khai nhận di sản mà di sản là động sản, quyền sử dụng đất, nhà ở"],
+"Cư trú":["Xác nhận về điều kiện diện tích bình quân nhà ở để đăng ký thường trú vào chỗ ở do thuê, mượn, ở nhờ; nhà ở, đất ở không có tranh chấp"],
+"Bảo trợ xã hội":["Xác định, xác định lại mức độ khuyết tật và cấp Giấy xác nhận khuyết tật","Đổi, cấp lại Giấy xác nhận khuyết tật","Trợ cấp xã hội hằng tháng cho hộ nghèo không có khả năng lao động","Thực hiện, điều chỉnh, thôi hưởng trợ cấp hưu trí xã hội","Hỗ trợ chi phí mai táng cho đối tượng bảo trợ xã hội","Hỗ trợ chi phí mai táng đối với đối tượng hưởng trợ cấp hưu trí xã hội","Tiếp nhận đối tượng bảo trợ xã hội có hoàn cảnh đặc biệt khó khăn vào cơ sở trợ giúp xã hội","Tiếp nhận đối tượng cần bảo vệ khẩn cấp vào cơ sở trợ giúp xã hội","Dừng trợ giúp xã hội tại cơ sở trợ giúp xã hội","Đăng ký hoạt động đối với cơ sở trợ giúp xã hội dưới 10 đối tượng có hoàn cảnh khó khăn"],
+"Giảm nghèo":["Công nhận hộ nghèo, hộ cận nghèo; hộ thoát nghèo, hộ thoát cận nghèo định kỳ hằng năm","Công nhận hộ nghèo, hộ cận nghèo thường xuyên hằng năm","Công nhận hộ thoát nghèo, hộ thoát cận nghèo thường xuyên hằng năm","Công nhận hộ làm nông nghiệp, lâm nghiệp, ngư nghiệp và diêm nghiệp có mức sống trung bình"],
+"Người có công":["Xác nhận và giải quyết chế độ ưu đãi người có công với cách mạng và thân nhân","Giải quyết chế độ trợ cấp ưu đãi đối với thân nhân liệt sĩ","Giải quyết chế độ trợ cấp thờ cúng liệt sĩ","Hưởng trợ cấp khi người có công đang hưởng trợ cấp ưu đãi từ trần","Cấp giấy xác nhận thân nhân của người có công","Sửa đổi, bổ sung thông tin cá nhân trong hồ sơ người có công","Bổ sung tình hình thân nhân trong hồ sơ liệt sĩ","Thăm viếng mộ liệt sĩ","Di chuyển hài cốt liệt sĩ đang an táng tại nghĩa trang liệt sĩ đi nơi khác theo nguyện vọng của đại diện thân nhân","Di chuyển hài cốt liệt sĩ đang an táng ngoài nghĩa trang liệt sĩ về an táng tại nghĩa trang liệt sĩ theo nguyện vọng của đại diện thân nhân","Cấp Bằng “Tổ quốc ghi công” đối với người hy sinh hoặc mất tích trong chiến tranh","Cấp đổi Bằng “Tổ quốc ghi công”","Cấp lại Bằng “Tổ quốc ghi công”","Công nhận và giải quyết chế độ ưu đãi người hoạt động kháng chiến bị nhiễm chất độc hóa học","Công nhận và giải quyết chế độ con đẻ của người hoạt động kháng chiến bị nhiễm chất độc hóa học","Công nhận và giải quyết chế độ người hoạt động cách mạng, kháng chiến, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế bị địch bắt tù, đày","Giải quyết chế độ người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc và làm nghĩa vụ quốc tế","Giải quyết chế độ người có công giúp đỡ cách mạng","Công nhận đối với người bị thương trong chiến tranh không thuộc quân đội, công an","Trợ cấp một lần đối với thanh niên xung phong đã hoàn thành nhiệm vụ trong kháng chiến","Trợ cấp hằng tháng đối với thanh niên xung phong đã hoàn thành nhiệm vụ trong kháng chiến","Giải quyết chế độ mai táng phí đối với cựu chiến binh","Giải quyết chế độ mai táng phí đối với dân công hỏa tuyến tham gia kháng chiến","Giải quyết chế độ ưu đãi đối với trường hợp tặng hoặc truy tặng danh hiệu vinh dự nhà nước “Bà mẹ Việt Nam anh hùng”","Giải quyết chế độ hỗ trợ để theo học đến trình độ đại học tại các cơ sở giáo dục thuộc hệ thống giáo dục quốc dân","Lập sổ theo dõi, cấp phương tiện trợ giúp, dụng cụ chỉnh hình, phương tiện, thiết bị phục hồi chức năng","Giải quyết chế độ, chính sách cho người tham gia lực lượng bảo vệ an ninh, trật tự ở cơ sở bị ốm đau, tai nạn, bị thương khi thực hiện nhiệm vụ"],
+"Dân tộc":["Công nhận người có uy tín","Đưa ra khỏi danh sách và thay thế, bổ sung người có uy tín","Rà soát đối tượng hỗ trợ đất ở, nhà ở, đất sản xuất, nước sinh hoạt","Rà soát đối tượng thực hiện quy hoạch, sắp xếp, bố trí, ổn định dân cư ở những nơi cần thiết"],
+"Giáo dục":["Hỗ trợ học tập đối với trẻ mẫu giáo, học sinh tiểu học, học sinh trung học cơ sở, sinh viên các dân tộc thiểu số rất ít người","Đề nghị hỗ trợ chi phí học tập trong cơ sở giáo dục mầm non, phổ thông công lập","Hỗ trợ ăn trưa đối với trẻ em mẫu giáo","Xét duyệt học sinh bán trú, học viên bán trú hỗ trợ kinh phí, hỗ trợ gạo","Xét duyệt trẻ em nhà trẻ bán trú hỗ trợ kinh phí, hỗ trợ gạo","Cấp học bổng và hỗ trợ kinh phí mua phương tiện, đồ dùng học tập dùng riêng cho người khuyết tật","Chuyển trường và tiếp nhận học sinh","Tiếp nhận học sinh xin học lại","Tiếp nhận học sinh Việt Nam từ nước ngoài về nước","Tuyển sinh trung học cơ sở","Xét tuyển sinh vào trường phổ thông dân tộc nội trú","Tiếp nhận đối tượng học bổ túc trung học cơ sở","Thuyên chuyển đối tượng học bổ túc trung học cơ sở","Công nhận trường mầm non đạt chuẩn quốc gia","Công nhận trường tiểu học đạt chuẩn quốc gia","Công nhận trường trung học đạt chuẩn quốc gia"],
+"Y tế":["Cấp Giấy chứng sinh","Cấp lại Giấy chứng sinh"],
+"Hộ kinh doanh":["Đăng ký thay đổi nội dung đăng ký hộ kinh doanh","Tạm ngừng kinh doanh, tiếp tục kinh doanh trước thời hạn đã thông báo của hộ kinh doanh","Cấp lại, cấp đổi Giấy chứng nhận đăng ký hộ kinh doanh","Chấm dứt hoạt động hộ kinh doanh","Đăng ký cập nhật, bổ sung, hiệu đính thông tin đăng ký hộ kinh doanh"],
+"Hợp tác xã, tổ hợp tác":["Đăng ký thành lập tổ hợp tác","Đăng ký thay đổi nội dung đăng ký tổ hợp tác","Chấm dứt hoạt động tổ hợp tác","Đăng ký thành lập hợp tác xã, liên hiệp hợp tác xã; đăng ký chuyển đổi tổ hợp tác thành hợp tác xã","Đăng ký thay đổi nội dung đăng ký hợp tác xã, liên hiệp hợp tác xã","Thông báo tạm ngừng kinh doanh, tiếp tục kinh doanh trở lại đối với hợp tác xã","Đăng ký giải thể hợp tác xã, liên hiệp hợp tác xã","Cấp lại Giấy chứng nhận đăng ký hợp tác xã"],
+"Đất đai":["Hòa giải tranh chấp đất đai","Giải quyết tranh chấp đất đai thuộc thẩm quyền của Chủ tịch Ủy ban nhân dân cấp xã","Đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận lần đầu đối với hộ gia đình, cá nhân, cộng đồng dân cư","Đăng ký biến động quyền sử dụng đất trong các trường hợp chuyển nhượng, thừa kế, tặng cho, chuyển đổi quyền sử dụng đất nông nghiệp","Đính chính Giấy chứng nhận đã cấp lần đầu có sai sót","Xác định lại diện tích đất ở của hộ gia đình, cá nhân đã được cấp Giấy chứng nhận trước ngày 01 tháng 7 năm 2004","Tặng cho quyền sử dụng đất cho Nhà nước hoặc cộng đồng dân cư hoặc mở rộng đường giao thông đối với thửa đất chưa được cấp Giấy chứng nhận","Giao đất ở không thông qua đấu giá đối với cá nhân thuộc trường hợp được giao đất ở theo quy định (gồm giáo viên, nhân viên y tế công tác tại xã biên giới; cá nhân thường trú tại xã chưa có đất ở)","Cung cấp thông tin, dữ liệu đất đai"],
+"Lâm nghiệp":["Xác nhận bảng kê lâm sản","Phê duyệt phương án khai thác gỗ, thực vật rừng ngoài gỗ loài thông thường thuộc thẩm quyền của UBND cấp xã","Lập biên bản kiểm tra hiện trường xác định nguyên nhân, mức độ thiệt hại rừng trồng","Quyết định thu hồi rừng đối với hộ gia đình, cá nhân và cộng đồng dân cư tự nguyện trả lại rừng","Hỗ trợ tín dụng đầu tư trồng rừng gỗ lớn đối với chủ rừng là hộ gia đình, cá nhân","Thẩm định, phê duyệt phương án nuôi, trồng, thu hoạch cây dược liệu trong rừng của hộ gia đình, cá nhân, cộng đồng dân cư"],
+"Nông nghiệp":["Chuyển đổi cơ cấu cây trồng, vật nuôi trên đất trồng lúa","Hỗ trợ chi phí vật tư phối giống nhân tạo gia súc","Hỗ trợ cơ sở sản xuất bị thiệt hại do dịch bệnh động vật","Phê duyệt đối tượng được hỗ trợ phí bảo hiểm nông nghiệp","Phê duyệt kế hoạch khuyến nông địa phương"],
+"Bảo vệ và chăm sóc trẻ em":["Áp dụng các biện pháp can thiệp khẩn cấp hoặc tạm thời cách ly trẻ em khỏi môi trường hoặc người gây tổn hại cho trẻ em","Phê duyệt kế hoạch hỗ trợ, can thiệp đối với trẻ em bị xâm hại hoặc có nguy cơ bị bạo lực, bóc lột, bỏ rơi và trẻ em có hoàn cảnh đặc biệt","Đăng ký nhận chăm sóc thay thế cho trẻ em đối với cá nhân, gia đình không phải là người thân thích của trẻ em","Thông báo nhận chăm sóc thay thế cho trẻ em đối với cá nhân, gia đình là người thân thích của trẻ em","Chấm dứt việc chăm sóc thay thế cho trẻ em"],
+"Văn hóa - Thể thao":["Tiếp nhận hồ sơ đăng ký lễ hội quy mô cấp xã","Thông báo tổ chức lễ hội cấp xã","Công nhận câu lạc bộ thể dục thể thao cơ sở","Hưởng trợ cấp sinh hoạt hằng tháng đối với Nghệ nhân nhân dân, Nghệ nhân ưu tú","Cấm tiếp xúc theo quyết định của Chủ tịch UBND cấp xã","Hủy bỏ quyết định cấm tiếp xúc theo đơn đề nghị"],
+"Tín ngưỡng, tôn giáo":["Đăng ký hoạt động tín ngưỡng","Đăng ký bổ sung hoạt động tín ngưỡng","Đăng ký sinh hoạt tôn giáo tập trung","Đề nghị thay đổi địa điểm sinh hoạt tôn giáo tập trung trong địa bàn một xã","Đăng ký thay đổi người đại diện của nhóm sinh hoạt tôn giáo tập trung","Đề nghị tổ chức cuộc lễ ngoài cơ sở tôn giáo, địa điểm hợp pháp đã đăng ký có quy mô tổ chức ở một xã"],
+"Hòa giải cơ sở":["Công nhận hòa giải viên","Công nhận tổ trưởng tổ hòa giải","Thôi làm hòa giải viên","Thanh toán thù lao cho hòa giải viên","Hỗ trợ khi hòa giải viên gặp tai nạn hoặc rủi ro ảnh hưởng đến sức khỏe, tính mạng trong khi thực hiện hoạt động hòa giải"],
+"Tiếp công dân, khiếu nại, tố cáo":["Tiếp công dân tại cấp xã","Xử lý đơn tại cấp xã","Giải quyết khiếu nại lần đầu tại cấp xã","Giải quyết tố cáo tại cấp xã"],
+"Thi đua - Khen thưởng":["Xét tặng, truy tặng danh hiệu vinh dự Nhà nước “Bà mẹ Việt Nam anh hùng”","Tặng, truy tặng “Huy chương Thanh niên xung phong vẻ vang”"],
+"Phòng, chống thiên tai":["Hỗ trợ khám chữa bệnh, trợ cấp tai nạn cho lực lượng xung kích phòng chống thiên tai cấp xã chưa tham gia bảo hiểm","Trợ cấp tiền tuất, tai nạn cho lực lượng xung kích phòng chống thiên tai cấp xã chưa tham gia bảo hiểm xã hội"],
+"Xây dựng":["Cấp giấy phép xây dựng mới đối với công trình cấp III, cấp IV và nhà ở riêng lẻ","Cấp giấy phép xây dựng sửa chữa, cải tạo đối với công trình cấp III, cấp IV và nhà ở riêng lẻ","Cung cấp thông tin quy hoạch đô thị và nông thôn"],
+"Việc làm, lao động":["Hỗ trợ đào tạo nghề cho người lao động ở khu vực nông thôn, người lao động là thanh niên"],
+"Phòng, chống tệ nạn xã hội":["Hỗ trợ học văn hóa, học nghề, trợ cấp khó khăn ban đầu cho nạn nhân"],
+"Bồi thường nhà nước":["Giải quyết yêu cầu bồi thường tại cơ quan trực tiếp quản lý người thi hành công vụ gây thiệt hại (cấp xã)"]
+};
+
+const _slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
+const TTHC=(()=>{const out=[],ids=new Set();const add=o=>{let id=o.id||_slug(o.ten),i=2;while(ids.has(id))id=(o.id||_slug(o.ten))+"-"+i++;ids.add(id);
+  out.push(Object.assign({id,tu:"",uuTien:false,noiNop:"",trinhTu:[],hoSo:[],yeuCau:[],thoiHan:"",phi:"",mucDo:"",canCu:[],qdCongBo:"",duyet:false,ngayDuyet:""},o,{id}))};
+  UU_TIEN.forEach(o=>add(Object.assign({uuTien:true},o)));Object.entries(DANH_MUC).forEach(([lv,a])=>a.forEach(ten=>add({lv,ten})));return out})();
+const LINH_VUC=[...new Set(TTHC.map(t=>t.lv))];
 /* ===================================================================== */
 
 const $=s=>document.querySelector(s),app=$("#app");
@@ -169,7 +211,7 @@ function home(){
     <a class="tile" href="#dang-ky"><div class="ic">🙋</div><h3>Đăng ký được hướng dẫn</h3><p>Gửi yêu cầu để cán bộ, Tổ công nghệ số liên hệ hướng dẫn.</p></a>
   </div></section>
   <section class="blk"><h2>Thủ tục thường gặp</h2><div class="card"><ul class="list">
-    ${TTHC.slice(0,6).map(itemRow).join("")}</ul>
+    ${TTHC.filter(x=>x.uuTien).slice(0,6).map(itemRow).join("")}</ul>
     <div class="actions"><a class="btn alt sm" href="#thu-tuc">Xem tất cả ${TTHC.length} thủ tục →</a></div></div></section>
   <section class="blk"><h2>Lưu ý an toàn</h2>
     <div class="note red">🔒 <b>Không đưa mật khẩu, mã OTP</b> tài khoản VNeID, ngân hàng cho bất kỳ ai – kể cả người xưng là cán bộ. Tổ công nghệ số cộng đồng <b>chỉ hướng dẫn thao tác</b>, không thu hồ sơ, không thu phí, không giữ tài khoản của bà con.</div>
@@ -178,41 +220,69 @@ function home(){
   </div>`}
 function itemRow(t){return `<li><a href="#thu-tuc/${t.id}"><span><span class="t">${esc(t.ten)}</span><br><small>${esc(t.lv)}</small></span>${t.duyet?'<span class="badge ok">Đã rà soát</span>':'<span class="badge">Chờ rà soát</span>'}</a></li>`}
 
-/* ---------- DANH MỤC THỦ TỤC ---------- */
-function listPage(q){
-  const lvs=[...new Set(TTHC.map(t=>t.lv))];let cur="";
-  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Tra cứu thủ tục</div>
-  <h1 class="ptitle">Tra cứu thủ tục hành chính</h1>
-  <div class="note">Danh mục ưu tiên hướng dẫn tại xã. Nội dung từng thủ tục được Trung tâm Phục vụ hành chính công xã rà soát trước khi công khai. Thông tin chính thức, đầy đủ nhất luôn ở <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</div>
-  <label for="q">Tìm nhanh (gõ không dấu cũng được)</label><input id="q" type="text" value="${esc(q||"")}" placeholder="VD: khai sinh, chung thuc, ho kinh doanh…">
-  <div class="chips" role="group" aria-label="Lĩnh vực"><button class="chip" aria-pressed="true" data-lv="">Tất cả</button>${lvs.map(l=>`<button class="chip" aria-pressed="false" data-lv="${esc(l)}">${esc(l)}</button>`).join("")}</div>
-  <div class="card"><ul class="list" id="res"></ul><p id="none" hidden>Chưa có thủ tục phù hợp trong danh mục. Bà con có thể <a href="#dang-ky">đăng ký được hướng dẫn</a> hoặc tìm trên <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</p></div></div>`;
-  const draw=()=>{const k=norm($("#q").value.trim());const r=TTHC.filter(t=>(!cur||t.lv===cur)&&(!k||norm(t.ten+" "+t.lv+" "+t.tu).includes(k)||k.split(/\s+/).every(w=>norm(t.ten+" "+t.tu).includes(w))));
-    $("#res").innerHTML=r.map(itemRow).join("");$("#none").hidden=r.length>0};
-  $("#q").oninput=draw;app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cur=b.dataset.lv;app.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});draw()}
+/* ---------- TRA CỨU THỦ TỤC (bố cục tham chiếu tthc.hue.gov.vn) ---------- */
+const PER=20;
+function listPage(p){
+  const q=p.get("q")||"",lv=p.get("lv")||"",st=p.get("st")||"",pg=Math.max(1,+p.get("p")||1);
+  const k=norm(q.trim());
+  const r=TTHC.filter(t=>(!lv||t.lv===lv)&&(!st||(st==="ok")===t.duyet)&&(!k||norm(t.ten+" "+t.lv+" "+t.tu).includes(k)||k.split(/\s+/).every(w=>norm(t.ten+" "+t.lv+" "+t.tu).includes(w))));
+  const pages=Math.max(1,Math.ceil(r.length/PER)),cur=Math.min(pg,pages),rows=r.slice((cur-1)*PER,cur*PER);
+  const link=o=>{const s=new URLSearchParams({q,lv,st,p:cur});Object.entries(o).forEach(([a,b])=>s.set(a,b));[...s.keys()].forEach(x=>{if(!s.get(x)||(x==="p"&&s.get(x)==="1"))s.delete(x)});return "#thu-tuc"+(s.toString()?"?"+s:"")};
+  const reviewed=TTHC.filter(t=>t.duyet).length;
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Tra cứu thủ tục hành chính</div>
+  <h1 class="ptitle">Tra cứu thủ tục hành chính cấp xã</h1>
+  <p style="margin:0 0 6px">Xã La Lay, tỉnh Quảng Trị · <b>${TTHC.length}</b> thủ tục · <b>${LINH_VUC.length}</b> lĩnh vực · <b>${reviewed}</b> thủ tục đã được Trung tâm PVHCC xã rà soát</p>
+  <form class="card" id="sf" style="margin-top:10px">
+    <div class="row" style="grid-template-columns:2fr 1.3fr 1fr auto;align-items:end">
+      <div><label for="q" style="margin-top:0">Từ khóa</label><input id="q" type="text" value="${esc(q)}" placeholder="Nhập từ khóa cần tìm (gõ không dấu cũng được)"></div>
+      <div><label for="lv" style="margin-top:0">Lĩnh vực</label><select id="lv"><option value="">--- Tất cả lĩnh vực ---</option>${LINH_VUC.map(l=>`<option ${l===lv?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
+      <div><label for="st" style="margin-top:0">Nội dung</label><select id="st"><option value="">Tất cả</option><option value="ok" ${st==="ok"?"selected":""}>Đã rà soát</option><option value="cho" ${st==="cho"?"selected":""}>Chờ rà soát</option></select></div>
+      <button class="btn">Tra cứu</button></div></form>
+  <div class="note" style="font-size:15px">Danh mục tên thủ tục cấp xã dùng để <b>tham khảo, tra cứu nhanh</b>; đang được Trung tâm Phục vụ hành chính công xã đối chiếu với quyết định công bố thủ tục hành chính của Chủ tịch UBND tỉnh Quảng Trị. Thông tin chính thức: <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</div>
+  <div class="tt-layout">
+   <div class="card" style="margin-top:0;padding:0;overflow:hidden">
+    <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${k||lv||st?`Kết quả: ${r.length} thủ tục`:"Danh sách thủ tục hành chính"}</b><span class="pending" style="font-style:normal">Trang ${cur}/${pages}</span></div>
+    <div style="overflow-x:auto"><table class="st tt"><thead><tr><th style="width:44px">STT</th><th>Tên thủ tục hành chính</th><th style="width:190px">Lĩnh vực</th><th style="width:120px">Mức độ DVC</th></tr></thead><tbody>
+    ${rows.map((t,i)=>`<tr><td class="n">${(cur-1)*PER+i+1}</td><td><a href="#thu-tuc/${t.id}" class="ttlink">${esc(t.ten)}</a>${t.uuTien?' <span class="badge gray">Thường gặp</span>':""}${t.duyet?' <span class="badge ok">Đã rà soát</span>':""}</td><td><a href="${link({lv:t.lv,p:1})}">${esc(t.lv)}</a></td><td>${t.mucDo?esc(t.mucDo):'<span class="pending" style="font-size:14px">Chờ rà soát</span>'}</td></tr>`).join("")||`<tr><td colspan="4" style="padding:18px">Không tìm thấy thủ tục phù hợp. Bà con có thể <a href="#dang-ky">đăng ký được hướng dẫn</a> hoặc tìm trên <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</td></tr>`}
+    </tbody></table></div>
+    ${pages>1?`<nav class="pager" aria-label="Phân trang">${cur>1?`<a href="${link({p:cur-1})}">‹ Trước</a>`:""}${Array.from({length:pages},(_,i)=>i+1).map(n=>`<a href="${link({p:n})}" ${n===cur?'aria-current="page"':""}>${n}</a>`).join("")}${cur<pages?`<a href="${link({p:cur+1})}">Sau ›</a>`:""}</nav>`:""}
+   </div>
+   <aside class="card side" style="margin-top:0"><h2 style="font-size:18px;margin-bottom:8px">Theo lĩnh vực</h2><ul class="lvlist">
+    ${LINH_VUC.map(l=>`<li><a href="${link({lv:l,p:1,q:"",st:""})}" ${l===lv?'aria-current="true"':""}>${esc(l)}<span>${TTHC.filter(t=>t.lv===l).length}</span></a></li>`).join("")}</ul>
+    <h2 style="font-size:18px;margin:16px 0 8px">Được quan tâm nhiều</h2><ul class="lvlist">${TTHC.filter(t=>t.uuTien).map(t=>`<li><a href="#thu-tuc/${t.id}">${esc(t.ten)}</a></li>`).join("")}</ul></aside>
+  </div></div>`;
+  $("#sf").onsubmit=e=>{e.preventDefault();location.hash=(()=>{const s=new URLSearchParams();const v=[["q",$("#q").value.trim()],["lv",$("#lv").value],["st",$("#st").value]];v.forEach(([a,b])=>b&&s.set(a,b));return "thu-tuc"+(s.toString()?"?"+s:"")})()};
+  $("#lv").onchange=$("#st").onchange=()=>$("#sf").requestSubmit()}
 
-/* ---------- CHI TIẾT THỦ TỤC ---------- */
-function detail(id){
-  const t=TTHC.find(x=>x.id===id);if(!t)return listPage();
-  const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:PEND;
-  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › <a href="#thu-tuc">Tra cứu thủ tục</a> › ${esc(t.lv)}</div>
+/* ---------- CHI TIẾT THỦ TỤC: 5 thẻ như trang tra cứu của Huế ---------- */
+function detail(id,tab){
+  const t=TTHC.find(x=>x.id===id);if(!t)return listPage(new URLSearchParams());
+  const li=a=>a.length?`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:PEND;
+  const TABS=[["thong-tin","Thông tin"],["trinh-tu","Trình tự thực hiện"],["ho-so","Hồ sơ"],["yeu-cau","Yêu cầu, điều kiện"],["can-cu","Căn cứ pháp lý"]];
+  const cur=TABS.some(x=>x[0]===tab)?tab:"thong-tin";
+  const body={
+   "thong-tin":`<dl class="info"><dt>Tên thủ tục</dt><dd>${esc(t.ten)}</dd><dt>Lĩnh vực</dt><dd>${esc(t.lv)}</dd>
+     <dt>Cấp thực hiện</dt><dd>Cấp xã (xã La Lay, tỉnh Quảng Trị)</dd>
+     <dt>Nơi tiếp nhận</dt><dd>${t.noiNop?esc(t.noiNop):PEND}</dd>
+     <dt>Thời gian tiếp nhận</dt><dd>${CFG.gioLamViec?esc(CFG.gioLamViec):PEND}</dd>
+     <dt>Thời hạn giải quyết</dt><dd>${t.thoiHan?esc(t.thoiHan):PEND}</dd>
+     <dt>Phí, lệ phí</dt><dd>${t.phi?esc(t.phi):PEND}</dd>
+     <dt>Mức độ dịch vụ công trực tuyến</dt><dd>${t.mucDo?esc(t.mucDo):PEND}</dd>
+     <dt>Quyết định công bố</dt><dd>${t.qdCongBo?esc(t.qdCongBo):PEND}</dd></dl>`,
+   "trinh-tu":`${li(t.trinhTu)}<p style="margin-top:14px">Cách nộp trực tuyến chung: xem <a href="#huong-dan">7 bước làm dịch vụ công trực tuyến</a>.</p>`,
+   "ho-so":li(t.hoSo),"yeu-cau":li(t.yeuCau),"can-cu":li(t.canCu)};
+  const same=TTHC.filter(x=>x.lv===t.lv&&x.id!==t.id);
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › <a href="#thu-tuc">Tra cứu thủ tục</a> › <a href="#thu-tuc?lv=${encodeURIComponent(t.lv)}">${esc(t.lv)}</a></div>
   <h1 class="ptitle">${esc(t.ten)}</h1>
-  ${t.duyet?`<span class="badge ok">Đã được Trung tâm PVHCC xã rà soát${t.ngayDuyet?" ngày "+esc(t.ngayDuyet):""}</span>`:`<div class="note">⚠️ Nội dung chi tiết của thủ tục này <b>đang chờ rà soát</b>. Bà con xem thông tin chính thức trên Cổng Dịch vụ công quốc gia hoặc hỏi Tổ công nghệ số cộng đồng, Trung tâm Phục vụ hành chính công xã.</div>`}
-  <div class="card"><dl class="info">
-    <dt>Lĩnh vực</dt><dd>${esc(t.lv)}</dd>
-    <dt>Nơi tiếp nhận</dt><dd>${t.noiNop?esc(t.noiNop):PEND}</dd>
-    <dt>Hồ sơ cần chuẩn bị</dt><dd>${li(t.hoSo)}</dd>
-    <dt>Thời hạn giải quyết</dt><dd>${t.thoiHan?esc(t.thoiHan):PEND}</dd>
-    <dt>Phí, lệ phí</dt><dd>${t.phi?esc(t.phi):PEND}</dd>
-    <dt>Lưu ý</dt><dd>${li(t.luuY)}</dd></dl></div>
-  <div class="card"><h2 style="font-size:20px">Làm thủ tục này trực tuyến</h2>
-    <ol class="steps" style="margin-top:12px">
-      <li><b>Mở Cổng Dịch vụ công quốc gia</b>Bấm nút bên dưới, đăng nhập bằng tài khoản định danh điện tử VNeID.</li>
-      <li><b>Tìm đúng tên thủ tục</b>Dán tên thủ tục vào ô tìm kiếm (bấm "Sao chép tên thủ tục"), chọn cơ quan thực hiện là xã La Lay, tỉnh Quảng Trị.</li>
-      <li><b>Điền tờ khai, đính kèm giấy tờ rồi nộp</b>Ghi lại mã hồ sơ để theo dõi. Xem chi tiết tại mục <a href="#huong-dan">Nộp trực tuyến</a>.</li></ol>
-    <div class="actions"><a class="btn" href="${CFG.dvc}" target="_blank" rel="noopener">Mở Cổng Dịch vụ công ↗</a>
-      <button class="btn alt" id="cp">Sao chép tên thủ tục</button>
-      <a class="btn green" href="#dang-ky?tt=${t.id}">Đăng ký được hướng dẫn</a></div></div></div>`;
+  ${t.duyet?`<span class="badge ok">Đã được Trung tâm PVHCC xã rà soát${t.ngayDuyet?" ngày "+esc(t.ngayDuyet):""}</span>`:`<div class="note">⚠️ Nội dung chi tiết <b>đang chờ Trung tâm Phục vụ hành chính công xã rà soát</b> theo quyết định công bố của tỉnh Quảng Trị. Bà con xem thông tin chính thức trên Cổng Dịch vụ công quốc gia hoặc hỏi Tổ công nghệ số cộng đồng.</div>`}
+  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<a role="tab" href="#thu-tuc/${t.id}/${k}" aria-selected="${k===cur}">${l}</a>`).join("")}</div>
+  <div class="card" style="margin-top:0;border-top-left-radius:0">${body[cur]}</div>
+  <div class="actions"><a class="btn" href="${CFG.dvc}" target="_blank" rel="noopener">Nộp trên Cổng Dịch vụ công ↗</a>
+    <button class="btn alt" id="cp">Sao chép tên thủ tục</button>
+    <a class="btn green" href="#dang-ky?tt=${t.id}">Đăng ký được hướng dẫn</a></div>
+  ${same.length?`<div class="card"><h2 style="font-size:19px;margin-bottom:6px">Thủ tục cùng lĩnh vực ${esc(t.lv)}</h2><table class="st"><thead><tr><th>Tên thủ tục</th><th style="width:120px">Mức độ</th></tr></thead><tbody>
+    ${same.slice(0,15).map(x=>`<tr><td><a href="#thu-tuc/${x.id}">${esc(x.ten)}</a></td><td>${x.mucDo?esc(x.mucDo):'<span class="pending" style="font-size:14px">Chờ rà soát</span>'}</td></tr>`).join("")}</tbody></table>
+    ${same.length>15?`<p><a href="#thu-tuc?lv=${encodeURIComponent(t.lv)}">Xem tất cả ${same.length+1} thủ tục lĩnh vực này →</a></p>`:""}</div>`:""}</div>`;
   $("#cp").onclick=()=>copy(t.ten,"Đã sao chép tên thủ tục")}
 
 /* ---------- HƯỚNG DẪN NỘP TRỰC TUYẾN ---------- */
@@ -260,7 +330,7 @@ function register(tt){
   <form class="card" id="f">
     <div class="row"><div><label for="ten">Tên gọi để cán bộ xưng hô</label><input id="ten" type="text" maxlength="60" placeholder="VD: Bác Hồ Văn A"></div>
     <div><label for="thon">Thôn</label><select id="thon">${CFG.thon.map((t,i)=>`<option value="${i}" ${THON===i+1?"selected":""}>${esc(t.ten)}</option>`).join("")}<option value="-1">Khác</option></select></div></div>
-    <label for="tt">Cần hướng dẫn thủ tục</label><select id="tt">${TTHC.map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}<option value="khac">Thủ tục khác / chưa biết thủ tục nào</option></select>
+    <label for="tt">Cần hướng dẫn thủ tục</label><select id="tt"><optgroup label="Thường gặp">${TTHC.filter(t=>t.uuTien).map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}</optgroup>${LINH_VUC.map(l=>`<optgroup label="${esc(l)}">${TTHC.filter(t=>t.lv===l&&!t.uuTien).map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}</optgroup>`).join("")}<option value="khac">Thủ tục khác / chưa biết thủ tục nào</option></select>
     <label for="nd">Bà con cần giúp việc gì? (ngắn gọn)</label><textarea id="nd" rows="3" maxlength="400" placeholder="VD: Chưa biết cần giấy tờ gì; chưa đăng nhập được VNeID…"></textarea>
     <div class="row"><div><label for="cach">Muốn được hỗ trợ bằng cách</label><select id="cach"><option>Gọi điện lại cho tôi</option><option>Gặp trực tiếp tại nhà văn hóa thôn</option><option>Đến Trung tâm Phục vụ hành chính công xã</option></select></div>
     <div><label for="sdt">Số điện thoại liên hệ</label><input id="sdt" type="tel" maxlength="15" placeholder="Để cán bộ gọi lại"></div></div>
@@ -317,7 +387,7 @@ function logPage(){
     <div class="row"><div><label for="l1">Ngày</label><input id="l1" type="date" value="${today}" required></div>
       <div><label for="l2">Thôn</label><select id="l2">${CFG.thon.map((t,i)=>`<option ${THON===i+1?"selected":""}>${esc(t.ten)}</option>`).join("")}<option>Trung tâm PVHCC xã</option></select></div>
       <div><label for="l4">Hình thức</label><select id="l4"><option>Trực tiếp tại thôn</option><option>Trực tiếp tại Trung tâm</option><option>Điện thoại</option><option>Zalo/tin nhắn</option></select></div></div>
-    <label for="l3">Thủ tục</label><select id="l3">${TTHC.map(t=>`<option>${esc(t.ten)}</option>`).join("")}<option>Tài khoản VNeID / kỹ năng số chung</option><option>Thủ tục khác</option></select>
+    <label for="l3">Thủ tục</label><select id="l3"><optgroup label="Thường gặp">${TTHC.filter(t=>t.uuTien).map(t=>`<option>${esc(t.ten)}</option>`).join("")}</optgroup>${LINH_VUC.map(l=>`<optgroup label="${esc(l)}">${TTHC.filter(t=>t.lv===l&&!t.uuTien).map(t=>`<option>${esc(t.ten)}</option>`).join("")}</optgroup>`).join("")}<option>Tài khoản VNeID / kỹ năng số chung</option><option>Thủ tục khác</option></select>
     <div class="row"><div><label for="l5">Nhóm đối tượng</label><select id="l5"><option>Người dân tộc thiểu số</option><option>Người cao tuổi</option><option>Người ở xa trung tâm</option><option>Hộ kinh doanh, tổ chức</option><option>Khác</option></select></div>
       <div><label for="l6">Kết quả</label><select id="l6">${KQ.map(x=>`<option>${x}</option>`).join("")}</select></div>
       <div><label for="l7">Phản hồi trong 01 ngày làm việc?</label><select id="l7"><option>Có</option><option>Không</option></select></div>
@@ -375,7 +445,7 @@ function parseCSV(txt){
 /* ---------- ĐIỀU HƯỚNG ---------- */
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||"trang-chu";const [path,qs]=h.split("?");const p=new URLSearchParams(qs||"");
-  if(path.startsWith("thu-tuc/"))detail(path.slice(8));else if(path==="thu-tuc")listPage(p.get("q"));
+  if(path.startsWith("thu-tuc/")){const s=path.slice(8).split("/");detail(s[0],s[1])}else if(path==="thu-tuc")listPage(p);
   else if(path==="huong-dan")guide();else if(path==="diem-ho-tro")points();else if(path==="dang-ky")register(p.get("tt"));
   else if(path==="hoi-dap")faq();else if(path==="so-ho-tro")logPage();else home();
   const top=path.split("/")[0];document.querySelectorAll("nav.menu a").forEach(a=>a.getAttribute("href")==="#"+top?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
