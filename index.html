@@ -3,226 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bình dân học AI xã La Lay</title>
+<title>La Lay số - xã La Lay, tỉnh Quảng Trị</title>
 <link rel="icon" type="image/png" href="anh/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Plan: rừng núi La Lay — xanh rừng đậm làm nền nhận diện, vàng nắng làm điểm nhấn; lưới thẻ bài học như trang chuyên mục gốc */
-:root{--bg:#f4f6f2;--surface:#ffffff;--ink:#17261f;--muted:#5a6b62;--line:#dde4dd;--brand:#1d5a40;--brand-ink:#ffffff;--accent:#e9a91c;--soft:#e6efe8;--warn:#b5462b;
---display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--surface:#16211b;--ink:#e6eee9;--muted:#9fb1a7;--line:#26352d;--brand:#3c9a6e;--brand-ink:#08130d;--accent:#f0b938;--soft:#1c2c23;--warn:#e07a5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1713;--surface:#16211b;--ink:#e6eee9;--muted:#9fb1a7;--line:#26352d;--brand:#3c9a6e;--brand-ink:#08130d;--accent:#f0b938;--soft:#1c2c23;--warn:#e07a5c;color-scheme:dark}
+:root{--bg:#f4f6f2;--surface:#fff;--ink:#17261f;--muted:#5a6b62;--line:#dde4dd;--brand:#1d5a40;--accent:#e9a91c;--dvc:#0f5e9c;
+--display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
-h1,h2,h3{font-family:var(--display);line-height:1.25;text-wrap:balance;margin:0}a{color:var(--brand)}img{max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}button,input,select{font:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}a{color:var(--brand)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 var(--body)}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto}
+.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}
+.ps a.home{color:#17261f;background:#e9a91c;font-weight:800;letter-spacing:.06em;margin-right:6px}
+.hero{background:var(--surface);border-bottom:1px solid var(--line);text-align:center;padding:34px 0 40px}
+.hero img{width:min(420px,86vw);height:auto;display:block;margin:0 auto 14px}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--brand);letter-spacing:.02em}
+.hero p{color:var(--muted);margin:8px auto 0;max-width:640px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;padding:34px 0}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,38,31,.12)}
+.card .top{padding:24px 24px 18px;color:#fff}.card.ai .top{background:linear-gradient(135deg,#1d5a40,#2f7d58)}.card.dvc .top{background:linear-gradient(135deg,#0f5e9c,#2a7fc0)}
+.card .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.card h2{font-size:26px;margin-top:6px}.card .body{padding:18px 24px 22px;flex:1;display:flex;flex-direction:column}
+.card ul{margin:0 0 18px;padding-left:20px}.card li{margin:4px 0}
+.card .go{margin-top:auto;align-self:flex-start;font-weight:700;padding:10px 16px;border-radius:10px;color:#fff}
+.card.ai .go{background:var(--brand)}.card.dvc .go{background:var(--dvc)}
+footer{background:#0f2a1e;color:#d6e3da;padding:24px 0;font-size:14px}footer a{color:var(--accent)}footer p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo-img{display:block;width:72px;height:54px;object-fit:cover;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.logo b{font-family:var(--display);font-size:19px;line-height:1.1}.logo small{display:block;color:var(--muted);font-size:12px;font-weight:500}
-nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-nav.menu a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
-nav.menu a:hover{background:var(--soft)}nav.menu a[aria-current="page"]{color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
-.hot{background:var(--warn);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap}
-@media (max-width:760px){nav.menu{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.hot{display:none}}
-</style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#trang-chu" aria-label="Trang chủ Bình dân học AI xã La Lay">
-    <img class="logo-img" src="anh/logo.jpg" width="72" height="54" alt="Logo xã La Lay">
-    <span><b>Bình dân học AI</b><small>Xã La Lay · tỉnh Quảng Trị</small></span>
-  </a>
-  <nav class="menu" aria-label="Menu chính">
-    <a href="#trang-chu">Trang chủ</a><a href="#bai-hoc">Bài học AI</a><a href="#an-toan">An toàn số</a><a href="#hoi-dap">Hỏi đáp</a><a href="#lien-he">Liên hệ</a><a href="dich-vu-cong/" style="background:var(--brand);color:var(--brand-ink)">Dịch vụ công</a>
-  </nav>
-  <span class="hot" title="Cập nhật số điện thoại chính thức">Hỗ trợ: [số điện thoại]</span>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="./" aria-current="page">LA LAY SỐ</a><a href="binh-dan-hoc-ai/">Bình dân học AI</a><a href="dich-vu-cong/">Dịch vụ công</a></nav></div>
+<header class="hero"><div class="wrap">
+  <img src="anh/logo.jpg" width="480" height="360" alt="Logo LA LAY - Xã La Lay">
+  <h1>LA LAY SỐ</h1>
+  <p>Trang tổng hợp các ứng dụng chuyển đổi số cộng đồng của xã La Lay, tỉnh Quảng Trị.</p>
 </div></header>
-
-<main id="app"></main>
-<style>
-figure.ig{margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
-figure.ig .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}figure.ig img{display:block;width:100%;max-width:640px;margin:0 auto}
-figure.ig figcaption{padding:12px 16px;font-size:15px;background:var(--surface)}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}.lb[hidden]{display:none}.lb img{max-height:100%;max-width:100%;border-radius:8px}
-</style>
-<div class="lb" id="lb" hidden role="dialog" aria-label="Xem ảnh lớn"><img alt=""></div>
-
-
-<style>
-.crumb{font-size:14px;color:var(--muted);padding:22px 0 4px}.crumb a{color:var(--muted);text-decoration:none}
-.head{padding:8px 0 26px}.eyebrow{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.head h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0 10px}.head p{color:var(--muted);max-width:68ch;margin:0}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);margin-top:14px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:26px 0 56px;border-top:1px solid var(--line)}
-@media (max-width:900px){.layout{grid-template-columns:1fr}}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tools input,.tools select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px}.tools input{flex:1;min-width:200px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
-.thumb{aspect-ratio:16/8;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;font-family:var(--display);font-weight:600}
-.thumb .tag{position:absolute;top:10px;left:10px;background:var(--accent);color:#1c1606;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;font-family:var(--body)}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{margin-top:auto;font-size:13px;color:var(--muted);display:flex;gap:12px}
-.side{display:flex;flex-direction:column;gap:18px}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.box h3{font-size:16px;margin-bottom:10px}.box ol,.box ul{margin:0;padding-left:18px}.box li{margin:6px 0;font-size:14px}
-.cta{background:var(--brand);color:var(--brand-ink);border:0}.cta a{color:var(--brand-ink);font-weight:700}
-.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-.sample{display:inline-block;font-size:12px;font-weight:600;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:1px 8px}
-</style>
-
-<style>
-.hero{background:linear-gradient(160deg,var(--brand),#0f3b29);color:#fff;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.hero .wrap{padding:44px 20px 52px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
-@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(30px,5vw,50px)}.hero p{opacity:.9;max-width:58ch;font-size:17px}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-.btn.y{background:var(--accent);color:#1c1606}.btn.o{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px}
-.stat b{display:block;font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;opacity:.85}
-.ridge{position:absolute;bottom:0;left:0;right:0;height:60px;opacity:.18}
-.sec{padding:40px 0 10px}.sec h2{font-size:26px;margin-bottom:6px}.sec .lead{color:var(--muted);margin:0 0 20px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:4px solid var(--accent)}
-.step b{font-family:var(--display);color:var(--brand);font-size:14px}.step h3{font-size:17px;margin:4px 0 6px}.step p{margin:0;font-size:14px;color:var(--muted)}
-</style>
-
-<style>
-.reader{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:10px 0 60px}
-@media (max-width:900px){.reader{grid-template-columns:1fr}}
-article.post{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,40px)}
-article.post h1{font-size:clamp(26px,3.6vw,36px);margin:10px 0 12px}
-article.post .info{color:var(--muted);font-size:14px;display:flex;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
-article.post .content{max-width:70ch}article.post h2{font-size:22px;margin:28px 0 8px}
-article.post .note{background:var(--soft);border-left:4px solid var(--brand);border-radius:8px;padding:12px 16px;margin:18px 0}
-article.post .warn{background:var(--soft);border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;margin:18px 0}
-.toc a{text-decoration:none}.navpost{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.navpost a{border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--surface)}.navpost a small{display:block;color:var(--muted)}
-.lib{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.lib td,.lib th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
-.lib th{background:var(--soft);font-family:var(--display);font-weight:600}.lib td.d{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
-.tblwrap{overflow-x:auto}
-details.qa{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-details.qa summary{cursor:pointer;font-weight:700;font-family:var(--display)}details.qa p{margin:10px 0 0;color:var(--ink)}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.form{display:grid;gap:10px}.form label{font-weight:600;font-size:14px}
-.form input,.form textarea{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
-.ok{color:var(--brand);font-weight:600}
-.pager{display:flex;gap:6px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.pager button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;min-width:38px;padding:6px 10px;cursor:pointer}
-.pager button[aria-current="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-</style>
-
-<style>
-footer{background:#0f2a1e;color:#d6e3da;padding:36px 0 26px;margin-top:20px}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
-footer h3{color:#fff;font-size:16px;margin-bottom:8px}footer p,footer li{font-size:14px;margin:4px 0}footer a{color:var(--accent)}
-footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:13px;opacity:.75}
-</style>
+<main class="wrap">
+  <section class="tabs" aria-label="Các chuyên mục">
+    <a class="card ai" href="binh-dan-hoc-ai/">
+      <div class="top"><div class="kicker">Chuyên mục</div><h2>Bình dân học AI</h2></div>
+      <div class="body"><ul>
+        <li>Bài học AI bằng hình ảnh, dễ hiểu cho người dân</li>
+        <li>An toàn trên không gian mạng</li>
+        <li>Hỏi đáp, liên hệ hỗ trợ</li>
+      </ul><span class="go">Vào chuyên mục →</span></div>
+    </a>
+    <a class="card dvc" href="dich-vu-cong/">
+      <div class="top"><div class="kicker">Ứng dụng</div><h2>Dịch vụ công không khoảng cách</h2></div>
+      <div class="body"><ul>
+        <li>Tra cứu thủ tục hành chính cấp xã</li>
+        <li>Hướng dẫn nộp hồ sơ trực tuyến</li>
+        <li>Điểm hỗ trợ tại 05 thôn, đăng ký được hướng dẫn</li>
+      </ul><span class="go">Vào ứng dụng →</span></div>
+    </a>
+  </section>
+</main>
 <footer><div class="wrap">
-  <div><h3>Bình dân học AI xã La Lay</h3><p>Chuyên mục tuyên truyền, hướng dẫn cán bộ và người dân xã La Lay tiếp cận, sử dụng trí tuệ nhân tạo (AI) an toàn, đúng cách, hưởng ứng phong trào “Bình dân học vụ số”.</p></div>
-  <div><h3>Đơn vị thực hiện</h3><p>Ủy ban nhân dân xã La Lay</p><p>Phòng Văn hóa – Xã hội</p><p>Địa chỉ: Thôn A Rong, xã La Lay, tỉnh Quảng Trị</p></div>
-  <div><h3>Chuyên mục</h3><ul style="padding-left:18px;margin:0"><li><a href="#bai-hoc">Bài học AI</a></li><li><a href="#an-toan">An toàn số</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="#lien-he">Liên hệ, hỗ trợ</a></li></ul></div>
-  <p class="copy">Bản mẫu thử nghiệm, chờ lãnh đạo UBND xã cho ý kiến trước khi đưa vào sử dụng.</p>
+  <p><b>Ủy ban nhân dân xã La Lay</b> · tỉnh Quảng Trị · Phòng Văn hóa - Xã hội phụ trách kỹ thuật.</p>
+  <p>Hồ sơ thủ tục hành chính được nộp và giải quyết trên <a href="https://dichvucong.gov.vn" target="_blank" rel="noopener">dichvucong.gov.vn</a> hoặc tại Trung tâm Phục vụ hành chính công xã.</p>
 </div></footer>
-
-<script>
-/* ====== BÀI HỌC CỦA XÃ LA LAY (sửa, thêm bài tại đây) ====== */
-const LESSONS=[
-{id:1,cat:'Kiến thức cơ bản',color:'#2f6f8f',thumb:'anh/bai-1/b1_1.jpg',date:'2026-12-05',read:7,title:'Hành trình từ “Gà mờ” đến “Cao thủ”',sum:'Mở đầu chuyên mục Bình dân học AI xã La Lay: tìm hiểu AI là gì, ba cấp độ của AI, hành trình phát triển, những cột mốc đáng nhớ, AI trong cuộc sống và tương lai của AI qua bộ 7 infographic.',
-html:`<p>Chào mừng bà con đến với <strong>Bình dân học AI xã La Lay</strong>. Bài mở đầu giúp mọi người, dù chưa từng dùng AI, hiểu những điều cơ bản nhất về trí tuệ nhân tạo qua bộ <strong>7 infographic</strong>. Bấm vào ảnh để xem lớn.</p><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_1.jpg" aria-label="Phóng to infographic 1/7"><img src="anh/bai-1/b1_1.jpg" alt="Infographic 1/7: Giới thiệu Bài 1" loading="lazy"></button><figcaption><strong>Infographic 1/7 – Giới thiệu Bài 1.</strong> Bài học giúp bà con đi từ “gà mờ” (mới bắt đầu) đến “cao thủ” (dùng AI thành thạo), qua 4 nội dung: AI là gì, lịch sử phát triển, ứng dụng và tương lai của AI.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_2.jpg" aria-label="Phóng to infographic 2/7"><img src="anh/bai-1/b1_2.jpg" alt="Infographic 2/7: AI là gì?" loading="lazy"></button><figcaption><strong>Infographic 2/7 – AI là gì?.</strong> AI (trí tuệ nhân tạo) là công nghệ giúp máy móc học hỏi, nhận biết, phân tích và hỗ trợ con người làm việc thông minh hơn: nhận diện hình ảnh, giọng nói; phân tích dữ liệu; trả lời câu hỏi. Ví dụ quen thuộc: trợ lý ảo trên điện thoại, gợi ý phim, mở khóa bằng khuôn mặt.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_3.jpg" aria-label="Phóng to infographic 3/7"><img src="anh/bai-1/b1_3.jpg" alt="Infographic 3/7: Ba cấp độ của AI" loading="lazy"></button><figcaption><strong>Infographic 3/7 – Ba cấp độ của AI.</strong> AI hẹp chỉ giỏi một việc cụ thể; AI tổng quát có thể làm nhiều việc như con người và vẫn đang được nghiên cứu; siêu trí tuệ vượt con người về nhiều mặt, hiện mới là giả thuyết. Phần lớn AI chúng ta đang dùng là AI hẹp.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_4.jpg" aria-label="Phóng to infographic 4/7"><img src="anh/bai-1/b1_4.jpg" alt="Infographic 4/7: Hành trình phát triển của AI" loading="lazy"></button><figcaption><strong>Infographic 4/7 – Hành trình phát triển của AI.</strong> Từ câu hỏi của Alan Turing năm 1950 “Máy có thể suy nghĩ không?”, thuật ngữ “trí tuệ nhân tạo” ra đời giữa những năm 1950, trải qua giai đoạn trầm lắng những năm 1970, hệ chuyên gia và học máy 1980–2000, đến nay bùng nổ nhờ dữ liệu lớn và học sâu.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_5.jpg" aria-label="Phóng to infographic 5/7"><img src="anh/bai-1/b1_5.jpg" alt="Infographic 5/7: Những cột mốc đáng nhớ" loading="lazy"></button><figcaption><strong>Infographic 5/7 – Những cột mốc đáng nhớ.</strong> 1997: máy tính Deep Blue thắng nhà vô địch cờ vua. 2011: trợ lý ảo Siri ra đời. 2016: AlphaGo thắng kỳ thủ cờ vây Lee Sedol. 2022: ChatGPT ra mắt, đưa AI trò chuyện đến với mọi người.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_6.jpg" aria-label="Phóng to infographic 6/7"><img src="anh/bai-1/b1_6.jpg" alt="Infographic 6/7: AI trong cuộc sống" loading="lazy"></button><figcaption><strong>Infographic 6/7 – AI trong cuộc sống.</strong> Lợi ích: hỗ trợ y tế, giao thông, mua sắm, học tập và làm việc. Thách thức: một số việc làm lặp lại có thể bị thay thế, rủi ro lộ dữ liệu cá nhân, thông tin sai lệch, phụ thuộc công nghệ. AI cần được dùng đúng cách, an toàn và có trách nhiệm.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-1/b1_7.jpg" aria-label="Phóng to infographic 7/7"><img src="anh/bai-1/b1_7.jpg" alt="Infographic 7/7: Tương lai AI" loading="lazy"></button><figcaption><strong>Infographic 7/7 – Tương lai AI.</strong> AI sẽ ngày càng thông minh nhưng vẫn là công cụ hỗ trợ, không thay thế hoàn toàn vai trò con người. Mỗi người cần học cách dùng AI hiệu quả, an toàn. Thông điệp: AI không xa lạ, AI dành cho mọi người.</figcaption></figure><div class="note"><strong>Thông điệp:</strong> AI không xa lạ, AI dành cho mọi người. Hãy bắt đầu học từ hôm nay để chủ động trong công việc và cuộc sống.</div><p><em>Đón xem bài tiếp theo: AI năm 2027 – Công cụ đắc lực hay đối thủ đáng gờm?</em></p>`},
-{id:2,cat:'Kiến thức cơ bản',color:'#2f6f8f',thumb:'anh/bai-2/b2_1.jpg',date:'2026-12-05',read:8,title:'AI năm 2027: Trợ thủ đắc lực hay đối thủ đáng gờm?',sum:'Cơ hội và thách thức trong thời đại AI: AI trong giao thông, giáo dục, mua sắm, thiết bị cá nhân, sức khỏe; vì sao AI là đối thủ đáng gờm và làm thế nào để làm chủ AI, qua bộ 8 infographic.',
-html:`<p>AI không còn là chuyện xa vời mà đã có mặt trong giao thông, học tập, mua sắm, điện thoại và đời sống hằng ngày của mỗi người. Vậy AI là <strong>trợ thủ đắc lực</strong> hay <strong>đối thủ đáng gờm</strong>? Cùng tìm hiểu qua bộ <strong>8 infographic</strong> dưới đây. Bấm vào ảnh để xem lớn.</p><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_1.jpg" aria-label="Phóng to infographic 1/8"><img src="anh/bai-2/b2_1.jpg" alt="Infographic 1/8: AI năm 2027: trợ thủ đắc lực hay đối thủ đáng gờm?" loading="lazy"></button><figcaption><strong>Infographic 1/8 – AI năm 2027: trợ thủ đắc lực hay đối thủ đáng gờm?</strong> AI đang hiện diện trong học tập, công việc và đời sống; mang lại nhiều tiện ích nhưng cũng có thách thức. Biết sử dụng đúng cách, AI là trợ thủ đắc lực. Muốn không bị bỏ lại phía sau, cần học cách làm chủ AI.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_2.jpg" aria-label="Phóng to infographic 2/8"><img src="anh/bai-2/b2_2.jpg" alt="Infographic 2/8: AI trong giao thông" loading="lazy"></button><figcaption><strong>Infographic 2/8 – AI trong giao thông.</strong> Bản đồ số gợi ý đường đi, cảnh báo ùn tắc; hỗ trợ lái xe an toàn, cảnh báo va chạm; đèn đường thông minh tự bật sáng, tiết kiệm điện; ứng dụng gọi xe gợi ý tuyến đường, ước tính chi phí.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_3.jpg" aria-label="Phóng to infographic 3/8"><img src="anh/bai-2/b2_3.jpg" alt="Infographic 3/8: AI trong giáo dục" loading="lazy"></button><figcaption><strong>Infographic 3/8 – AI trong giáo dục.</strong> Gia sư AI giải đáp thắc mắc, hỗ trợ học theo nhu cầu; trợ lý học tập tóm tắt, gợi ý và hỗ trợ làm bài; các ứng dụng hỗ trợ luyện phát âm tiếng Anh, dịch nhanh và học ngoại ngữ.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_4.jpg" aria-label="Phóng to infographic 4/8"><img src="anh/bai-2/b2_4.jpg" alt="Infographic 4/8: AI trong mua sắm và dịch vụ" loading="lazy"></button><figcaption><strong>Infographic 4/8 – AI trong mua sắm và dịch vụ.</strong> Gợi ý sản phẩm phù hợp nhu cầu; chatbot trả lời khách hàng 24/7; quản lý chi tiêu, cảnh báo chi vượt mức; gợi ý món ăn, quán ăn gần, phù hợp sở thích.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_5.jpg" aria-label="Phóng to infographic 5/8"><img src="anh/bai-2/b2_5.jpg" alt="Infographic 5/8: AI trong thiết bị cá nhân" loading="lazy"></button><figcaption><strong>Infographic 5/8 – AI trong thiết bị cá nhân.</strong> Điện thoại chụp ảnh thông minh, nhận diện cảnh; mở khóa bằng khuôn mặt; trợ lý ảo hỗ trợ câu hỏi hằng ngày; ti vi thông minh gợi ý nội dung phù hợp sở thích.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_6.jpg" aria-label="Phóng to infographic 6/8"><img src="anh/bai-2/b2_6.jpg" alt="Infographic 6/8: AI trong sức khỏe và đời sống" loading="lazy"></button><figcaption><strong>Infographic 6/8 – AI trong sức khỏe và đời sống.</strong> Đồng hồ thông minh theo dõi bước chân, giấc ngủ; nhắc nhở vận động mỗi ngày; robot hút bụi dọn nhà; máy lọc không khí tự điều chỉnh để không khí sạch hơn.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_7.jpg" aria-label="Phóng to infographic 7/8"><img src="anh/bai-2/b2_7.jpg" alt="Infographic 7/8: Vì sao AI là đối thủ đáng gờm?" loading="lazy"></button><figcaption><strong>Infographic 7/8 – Vì sao AI là đối thủ đáng gờm?</strong> AI làm việc 24/7, xử lý khối lượng dữ liệu lớn trong thời gian ngắn, tạo nội dung như viết, vẽ, sáng tác và lập trình. Đi kèm là nguy cơ một số việc làm lặp lại bị thay thế và rủi ro lộ dữ liệu cá nhân. Đừng sợ AI, hãy hiểu AI để thích nghi và làm chủ.</figcaption></figure><figure class="ig"><button class="zoom" data-src="anh/bai-2/b2_8.jpg" aria-label="Phóng to infographic 8/8"><img src="anh/bai-2/b2_8.jpg" alt="Infographic 8/8: Học để làm chủ AI" loading="lazy"></button><figcaption><strong>Infographic 8/8 – Học để làm chủ AI.</strong> Chủ động học kỹ năng mới; dùng AI để hỗ trợ, không phụ thuộc hoàn toàn; luôn kiểm chứng lại thông tin AI cung cấp; không chia sẻ thông tin nhạy cảm tùy tiện. AI là công cụ hỗ trợ, không thay thế hoàn toàn con người.</figcaption></figure><div class="note"><strong>Thông điệp:</strong> Đừng sợ AI – hãy học AI, hiểu AI và làm chủ AI!</div><p><em>Đón xem bài tiếp theo: Bài 3 – ChatGPT xuất hiện, cả thế giới trầm trồ!</em></p>`}
-];
-const FAQ=[
-['Dùng AI có mất tiền không?','Nhiều trợ lý AI có bản miễn phí đủ dùng cho nhu cầu hằng ngày. Một số tính năng nâng cao cần trả phí. Bà con không cần mua gói trả phí để bắt đầu học.'],
-['Điện thoại cũ có dùng được AI không?','Phần lớn trợ lý AI dùng được trên điện thoại thông minh có kết nối Internet, qua ứng dụng hoặc trình duyệt web. Điện thoại quá cũ có thể chạy chậm.'],
-['AI trả lời có luôn đúng không?','Không. AI có thể nhầm lẫn hoặc tự đưa ra thông tin không có thật. Với việc liên quan đến sức khỏe, tiền bạc, pháp luật, giấy tờ, hãy hỏi lại cán bộ chuyên môn hoặc tra nguồn chính thức.'],
-['Có nên gửi ảnh căn cước cho AI để điền hồ sơ?','Không nên. Hãy thay thông tin cá nhân bằng chữ thay thế như [họ tên], [số CCCD], rồi tự điền vào bản chính.'],
-['Nhận cuộc gọi video người thân xin tiền gấp thì làm gì?','Không chuyển ngay. Gọi lại cho người thân bằng số đã lưu từ trước, hỏi thêm người nhà và báo công an xã khi nghi ngờ lừa đảo.'],
-['Muốn được hướng dẫn trực tiếp thì liên hệ ai?','Liên hệ Tổ công nghệ số cộng đồng ở thôn hoặc Phòng Văn hóa – Xã hội, UBND xã La Lay (xem trang Liên hệ).']
-];
-/* ================= Ứng dụng ================= */
-const $=s=>document.querySelector(s);const app=$('#app');
-const fmt=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=[...new Set(LESSONS.map(l=>l.cat))];
-function card(l){return `<a class="card" href="#bai-${l.id}"><div class="thumb" style="background:${l.thumb?`center 30%/cover no-repeat url(${l.thumb})`:`linear-gradient(135deg,${l.color},#0f2a1e)`}"><span class="tag">Bài ${l.id}</span>${l.thumb?'':esc(l.cat)}</div><div class="body"><h3>${esc(l.title)}</h3><p>${esc(l.sum)}</p><div class="meta"><span>📅 ${fmt(l.date)}</span><span>⏱ ${l.read} phút đọc</span></div></div></a>`}
-function side(){return `<aside class="side">
-<div class="box"><h3>Bài mới nhất</h3><ol>${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,5).map(l=>`<li><a href="#bai-${l.id}">${esc(l.title)}</a></li>`).join('')}</ol></div>
-<div class="box"><h3>Chủ đề</h3><ul>${CATS.map(c=>`<li><a href="#bai-hoc" data-cat="${esc(c)}">${esc(c)}</a> (${LESSONS.filter(l=>l.cat==c).length})</li>`).join('')}</ul></div>
-<div class="box cta"><h3>Cần người hướng dẫn?</h3><p style="margin:0 0 8px;font-size:14px">Tổ công nghệ số cộng đồng ở thôn sẵn sàng hỗ trợ bà con cài đặt, sử dụng trợ lý AI.</p><a href="#lien-he">Xem thông tin liên hệ →</a></div>
-</aside>`}
-let catFilter='',q='';
-function home(){return `<section class="hero"><div class="wrap"><div><span class="eyebrow" style="color:var(--accent)">Hưởng ứng phong trào “Bình dân học vụ số”</span><h1>Bình dân học AI<br>cho bà con xã La Lay</h1><p>Học cách dùng trí tuệ nhân tạo (AI) bằng lời lẽ dễ hiểu: hỏi đáp, viết đơn, học tập, làm ăn, và quan trọng nhất là dùng an toàn, tránh bị lừa đảo.</p><div class="btns"><a class="btn y" href="#bai-hoc">Bắt đầu học</a><a class="btn o" href="#hoi-dap">Hỏi đáp về AI</a></div></div>
-<div class="stats"><div class="stat"><b>${LESSONS.length}</b><span>bài học của xã</span></div><div class="stat"><b>${CATS.length}</b><span>chủ đề</span></div><div class="stat"><b>${LESSONS.reduce((n,l)=>n+(l.html.match(/class="ig"/g)||[]).length,0)}</b><span>infographic</span></div></div></div>
-<svg class="ridge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L120 22 L210 44 L330 8 L460 40 L560 18 L690 46 L820 12 L940 38 L1060 16 L1200 42 L1200 60Z" fill="#fff"/></svg></section>
-<div class="wrap"><section class="sec"><h2>Bốn bước làm quen với AI</h2><p class="lead">Lộ trình gợi ý cho người mới bắt đầu.</p><div class="steps">
-<a class="step" href="#buoc-1" style="text-decoration:none;color:inherit"><b>Bước 1</b><h3>Hiểu AI là gì</h3><p>Biết AI làm được gì và không làm được gì.</p></a>
-<a class="step" href="#buoc-2" style="text-decoration:none;color:inherit"><b>Bước 2</b><h3>Cài ứng dụng thật</h3><p>Tải đúng ứng dụng từ kho chính thức.</p></a>
-<a class="step" href="#buoc-3" style="text-decoration:none;color:inherit"><b>Bước 3</b><h3>Hỏi cho đúng</h3><p>Áp dụng công thức hỏi 4 bước.</p></a>
-<a class="step" href="#buoc-4" style="text-decoration:none;color:inherit"><b>Bước 4</b><h3>Dùng an toàn</h3><p>Nhận biết lừa đảo, giữ kín thông tin.</p></a></div></section>
-<section class="sec"><h2>Bài học mới</h2><p class="lead">Nội dung do Phòng Văn hóa – Xã hội biên soạn. </p><div class="grid">${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,6).map(card).join('')}</div><p style="text-align:center;margin:22px 0 0"><a class="btn y" href="#bai-hoc">Xem tất cả bài học</a></p></section>
-<div style="height:40px"></div></div>`}
-function listing(title,desc,items,showTools){
- return `<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / ${esc(title)}</div><div class="head"><span class="eyebrow">Chuyên mục</span><h1>${esc(title)}</h1><p>${esc(desc)}</p><span class="pill">📘 ${items.length} bài viết</span></div>
- <div class="layout"><div>${showTools?`<div class="tools"><input id="q" type="search" placeholder="Tìm bài học..." value="${esc(q)}" aria-label="Tìm bài học"><select id="cat" aria-label="Lọc theo chủ đề"><option value="">Tất cả chủ đề</option>${CATS.map(c=>`<option ${c==catFilter?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`:''}<div class="grid" id="grid"></div></div>${side()}</div></div>`}
-function fillGrid(items){const g=$('#grid');g.innerHTML=items.length?items.map(card).join(''):'<div class="empty">Chuyên mục đang cập nhật bài viết.</div>'}
-function lessons(){const all=()=>LESSONS.filter(l=>(!catFilter||l.cat==catFilter)&&(!q||(l.title+l.sum).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b.id-a.id);
- app.innerHTML=listing('Bài học AI','Tổng hợp các bài hướng dẫn sử dụng trí tuệ nhân tạo dành cho cán bộ, người dân xã La Lay.',LESSONS,true);fillGrid(all());
- $('#q').addEventListener('input',e=>{q=e.target.value;fillGrid(all())});$('#cat').addEventListener('change',e=>{catFilter=e.target.value;fillGrid(all())})}
-function safety(){const items=LESSONS.filter(l=>l.cat=='An toàn số');app.innerHTML=listing('An toàn số','Nhận biết lừa đảo công nghệ cao, bảo vệ thông tin cá nhân khi sử dụng AI và mạng Internet.',items,false);fillGrid(items)}
-function post(id){const l=LESSONS.find(x=>x.id==id);if(!l){app.innerHTML='<div class="wrap"><div class="empty" style="margin:40px 0">Không tìm thấy bài viết. <a href="#bai-hoc">Quay lại danh sách</a></div></div>';return}
- const sorted=[...LESSONS].sort((a,b)=>a.id-b.id),i=sorted.indexOf(l),prev=sorted[i-1],next=sorted[i+1];
- app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học AI</a> / Bài ${l.id}</div><div class="reader"><article class="post"><span class="pill" style="margin:0">${esc(l.cat)}</span><h1>Bài ${l.id}: ${esc(l.title)}</h1><div class="info"><span>📅 ${fmt(l.date)}</span><span>⏱ ${l.read} phút đọc</span><span>Phòng Văn hóa – Xã hội xã La Lay</span></div><div class="content">${l.html}</div>
- <div class="navpost">${prev?`<a href="#bai-${prev.id}"><small>← Bài trước</small>${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#bai-${next.id}" style="text-align:right"><small>Bài tiếp theo →</small>${esc(next.title)}</a>`:'<span></span>'}</div></article>${side()}</div></div>`;scrollTo(0,0)}
-function faq(){app.innerHTML=`<div class="wrap" style="max-width:860px"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / Hỏi đáp</div><div class="head"><span class="eyebrow">Hỏi đáp</span><h1>Câu hỏi thường gặp</h1><p>Những thắc mắc bà con hay hỏi khi bắt đầu dùng AI.</p></div>${FAQ.map((f,i)=>`<details class="qa" ${i==0?'open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}<div style="height:50px"></div></div>`}
-function contact(){app.innerHTML=`<div class="wrap" style="max-width:960px"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / Liên hệ</div><div class="head"><span class="eyebrow">Liên hệ</span><h1>Liên hệ, hỗ trợ</h1><p>Mọi thắc mắc về sử dụng AI, chuyển đổi số, bà con liên hệ: <span class="sample">Cập nhật số điện thoại, email chính thức</span></p></div>
- <div class="contact"><div class="box"><h3>Phòng Văn hóa – Xã hội</h3><p style="margin:0;font-size:14px">UBND xã La Lay<br>Thôn A Rong, xã La Lay, tỉnh Quảng Trị<br>Điện thoại: [số điện thoại]<br>Email: [địa chỉ email]</p></div>
- <div class="box"><h3>Tổ công nghệ số cộng đồng</h3><p style="margin:0;font-size:14px">Hỗ trợ trực tiếp tại các thôn: cài đặt ứng dụng, hướng dẫn sử dụng dịch vụ công trực tuyến, trợ lý AI.<br>Danh sách thành viên: [cập nhật]</p></div>
- <div class="box"><h3>Gửi câu hỏi</h3><form class="form" id="f"><label for="fn">Họ tên</label><input id="fn" required><label for="fq">Câu hỏi về AI</label><textarea id="fq" rows="3" required></textarea><button class="btn y" type="submit">Gửi câu hỏi</button><p id="fm" class="ok" hidden>Bản mẫu chưa kết nối nơi nhận. Câu hỏi chưa được gửi đi; vui lòng liên hệ trực tiếp số điện thoại ở trên.</p></form></div></div><div style="height:50px"></div></div>`;
- $('#f').addEventListener('submit',e=>{e.preventDefault();$('#fm').hidden=false})}
-const STEPS={
-1:{t:'AI là gì? Hiểu đơn giản trong 5 phút',read:5,h:`<p>Nhiều bà con nghe nói “AI” trên ti vi, mạng xã hội nhưng chưa rõ đó là gì. Nói đơn giản, <strong>AI (trí tuệ nhân tạo)</strong> là phần mềm được “học” từ rất nhiều chữ, hình ảnh, âm thanh, nên có thể trả lời câu hỏi, viết đoạn văn, dịch, đọc chữ trong ảnh như một người trợ giúp.</p>
-<h2>AI làm được gì cho mình?</h2><ul><li>Giải thích một từ, một khái niệm khó hiểu bằng lời dễ hiểu.</li><li>Viết hộ một lá đơn, một tin nhắn, một bài phát biểu ngắn để mình sửa lại.</li><li>Dịch giữa tiếng Việt và tiếng nước ngoài.</li><li>Tóm tắt một văn bản dài thành vài ý chính.</li><li>Gợi ý ý tưởng: thực đơn, lịch học cho con, cách sắp xếp công việc.</li></ul>
-<h2>AI không làm được gì?</h2><p>AI <strong>có thể trả lời sai</strong> nhưng vẫn nói rất tự tin. AI không thay thế bác sĩ, cán bộ chuyên môn hay văn bản chính thức của Nhà nước. Những việc liên quan đến sức khỏe, tiền bạc, giấy tờ, pháp luật thì phải hỏi lại người có trách nhiệm.</p>
-<div class="note"><strong>Ghi nhớ:</strong> Coi AI như một người trợ giúp chăm chỉ nhưng đôi khi nhầm lẫn. Mình là người quyết định cuối cùng.</div>`},
-2:{t:'Cài trợ lý AI trên điện thoại an toàn',read:5,h:`<p>Hiện có nhiều trợ lý AI miễn phí dùng được trên điện thoại thông minh, ví dụ ChatGPT (của OpenAI), Gemini (của Google). Điều quan trọng nhất là <strong>tải đúng ứng dụng thật</strong>.</p>
-<h2>Các bước cài đặt</h2><ol><li>Mở <strong>CH Play</strong> (điện thoại Android) hoặc <strong>App Store</strong> (iPhone).</li><li>Gõ tên ứng dụng cần tìm.</li><li>Kiểm tra <strong>tên nhà phát triển</strong> ghi dưới tên ứng dụng (ví dụ OpenAI, Google LLC) và số lượt tải.</li><li>Bấm Cài đặt, mở ứng dụng và đăng nhập bằng tài khoản của mình.</li></ol>
-<div class="warn"><strong>Cảnh giác:</strong> Không cài ứng dụng từ đường link lạ gửi qua tin nhắn, Zalo, Facebook. Không tải tệp có đuôi <em>.apk</em> do người lạ gửi. Đây là cách kẻ gian chiếm quyền điều khiển điện thoại.</div>
-<p>Nếu chưa tự cài được, bà con có thể nhờ con cháu hoặc thành viên <strong>Tổ công nghệ số cộng đồng</strong> ở thôn hướng dẫn.</p>`},
-3:{t:'Hỏi AI sao cho đúng: công thức 4 bước',read:6,h:`<p>Cùng một câu hỏi, có người nhận câu trả lời rất hay, có người nhận câu trả lời lan man. Khác biệt nằm ở <strong>cách hỏi</strong>.</p>
-<h2>Công thức 4 bước</h2><ol><li><strong>Mình là ai:</strong> “Tôi là phụ huynh có con học lớp 5…”, “Tôi là cán bộ thôn…”.</li><li><strong>Việc cần làm:</strong> “Giúp tôi viết thông báo họp thôn…”.</li><li><strong>Thông tin kèm theo:</strong> thời gian, địa điểm, nội dung chính, người nhận.</li><li><strong>Cách trình bày:</strong> “Viết ngắn gọn dưới 100 chữ, lời lẽ dễ hiểu”.</li></ol>
-<h2>Ví dụ</h2><div class="note"><strong>Hỏi chưa tốt:</strong> “Viết thông báo họp.”<br><strong>Hỏi tốt:</strong> “Tôi là trưởng thôn. Viết thông báo mời bà con họp thôn lúc 8 giờ sáng Chủ nhật tại nhà văn hóa thôn, bàn việc vệ sinh đường làng. Viết ngắn, dễ hiểu, để đọc trên loa.”</div>
-<p>Nếu câu trả lời chưa vừa ý, cứ hỏi tiếp: “Viết ngắn hơn”, “Dùng từ đơn giản hơn”, “Thêm phần nhắc mang theo dụng cụ”.</p>`},
-4:{t:'Dùng AI an toàn: nhận biết lừa đảo, giữ kín thông tin',read:7,h:`<p>Ngày nay, kẻ gian có thể dùng AI tạo <strong>giọng nói, video giả</strong> giống hệt người thân, cán bộ, công an để gọi điện, nhắn tin xin chuyển tiền hoặc đòi mã OTP. Đồng thời, những gì mình gõ vào AI có thể được lưu lại trên máy chủ của nhà cung cấp.</p>
-<h2>Dấu hiệu nghi ngờ lừa đảo</h2><ul><li>Gọi video rất ngắn, hình mờ, giật, lấy lý do “mạng yếu”.</li><li>Đòi chuyển tiền gấp, dặn “đừng nói với ai”.</li><li>Số tài khoản nhận tiền mang tên người lạ.</li><li>Tự xưng công an, tòa án, ngân hàng yêu cầu cài ứng dụng, chuyển tiền “để xác minh”.</li></ul>
-<h2>Cách xử lý</h2><ol><li><strong>Dừng lại</strong>, không chuyển tiền ngay.</li><li><strong>Gọi lại</strong> cho người thân bằng số điện thoại mình đã lưu từ trước, hoặc hỏi người nhà khác.</li><li>Đặt một câu hỏi chỉ người thật mới biết.</li><li>Báo cho công an xã hoặc trưởng thôn khi nghi ngờ.</li></ol>
-<div class="warn">Cơ quan Nhà nước <strong>không</strong> làm việc, yêu cầu chuyển tiền qua điện thoại hay mạng xã hội.</div>
-<h2>Không đưa cho AI</h2><ul><li>Số căn cước công dân, ảnh chụp căn cước, giấy tờ đất.</li><li>Mật khẩu, mã OTP, số tài khoản và thông tin thẻ ngân hàng.</li><li>Thông tin bệnh tật, đời tư của mình và người khác.</li><li>Tài liệu nội bộ, tài liệu mật của cơ quan.</li></ul>
-<div class="note"><strong>Mẹo:</strong> Khi cần AI viết giúp đơn từ, hãy thay tên, số giấy tờ bằng chữ “[họ tên]”, “[số CCCD]”, sau đó tự điền vào bản in.</div>`}};
-function step(n){const st=STEPS[n];if(!st){app.innerHTML=home();return}
- app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / Bốn bước làm quen với AI / Bước ${n}</div><div class="reader"><article class="post"><span class="pill" style="margin:0">Bước ${n}/4</span><h1>Bước ${n}: ${esc(st.t)}</h1><div class="info"><span>📅 05/12/2026</span><span>⏱ ${st.read} phút đọc</span><span>Phòng Văn hóa – Xã hội xã La Lay</span></div><div class="content">${st.h}</div><div class="navpost">${STEPS[n-1]?`<a href="#buoc-${n-1}"><small>← Bước ${n-1}</small>${esc(STEPS[n-1].t)}</a>`:'<span></span>'}${STEPS[n+1]?`<a href="#buoc-${n+1}" style="text-align:right"><small>Bước ${n+1} →</small>${esc(STEPS[n+1].t)}</a>`:'<span></span>'}</div></article>${side()}</div></div>`;scrollTo(0,0)}
-function route(){const h=location.hash.slice(1)||'trang-chu';
- document.querySelectorAll('nav.menu a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+h||(h.startsWith('bai-')&&h!='bai-hoc'&&a.getAttribute('href')=='#bai-hoc')));
- document.querySelectorAll('nav.menu a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
- if(h=='bai-hoc')lessons();else if(/^buoc-\d$/.test(h))step(+h.slice(5));else if(/^bai-\d+$/.test(h))post(+h.slice(4));else if(h=='an-toan')safety();else if(h=='hoi-dap')faq();else if(h=='lien-he')contact();else app.innerHTML=home();
- if(!/^bai-\d+$/.test(h))scrollTo(0,0)}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){catFilter=a.dataset.cat;q='';if(location.hash=='#bai-hoc'){e.preventDefault();lessons()}}});
-document.addEventListener('click',e=>{const z=e.target.closest('.zoom');const lb=$('#lb');if(z){lb.querySelector('img').src=z.dataset.src;lb.hidden=false}else if(e.target.closest('#lb'))lb.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#lb').hidden=true});
-addEventListener('hashchange',route);route();
-</script>
 </body>
 </html>
