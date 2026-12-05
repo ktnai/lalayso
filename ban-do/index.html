@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ số xã La Lay - La Lay số</title>
+<link rel="icon" type="image/png" href="../anh/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f2;--surface:#fff;--ink:#17261f;--muted:#5a6b62;--line:#dde4dd;--navy:#002e7c;--gold:#e9a91c;--display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.25}button,input{font:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ps{background:#0f2a1e;font:600 13px/1 var(--body);flex:none}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1160px;margin:0 auto;padding:0 20px}
+.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#fff;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current="page"]{background:var(--gold);color:#17261f}
+.top{background:var(--surface);border-bottom:1px solid var(--line);flex:none}.top .in{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.top img{width:56px;height:42px;object-fit:cover;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.top h1{font-size:19px;color:var(--navy)}.top small{display:block;color:var(--muted);font-size:12.5px}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--navy)}.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.layout{flex:1;display:grid;grid-template-columns:350px 1fr;min-height:0}
+aside{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.search{padding:12px 14px;border-bottom:1px solid var(--line)}.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}.chip[aria-pressed="false"]{opacity:.45}
+.list{overflow:auto;flex:1;padding:6px 0}.grp{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.item{display:flex;gap:10px;align-items:flex-start;padding:8px 14px;cursor:pointer;border:0;background:none;width:100%;text-align:left;color:inherit}.item:hover{background:#eef3fb}
+.item i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px}.item b{display:block;font-weight:600}.item span{font-size:12.5px;color:var(--muted)}
+.pend{font-size:11px;font-weight:700;color:#8a5a00;background:#fff2d6;border-radius:6px;padding:1px 6px;margin-left:4px}
+.note{padding:12px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#map{min-height:0;height:100%}
+.leaflet-popup-content{font:14px/1.5 var(--body);margin:12px 14px}.leaflet-popup-content b{font-size:15px}
+.pop a{display:inline-block;margin:6px 8px 0 0;font-weight:600}.pop .src{font-size:12px;color:var(--muted);margin-top:4px}
+.coord{position:absolute;z-index:500;left:50%;transform:translateX(-50%);bottom:18px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:10px 14px;font-size:14px;display:none;max-width:92%}
+.coord.show{display:block}.coord code{font-size:15px;font-weight:700}
+.mapwrap{position:relative;min-height:0}
+.z-lo .lbl-dc{display:none}.lbl{background:none;border:0;box-shadow:none;font:700 12px var(--body);color:#fff;text-shadow:0 0 3px #000,0 0 6px #000}
+@media (max-width:820px){body{height:auto;display:block}.layout{display:flex;flex-direction:column}.mapwrap{height:62vh}aside{border-right:0;border-top:1px solid var(--line)}.list{max-height:none}.tools{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../">LA LAY SỐ</a><a href="../binh-dan-hoc-ai/">Bình dân học AI</a><a href="../dich-vu-cong/">Dịch vụ công</a><a href="../ban-do/" aria-current="page">Bản đồ số</a></nav></div>
+<header class="top"><div class="in">
+  <img src="../anh/logo.jpg" alt="Logo xã La Lay" width="56" height="42">
+  <div><h1>Bản đồ số xã La Lay</h1><small>Tỉnh Quảng Trị · Ranh giới, điểm dân cư, cửa khẩu, dịch vụ</small></div>
+  <div class="tools">
+    <button class="btn" id="btnAll" title="Xem toàn xã">⤢ Toàn xã</button>
+    <button class="btn" id="btnMe" title="Vị trí của tôi">◎ Vị trí của tôi</button>
+    <button class="btn" id="btnPick" aria-pressed="false" title="Bấm lên bản đồ để lấy tọa độ">📍 Lấy tọa độ</button>
+  </div>
+</div></header>
+<div class="layout">
+  <aside>
+    <div class="search"><input id="q" type="search" placeholder="Tìm điểm: cửa khẩu, A Bung, xăng dầu…" aria-label="Tìm điểm trên bản đồ"><div class="chips" id="chips"></div></div>
+    <div class="list" id="list"></div>
+    <div class="note">Ranh giới và các điểm lấy từ <a href="https://www.openstreetmap.org/relation/19411543" target="_blank" rel="noopener">OpenStreetMap</a>, <b>chỉ để tham khảo, không có giá trị pháp lý</b>. Tên khu dân cư theo OpenStreetMap có thể là tên thôn, bản cũ trước khi sắp xếp. Điểm ghi <span class="pend">Chờ cập nhật</span> chưa có tọa độ, cần UBND xã xác minh.</div>
+  </aside>
+  <div class="mapwrap"><div id="map" role="region" aria-label="Bản đồ xã La Lay"></div>
+    <div class="coord" id="coord" role="status"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ===== DỮ LIỆU — cập nhật tại đây ===== */
+const RANH_GIOI=[[106.94906,16.36802],[106.95031,16.36387],[106.95429,16.36203],[106.96466,16.36083],[106.96362,16.35553],[106.96649,16.35131],[106.96744,16.34707],[106.96562,16.33731],[106.96782,16.33566],[106.96611,16.32801],[106.96886,16.32347],[106.96712,16.32027],[106.96835,16.31893],[106.96591,16.3137],[106.96946,16.3112],[106.96841,16.30681],[106.97112,16.30519],[106.97196,16.30283],[106.98241,16.30447],[106.99038,16.30887],[106.99536,16.30781],[107.00021,16.31174],[107.00444,16.31326],[107.00779,16.31282],[107.01546,16.30837],[107.01525,16.30416],[107.01783,16.30284],[107.02183,16.30406],[107.02771,16.31234],[107.03033,16.31266],[107.04627,16.30238],[107.04899,16.30219],[107.05442,16.3089],[107.06315,16.30705],[107.07568,16.30683],[107.08217,16.31363],[107.08233,16.31868],[107.08013,16.32177],[107.07026,16.32649],[107.06291,16.33219],[107.06311,16.34093],[107.06175,16.34231],[107.06203,16.34429],[107.06033,16.34507],[107.06189,16.34757],[107.05639,16.3478],[107.0533,16.34617],[107.05097,16.3497],[107.04115,16.3494],[107.0414,16.35272],[107.03942,16.35647],[107.03462,16.35717],[107.03436,16.35831],[107.03618,16.36705],[107.038,16.37029],[107.03944,16.3696],[107.04525,16.38031],[107.04946,16.38235],[107.05417,16.3816],[107.05874,16.38508],[107.0594,16.38719],[107.05773,16.38885],[107.05905,16.39677],[107.05616,16.3995],[107.05927,16.40214],[107.05802,16.40672],[107.06092,16.40907],[107.06141,16.41147],[107.06402,16.41057],[107.06755,16.40573],[107.07181,16.40291],[107.079,16.40049],[107.08228,16.39985],[107.08185,16.40263],[107.08905,16.4024],[107.09106,16.40404],[107.09467,16.39816],[107.095,16.40018],[107.09354,16.40238],[107.09424,16.40423],[107.09989,16.39615],[107.10507,16.39293],[107.10432,16.39193],[107.10968,16.38624],[107.1233,16.38597],[107.12822,16.38219],[107.12951,16.38422],[107.13951,16.38966],[107.14817,16.38618],[107.15289,16.3893],[107.15261,16.39101],[107.14186,16.40336],[107.14083,16.40785],[107.14329,16.41287],[107.14041,16.41564],[107.14122,16.41825],[107.14518,16.42129],[107.14584,16.42384],[107.14374,16.42855],[107.14675,16.43332],[107.14801,16.43347],[107.14787,16.43648],[107.14697,16.43778],[107.14208,16.4373],[107.13769,16.44007],[107.13831,16.4437],[107.13023,16.44862],[107.12596,16.44235],[107.12339,16.44193],[107.12131,16.4431],[107.11118,16.44112],[107.1091,16.4421],[107.10608,16.44015],[107.09612,16.4464],[107.09273,16.44639],[107.08943,16.44896],[107.08559,16.44183],[107.08154,16.43985],[107.08115,16.43795],[107.07745,16.43694],[107.07434,16.43308],[107.05845,16.43131],[107.05448,16.43585],[107.05245,16.43544],[107.05035,16.4326],[107.0505,16.426],[107.04704,16.42512],[107.04695,16.41708],[107.04802,16.41618],[107.04021,16.40315],[107.04261,16.39573],[107.04215,16.392],[107.03802,16.39295],[107.03609,16.39207],[107.03259,16.39344],[107.02894,16.39165],[107.02656,16.39495],[107.0212,16.39758],[107.0158,16.39368],[107.01372,16.38989],[107.00953,16.39052],[107.00377,16.38793],[107.00061,16.38883],[106.99773,16.38773],[106.99001,16.39095],[106.9807,16.39245],[106.96594,16.40635],[106.96692,16.40333],[106.96276,16.40061],[106.96219,16.39662],[106.95877,16.39189],[106.96086,16.38502],[106.95757,16.38395],[106.95654,16.38102],[106.95202,16.37931],[106.95213,16.37718],[106.95049,16.37545],[106.95143,16.37105],[106.94906,16.36802]]; // [kinh độ, vĩ độ] — OSM relation 19411543
+const LOAI={
+  hc:{ten:"Hành chính",mau:"#c0262d"},
+  ck:{ten:"Cửa khẩu",mau:"#002e7c"},
+  dc:{ten:"Khu dân cư",mau:"#e08a00"},
+  dv:{ten:"Dịch vụ",mau:"#6a3fb5"},
+  tn:{ten:"Thiên nhiên",mau:"#1f8a4c"}
+};
+/* lat, lon = null: chờ UBND xã xác minh tọa độ (dùng nút "Lấy tọa độ" để lấy) */
+const DIEM=[
+  {ten:"Trụ sở HĐND - UBND xã La Lay",loai:"hc",lat:null,lon:null,mota:"Thôn A Rong, xã La Lay",nguon:""},
+  {ten:"Trung tâm Phục vụ hành chính công xã",loai:"hc",lat:null,lon:null,mota:"",nguon:""},
+  {ten:"Nhà văn hóa thôn Ty Nê",loai:"hc",lat:null,lon:null,mota:"Điểm hỗ trợ dịch vụ công tại thôn",nguon:""},
+  {ten:"Nhà văn hóa thôn A Bung",loai:"hc",lat:null,lon:null,mota:"Điểm hỗ trợ dịch vụ công tại thôn",nguon:""},
+  {ten:"Nhà văn hóa thôn La Lay",loai:"hc",lat:null,lon:null,mota:"Điểm hỗ trợ dịch vụ công tại thôn",nguon:""},
+  {ten:"Nhà văn hóa thôn A Rong",loai:"hc",lat:null,lon:null,mota:"Điểm hỗ trợ dịch vụ công tại thôn",nguon:""},
+  {ten:"Nhà văn hóa thôn A Ngo",loai:"hc",lat:null,lon:null,mota:"Điểm hỗ trợ dịch vụ công tại thôn",nguon:""},
+  {ten:"Trạm Y tế xã",loai:"hc",lat:null,lon:null,mota:"",nguon:""},
+  {ten:"Trường TH&THCS A Bung",loai:"hc",lat:null,lon:null,mota:"",nguon:""},
+  {ten:"Trường TH&THCS A Ngo",loai:"hc",lat:null,lon:null,mota:"",nguon:""},
+  {ten:"Cửa khẩu Quốc tế La Lay",loai:"ck",lat:16.31325,lon:106.9669,mota:"Cửa khẩu biên giới Việt Nam - Lào",nguon:"OpenStreetMap"},
+  {ten:"Khu kiểm soát cửa khẩu La Lay",loai:"ck",lat:16.31484,lon:106.96862,mota:"",nguon:"OpenStreetMap"},
+  {ten:"A Bung",loai:"dc",lat:16.36772,lon:107.02586,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"A Ròng Trên",loai:"dc",lat:16.36384,lon:107.01748,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"A Đeng",loai:"dc",lat:16.36627,lon:107.01347,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"Pire 1",loai:"dc",lat:16.36604,lon:107.02719,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"Pire 2",loai:"dc",lat:16.36129,lon:107.02473,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"Làng Hang",loai:"dc",lat:16.33751,lon:106.99085,mota:"Khu dân cư",nguon:"OpenStreetMap"},
+  {ten:"Nhà nghỉ Việt Lào",loai:"dv",lat:16.36289,lon:107.01784,mota:"Nhà nghỉ",nguon:"OpenStreetMap"},
+  {ten:"Xăng dầu An Phú 2",loai:"dv",lat:16.35649,lon:107.0001,mota:"Cây xăng",nguon:"OpenStreetMap"},
+  {ten:"Cây xăng (chưa có tên)",loai:"dv",lat:16.37862,lon:107.00087,mota:"Cây xăng",nguon:"OpenStreetMap"},
+  {ten:"Điểm ngắm thác",loai:"tn",lat:16.31683,lon:106.97786,mota:"Gần khu vực cửa khẩu",nguon:"OpenStreetMap"},
+  {ten:"Núi Ca Cút",loai:"tn",lat:16.44862,lon:107.13023,mota:"Đỉnh núi trên ranh giới phía Bắc của xã",nguon:"OpenStreetMap"}
+];
+/* ===== HẾT PHẦN DỮ LIỆU ===== */
+const $=s=>document.querySelector(s);
+const ring=RANH_GIOI.map(([x,y])=>[y,x]);
+const bounds=L.latLngBounds(ring);
+const map=L.map("map",{zoomControl:true,minZoom:11,maxBounds:bounds.pad(0.6),maxBoundsViscosity:0.8}).fitBounds(bounds,{padding:[16,16]});
+const nen={
+ "Vệ tinh":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Ảnh vệ tinh © Esri"}),
+ "Bản đồ đường":L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+ "Địa hình":L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenStreetMap, SRTM · OpenTopoMap"})
+};
+nen["Vệ tinh"].addTo(map);
+const rg=L.polygon(ring,{color:"#ffd34d",weight:3,dashArray:"8 6",fillColor:"#ffd34d",fillOpacity:.06}).addTo(map).bindTooltip("Ranh giới xã La Lay (tham khảo, theo OpenStreetMap)",{sticky:true});
+L.control.layers(nen,{"Ranh giới xã":rg},{collapsed:true}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+const gm=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
+const dir=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bat=Object.fromEntries(Object.keys(LOAI).map(k=>[k,true]));
+const mk=DIEM.map((d,i)=>{if(d.lat==null)return null;const c=LOAI[d.loai];
+  const m=L.circleMarker([d.lat,d.lon],{radius:8,color:"#fff",weight:2,fillColor:c.mau,fillOpacity:1});
+  m.bindPopup(`<div class="pop"><b>${esc(d.ten)}</b><br>${esc(c.ten)}${d.mota?" · "+esc(d.mota):""}<br><a href="${dir(d.lat,d.lon)}" target="_blank" rel="noopener">Chỉ đường</a><a href="${gm(d.lat,d.lon)}" target="_blank" rel="noopener">Mở Google Maps</a><div class="src">Tọa độ: ${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}${d.nguon?" · Nguồn: "+esc(d.nguon):""}</div></div>`);
+  const nhan=d.ten==="Cửa khẩu Quốc tế La Lay"||d.loai==="dc";m.bindTooltip(esc(d.ten),{permanent:nhan,direction:"right",offset:[8,0],className:"lbl"+(d.loai==="dc"?" lbl-dc":"")});
+  return m});
+function ve(){const q=$("#q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+  const khop=d=>!q||(d.ten+" "+d.mota).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").includes(q);
+  let h="";for(const k in LOAI){const ds=DIEM.map((d,i)=>[d,i]).filter(([d])=>d.loai===k&&bat[k]&&khop(d));if(!ds.length)continue;
+    h+=`<div class="grp">${LOAI[k].ten} (${ds.length})</div>`+ds.map(([d,i])=>`<button class="item" data-i="${i}"><i style="background:${LOAI[k].mau}"></i><div><b>${esc(d.ten)}${d.lat==null?'<span class="pend">Chờ cập nhật</span>':""}</b><span>${esc(d.mota||LOAI[k].ten)}</span></div></button>`).join("")}
+  $("#list").innerHTML=h||'<p style="padding:14px;color:var(--muted)">Không tìm thấy điểm phù hợp.</p>';
+  DIEM.forEach((d,i)=>{const m=mk[i];if(!m)return;const show=bat[d.loai]&&khop(d);show?m.addTo(map):m.remove()})}
+$("#chips").innerHTML=Object.entries(LOAI).map(([k,c])=>`<button class="chip" data-k="${k}" aria-pressed="true"><i style="background:${c.mau}"></i>${c.ten}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;bat[k]=!bat[k];b.setAttribute("aria-pressed",bat[k]);ve()};
+$("#q").oninput=ve;
+$("#list").onclick=e=>{const b=e.target.closest(".item");if(!b)return;const i=+b.dataset.i,d=DIEM[i];
+  if(d.lat==null){toast(`<b>${esc(d.ten)}</b> chưa có tọa độ. Bấm “Lấy tọa độ” rồi chạm đúng vị trí trên bản đồ để lấy tọa độ gửi Phòng Văn hóa - Xã hội cập nhật.`);return}
+  map.flyTo([d.lat,d.lon],16,{duration:.8});setTimeout(()=>mk[i].openPopup(),850);if(innerWidth<=820)$("#map").scrollIntoView({behavior:"smooth"})};
+$("#btnAll").onclick=()=>map.flyToBounds(bounds,{padding:[16,16]});
+let me;$("#btnMe").onclick=()=>{if(!navigator.geolocation)return toast("Thiết bị không hỗ trợ định vị.");
+  navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];me&&me.remove();
+    me=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:"#1a73e8",fillOpacity:1}).addTo(map).bindPopup("Vị trí của bạn").openPopup();map.flyTo(ll,16)},
+    ()=>toast("Không lấy được vị trí. Hãy bật định vị (GPS) và cho phép trình duyệt truy cập vị trí."),{enableHighAccuracy:true,timeout:15000})};
+let pick=false,pin;
+$("#btnPick").onclick=e=>{pick=!pick;e.currentTarget.classList.toggle("on",pick);e.currentTarget.setAttribute("aria-pressed",pick);map.getContainer().style.cursor=pick?"crosshair":"";
+  if(pick)toast("Chạm vào vị trí cần lấy tọa độ trên bản đồ.");else{$("#coord").classList.remove("show");pin&&pin.remove()}};
+map.on("click",e=>{if(!pick)return;const la=e.latlng.lat.toFixed(6),lo=e.latlng.lng.toFixed(6);pin&&pin.remove();pin=L.marker(e.latlng).addTo(map);
+  const t=`${la}, ${lo}`;toast(`Tọa độ: <code>${t}</code> <button class="btn" id="cp">Sao chép</button> <a class="btn" href="${gm(la,lo)}" target="_blank" rel="noopener">Google Maps</a>`,true);
+  $("#cp").onclick=()=>navigator.clipboard.writeText(t).then(()=>{$("#cp").textContent="Đã chép"})});
+let tt;function toast(h,keep){const c=$("#coord");c.innerHTML=h;c.classList.add("show");clearTimeout(tt);if(!keep)tt=setTimeout(()=>c.classList.remove("show"),5000)}
+const zl=()=>map.getContainer().classList.toggle("z-lo",map.getZoom()<14);map.on("zoomend",zl);zl();
+ve();
+</script>
+</body>
+</html>

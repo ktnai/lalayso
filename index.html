@@ -18,7 +18,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}a
 .ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}
 .ps a.home{color:#17261f;background:#e9a91c;font-weight:800;letter-spacing:.06em;margin-right:6px}
 .hero{background:#2a7fc9;line-height:0}.hero picture,.hero img{display:block;width:100%;height:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;padding:34px 0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;padding:34px 0}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,38,31,.12)}
 .card .top{padding:24px 24px 18px;color:#fff}.card.ai .top{background:linear-gradient(135deg,#1d5a40,#2f7d58)}.card.dvc .top{background:linear-gradient(135deg,#0f5e9c,#2a7fc0)}
@@ -26,13 +26,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}a
 .card h2{font-size:26px;margin-top:6px}.card .body{padding:18px 24px 22px;flex:1;display:flex;flex-direction:column}
 .card ul{margin:0 0 18px;padding-left:20px}.card li{margin:4px 0}
 .card .go{margin-top:auto;align-self:flex-start;font-weight:700;padding:10px 16px;border-radius:10px;color:#fff}
-.card.ai .go{background:var(--brand)}.card.dvc .go{background:var(--dvc)}
+.card.map .top{background:linear-gradient(135deg,#8a5a00,#c98a12)}.card.map .go{background:#8a5a00}.card.ai .go{background:var(--brand)}.card.dvc .go{background:var(--dvc)}
 footer{background:#0f2a1e;color:#d6e3da;padding:24px 0;font-size:14px}footer a{color:var(--accent)}footer p{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="./" aria-current="page">LA LAY SỐ</a><a href="binh-dan-hoc-ai/">Bình dân học AI</a><a href="dich-vu-cong/">Dịch vụ công</a></nav></div>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="./" aria-current="page">LA LAY SỐ</a><a href="binh-dan-hoc-ai/">Bình dân học AI</a><a href="dich-vu-cong/">Dịch vụ công</a><a href="ban-do/">Bản đồ số</a></nav></div>
 <header class="hero">
   <picture>
     <source media="(max-width:760px)" srcset="anh/banner-m.jpg">
@@ -58,6 +58,14 @@ footer{background:#0f2a1e;color:#d6e3da;padding:24px 0;font-size:14px}footer a{c
         <li>Hướng dẫn nộp hồ sơ trực tuyến</li>
         <li>Điểm hỗ trợ tại 05 thôn, đăng ký được hướng dẫn</li>
       </ul><span class="go">Vào ứng dụng →</span></div>
+    </a>
+    <a class="card map" href="ban-do/">
+      <div class="top"><div class="kicker">Ứng dụng</div><h2>Bản đồ số xã La Lay</h2></div>
+      <div class="body"><ul>
+        <li>Ranh giới xã trên ảnh vệ tinh, bản đồ đường, địa hình</li>
+        <li>Cửa khẩu, khu dân cư, dịch vụ; chỉ đường bằng Google Maps</li>
+        <li>Lấy tọa độ để cập nhật các điểm của xã</li>
+      </ul><span class="go">Mở bản đồ →</span></div>
     </a>
   </section>
 </main>
