@@ -81,7 +81,7 @@ table.tt td{vertical-align:top;padding:10px 8px}table.tt thead th{background:var
 .poster{display:none;text-align:center;padding:20px;font-family:var(--body)}
 .poster h1{font-size:34px;color:#0f5e9c}.poster .qr{width:330px;height:330px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+.gform{display:block;width:100%;height:2150px;border:0}@media(max-width:560px){.gform{height:2450px}}</style>
 </head>
 <body>
 <style>.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1160px;margin:0 auto;padding:0 20px}.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#fff;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current="page"]{background:#e9a91c;color:#17261f}</style>
@@ -326,41 +326,19 @@ function poster(n){const t=CFG.thon[n-1],p=$("#poster");
 
 /* ---------- ĐĂNG KÝ HƯỚNG DẪN ---------- */
 function register(tt){
+  const F="https://docs.google.com/forms/d/e/1FAIpQLSfFgp0uLRgjZAn1zFP32NqCNrVPdfthZTtFHEVxnMR7aMPEKw/viewform";
+  const LV={"Hộ tịch":"Hộ tịch (khai sinh, khai tử, kết hôn...)","Liên thông":"Thủ tục liên thông (khai sinh – thường trú – thẻ BHYT...)"};
+  const t=TTHC.find(x=>x.id===tt),q=new URLSearchParams({usp:"pp_url"});
+  if(THON>=1&&THON<=CFG.thon.length)q.set("entry.543439751",CFG.thon[THON-1].ten);
+  if(t){q.set("entry.1137486256",LV[t.lv]||t.lv);q.set("entry.2083341235",t.ten)}
+  const url=F+"?"+q.toString();
   app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Đăng ký được hướng dẫn</div>
   <h1 class="ptitle">Đăng ký được hướng dẫn</h1>
-  <p>Điền vài thông tin để cán bộ hoặc Tổ công nghệ số cộng đồng liên hệ hướng dẫn. Đây là <b>yêu cầu tư vấn</b>, không phải nộp hồ sơ thủ tục hành chính.</p>
-  <form class="card" id="f">
-    <div class="row"><div><label for="ten">Tên gọi để cán bộ xưng hô</label><input id="ten" type="text" maxlength="60" placeholder="VD: Bác Hồ Văn A"></div>
-    <div><label for="thon">Thôn</label><select id="thon">${CFG.thon.map((t,i)=>`<option value="${i}" ${THON===i+1?"selected":""}>${esc(t.ten)}</option>`).join("")}<option value="-1">Khác</option></select></div></div>
-    <label for="tt">Cần hướng dẫn thủ tục</label><select id="tt"><optgroup label="Thường gặp">${TTHC.filter(t=>t.uuTien).map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}</optgroup>${LINH_VUC.map(l=>`<optgroup label="${esc(l)}">${TTHC.filter(t=>t.lv===l&&!t.uuTien).map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}</optgroup>`).join("")}<option value="khac">Thủ tục khác / chưa biết thủ tục nào</option></select>
-    <label for="nd">Bà con cần giúp việc gì? (ngắn gọn)</label><textarea id="nd" rows="3" maxlength="400" placeholder="VD: Chưa biết cần giấy tờ gì; chưa đăng nhập được VNeID…"></textarea>
-    <div class="row"><div><label for="cach">Muốn được hỗ trợ bằng cách</label><select id="cach"><option>Gọi điện lại cho tôi</option><option>Gặp trực tiếp tại nhà văn hóa thôn</option><option>Đến Trung tâm Phục vụ hành chính công xã</option></select></div>
-    <div><label for="sdt">Số điện thoại liên hệ</label><input id="sdt" type="tel" maxlength="15" placeholder="Để cán bộ gọi lại"></div></div>
-    <p class="pending" style="font-style:normal;font-size:14.5px">🔒 Không ghi số định danh cá nhân, mật khẩu, mã OTP vào phiếu. Trang này không lưu thông tin của bà con; phiếu được gửi trực tiếp qua điện thoại/Zalo của bà con đến đầu mối hỗ trợ.</p>
-    <div class="actions"><button class="btn">Tạo phiếu yêu cầu</button></div></form>
-  <div id="out"></div></div>`;
-  $("#f").onsubmit=e=>{e.preventDefault();
-    const th=+$("#thon").value,tObj=TTHC.find(x=>x.id===$("#tt").value);
-    const msg=`PHIẾU YÊU CẦU HƯỚNG DẪN TTHC – La Lay DVC không khoảng cách
-- Người yêu cầu: ${$("#ten").value.trim()||"(không ghi)"}
-- Thôn: ${th>=0?CFG.thon[th].ten:"Khác"}
-- Thủ tục: ${tObj?tObj.ten:"Thủ tục khác / chưa xác định"}
-- Nội dung: ${$("#nd").value.trim()||"(không ghi)"}
-- Hình thức hỗ trợ: ${$("#cach").value}
-- SĐT liên hệ: ${$("#sdt").value.trim()||"(không ghi)"}
-- Thời gian gửi: ${new Date().toLocaleString("vi-VN")}`;
-    const dm=th>=0?CFG.thon[th]:null;const ph=(dm&&dm.sdt)||CFG.zalo||CFG.hotline;
-    $("#out").innerHTML=`<div class="card"><h2 style="font-size:20px">Phiếu yêu cầu đã sẵn sàng</h2>
-      <pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font:15px/1.55 var(--body)">${esc(msg)}</pre>
-      ${ph?`<p>Chọn một cách gửi:</p><div class="actions">
-        <button class="btn" id="zl">Gửi qua Zalo</button>
-        <a class="btn alt" href="sms:${esc(ph)}?body=${encodeURIComponent(msg)}">Gửi tin nhắn SMS</a>
-        <a class="btn alt" href="tel:${esc(ph)}">Gọi ${esc(ph)}</a></div>
-        <p class="pending" style="font-style:normal;font-size:14.5px">Gửi qua Zalo: phiếu được sao chép sẵn, bà con mở Zalo rồi dán vào ô tin nhắn.</p>`
-      :`<div class="note">Số điện thoại/Zalo đầu mối đang chờ cập nhật. Bà con sao chép phiếu, hoặc đưa phiếu này cho Tổ công nghệ số cộng đồng tại nhà văn hóa thôn, hoặc đến ${esc(CFG.ttpvhcc)}.</div><div class="actions"><button class="btn alt" id="cpm">Sao chép phiếu</button></div>`}</div>`;
-    if($("#zl"))$("#zl").onclick=()=>{copy(msg,"Đã sao chép phiếu – dán vào Zalo");setTimeout(()=>window.open("https://zalo.me/"+ph,"_blank","noopener"),500)};
-    if($("#cpm"))$("#cpm").onclick=()=>copy(msg,"Đã sao chép phiếu");
-    $("#out").scrollIntoView({behavior:"smooth"})}}
+  <p>Điền phiếu dưới đây để cán bộ hoặc Tổ công nghệ số cộng đồng liên hệ hướng dẫn. Đây là <b>yêu cầu tư vấn</b>, không phải nộp hồ sơ thủ tục hành chính.${t?` Thủ tục <b>${esc(t.ten)}</b> đã được điền sẵn.`:""}</p>
+  <p class="pending" style="font-style:normal;font-size:14.5px">🔒 Không ghi số định danh cá nhân, mật khẩu, mã OTP vào phiếu. Phiếu được gửi đến Ủy ban nhân dân xã La Lay qua Google Biểu mẫu; thông tin chỉ dùng để liên hệ, hướng dẫn thủ tục hành chính.</p>
+  <div class="card" style="padding:0;overflow:hidden"><iframe src="${esc(url+"&embedded=true")}" title="Phiếu yêu cầu hướng dẫn thủ tục hành chính" class="gform" loading="lazy">Đang tải phiếu…</iframe></div>
+  <div class="actions"><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener">Mở phiếu trong cửa sổ mới ↗</a></div>
+  <p class="pending" style="font-style:normal;font-size:14.5px">Không gửi được phiếu? Bà con đến nhà văn hóa thôn gặp Tổ công nghệ số cộng đồng, hoặc đến ${esc(CFG.ttpvhcc)} để được hướng dẫn trực tiếp.</p></div>`}
 
 /* ---------- HỎI ĐÁP ---------- */
 const FAQ=[
