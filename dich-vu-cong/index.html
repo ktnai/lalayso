@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Lay - Dịch vụ công không khoảng cách</title>
+<meta name="description" content="Công cụ hướng dẫn thủ tục hành chính, mã QR và điểm hỗ trợ tại 05 thôn của xã La Lay, tỉnh Quảng Trị.">
+<link rel="icon" type="image/png" href="../anh/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#16232b;--muted:#566872;--line:#dbe3e8;--brand:#0f5e9c;--brand-ink:#fff;--green:#1d5a40;--accent:#e9a91c;--soft:#e7f0f7;--warn:#b5462b;--ok:#1f7a4a;
+--display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}a{color:var(--brand)}img{max-width:100%}
+button,input,select,textarea{font:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{width:64px;height:48px;object-fit:cover;border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.logo b{font-family:var(--display);font-size:17px;line-height:1.15;display:block}.logo small{color:var(--muted);font-size:12px}
+nav.menu{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.menu a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav.menu a:hover{background:var(--soft)}nav.menu a[aria-current="page"]{color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+@media (max-width:820px){nav.menu{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}nav.menu a{white-space:nowrap}}
+.thonbar{background:var(--green);color:#fff;font-size:15px}.thonbar .wrap{padding:8px 18px}
+main{padding-bottom:40px}
+.hero{background:linear-gradient(135deg,#0f5e9c,#1d5a40);color:#fff;padding:38px 0 34px}
+.hero h1{font-size:clamp(26px,4.4vw,40px);letter-spacing:.01em}.hero p{max-width:720px;font-size:18px;opacity:.95;margin:12px 0 0}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.search{display:flex;gap:8px;margin-top:20px;max-width:640px}
+.search input{flex:1;padding:14px 16px;border-radius:12px;border:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.alt{background:var(--surface);color:var(--brand)}.btn.acc{background:var(--accent);border-color:var(--accent);color:#1b1300}.btn.sm{padding:7px 12px;min-height:38px;font-size:15px}
+.btn.green{background:var(--green);border-color:var(--green)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);display:block}
+.tile:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(15,94,156,.12)}
+.tile .ic{font-size:30px}.tile h3{font-size:19px;margin:8px 0 6px}.tile p{margin:0;color:var(--muted);font-size:15px}
+section.blk{padding:28px 0 4px}section.blk>h2{font-size:24px;margin-bottom:14px}
+.note{border-left:5px solid var(--accent);background:#fff8e6;padding:12px 16px;border-radius:10px;margin:14px 0;font-size:15.5px}
+.note.red{border-color:var(--warn);background:#fbece8}.note.blue{border-color:var(--brand);background:var(--soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#fff1cc;color:#7a5200}
+.badge.ok{background:#dff3e7;color:var(--ok)}.badge.gray{background:#e9eef1;color:var(--muted)}
+.crumb{font-size:14px;color:var(--muted);padding:18px 0 4px}.crumb a{color:var(--muted)}
+.ptitle{font-size:clamp(24px,3.6vw,32px);margin:6px 0 10px}
+.list{list-style:none;padding:0;margin:0}.list li{border-bottom:1px solid var(--line)}
+.list a{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 4px;text-decoration:none;color:var(--ink)}
+.list a:hover{background:var(--soft)}.list .t{font-weight:600}.list small{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 13px;cursor:pointer;font-size:14.5px}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;position:relative;padding:4px 0 18px 58px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font:700 19px/42px var(--display);text-align:center}
+.steps b{font-family:var(--display);display:block;font-size:18px}
+dl.info{display:grid;grid-template-columns:200px 1fr;gap:0;margin:0}dl.info dt,dl.info dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}dl.info dt{font-weight:700;color:var(--muted)}
+@media (max-width:640px){dl.info{grid-template-columns:1fr}dl.info dt{border-bottom:0;padding-bottom:0}}
+.pending{color:var(--muted);font-style:italic}
+label{display:block;font-weight:600;margin:12px 0 5px}input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1px solid #b8c6cf;border-radius:10px;background:#fff}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.qr{width:168px;height:168px;margin:10px auto;background:#fff;padding:8px;border-radius:10px}.qr img,.qr canvas{width:100%!important;height:auto!important}
+.thon{text-align:center}.thon h3{font-size:20px}
+table.st{width:100%;border-collapse:collapse;font-size:15px}table.st th,table.st td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}table.st td.n{text-align:right;font-variant-numeric:tabular-nums}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.kpi>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font:700 28px var(--display);display:block}.kpi small{color:var(--muted)}
+.bar{height:8px;background:#e3e9ed;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}details.faq summary{font-weight:700;cursor:pointer}
+footer{background:#0c2b3f;color:#d8e6ef;padding:26px 0;font-size:14.5px;margin-top:30px}footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16232b;color:#fff;padding:10px 18px;border-radius:10px;z-index:30}.toast[hidden]{display:none}
+.print-only{display:none}
+@media print{body{background:#fff}.top,.thonbar,footer,.noprint{display:none!important}body.pp main .wrap>*:not(.poster){display:none!important}body.pp .poster{display:block!important}}
+.poster{display:none;text-align:center;padding:20px;font-family:var(--body)}
+.poster h1{font-size:34px;color:#0f5e9c}.poster .qr{width:330px;height:330px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#trang-chu"><img src="../anh/logo.jpg" alt="Logo xã La Lay" width="64" height="48">
+    <span><b>LA LAY - Dịch vụ công<br>không khoảng cách</b><small>UBND xã La Lay · tỉnh Quảng Trị</small></span></a>
+  <nav class="menu" aria-label="Menu chính">
+    <a href="#trang-chu">Trang chủ</a><a href="#thu-tuc">Tra cứu thủ tục</a><a href="#huong-dan">Nộp trực tuyến</a><a href="#diem-ho-tro">Điểm hỗ trợ thôn</a><a href="#dang-ky">Đăng ký hướng dẫn</a><a href="#hoi-dap">Hỏi đáp</a><a href="#so-ho-tro">Sổ hỗ trợ</a>
+  </nav>
+</div></header>
+<div class="thonbar" id="thonbar" hidden></div>
+<main id="app"></main>
+<div class="toast" id="toast" hidden></div>
+<footer><div class="wrap">
+  <p><b>Ủy ban nhân dân xã La Lay</b> · Phòng Văn hóa - Xã hội chủ trì kỹ thuật · Trung tâm Phục vụ hành chính công xã rà soát nội dung hướng dẫn · 05 Tổ công nghệ số cộng đồng hỗ trợ tại thôn.</p>
+  <p>Công cụ này chỉ <b>hướng dẫn, hỗ trợ</b>; không tiếp nhận, giải quyết hồ sơ thủ tục hành chính. Hồ sơ được nộp và giải quyết trên hệ thống chính thức tại <a href="https://dichvucong.gov.vn" target="_blank" rel="noopener">dichvucong.gov.vn</a> hoặc tại Trung tâm Phục vụ hành chính công xã.</p>
+  <p><a href="../">← Về trang Bình dân học AI xã La Lay</a> · Bản thí điểm, chờ lãnh đạo UBND xã cho ý kiến.</p>
+</div></footer>
+
+<script>
+/* ==================== CẤU HÌNH — CẬP NHẬT TẠI ĐÂY ==================== */
+const CFG={
+  hotline:"",            // VD: "0233xxxxxxx" — đường dây hỗ trợ của Trung tâm PVHCC xã (để trống = chưa có)
+  zalo:"",               // Số điện thoại Zalo đầu mối tiếp nhận yêu cầu (để trống = chưa có)
+  ttpvhcc:"Trung tâm Phục vụ hành chính công xã La Lay",
+  diaChiTT:"",           // Địa chỉ Trung tâm PVHCC xã (chờ cập nhật)
+  gioLamViec:"",         // Giờ tiếp nhận (chờ cập nhật theo thông báo chính thức)
+  dvc:"https://dichvucong.gov.vn",
+  thon:[ // 05 thôn — cập nhật tên thôn, địa điểm và đầu mối Tổ công nghệ số cộng đồng
+    {ten:"Thôn 1",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""},
+    {ten:"Thôn 2",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""},
+    {ten:"Thôn 3",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""},
+    {ten:"Thôn 4",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""},
+    {ten:"Thôn 5",diaDiem:"Nhà văn hóa thôn",dauMoi:"",sdt:""}
+  ]
+};
+/* Danh mục thủ tục ưu tiên (tham khảo, chờ Trung tâm PVHCC xã rà soát theo danh mục TTHC được công bố).
+   Khi đã rà soát: điền noiNop, hoSo[], thoiHan, phi, luuY[], đặt duyet:true, ngayDuyet:"dd/mm/yyyy". */
+const TTHC=[
+ {id:"khai-sinh",ten:"Đăng ký khai sinh",lv:"Hộ tịch",tu:"sinh con giấy khai sinh em bé trẻ"},
+ {id:"lien-thong-khai-sinh",ten:"Liên thông: Đăng ký khai sinh - Đăng ký thường trú - Cấp thẻ BHYT cho trẻ dưới 6 tuổi",lv:"Liên thông",tu:"sinh con thường trú bảo hiểm y tế trẻ em"},
+ {id:"khai-tu",ten:"Đăng ký khai tử",lv:"Hộ tịch",tu:"mất qua đời chết"},
+ {id:"lien-thong-khai-tu",ten:"Liên thông: Đăng ký khai tử - Xóa đăng ký thường trú - Hưởng chế độ tử tuất, hỗ trợ chi phí mai táng",lv:"Liên thông",tu:"mất qua đời mai táng tử tuất"},
+ {id:"ket-hon",ten:"Đăng ký kết hôn",lv:"Hộ tịch",tu:"cưới vợ chồng hôn nhân"},
+ {id:"tinh-trang-hon-nhan",ten:"Cấp Giấy xác nhận tình trạng hôn nhân",lv:"Hộ tịch",tu:"độc thân xác nhận hôn nhân"},
+ {id:"trich-luc",ten:"Cấp bản sao trích lục hộ tịch",lv:"Hộ tịch",tu:"bản sao giấy khai sinh trích lục"},
+ {id:"chung-thuc-ban-sao",ten:"Chứng thực bản sao từ bản chính",lv:"Chứng thực",tu:"công chứng photo sao y"},
+ {id:"chung-thuc-chu-ky",ten:"Chứng thực chữ ký trong giấy tờ, văn bản",lv:"Chứng thực",tu:"chữ ký xác nhận"},
+ {id:"thuong-tru",ten:"Đăng ký thường trú",lv:"Cư trú",tu:"nhập hộ khẩu chuyển hộ khẩu cư trú"},
+ {id:"ho-kinh-doanh",ten:"Đăng ký thành lập hộ kinh doanh",lv:"Kinh tế",tu:"buôn bán quán kinh doanh"},
+ {id:"tro-cap-xa-hoi",ten:"Thực hiện, điều chỉnh, thôi hưởng trợ cấp xã hội hằng tháng",lv:"Bảo trợ xã hội",tu:"người già khuyết tật trợ cấp hộ nghèo"}
+].map(t=>Object.assign({noiNop:"",hoSo:[],thoiHan:"",phi:"",luuY:[],duyet:false,ngayDuyet:""},t));
+/* ===================================================================== */
+
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+const PEND='<span class="pending">Đang chờ Trung tâm Phục vụ hành chính công xã rà soát, cập nhật.</span>';
+const BASE=location.origin+location.pathname;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
+function copy(txt,msg){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg||"Đã sao chép")).catch(()=>{prompt("Sao chép nội dung sau:",txt)})}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* Thôn hiện tại từ mã QR (?thon=1..5) */
+const qThon=+new URLSearchParams(location.search).get("thon");
+const THON=qThon>=1&&qThon<=CFG.thon.length?qThon:0;
+if(THON){const t=CFG.thon[THON-1];const b=$("#thonbar");b.hidden=false;
+  b.innerHTML=`<div class="wrap">📍 Bạn đang ở <b>Điểm hỗ trợ ${esc(t.ten)}</b> – ${esc(t.diaDiem)}. ${t.dauMoi?`Đầu mối hỗ trợ: <b>${esc(t.dauMoi)}</b>${t.sdt?` – <a style="color:#fff" href="tel:${esc(t.sdt)}">${esc(t.sdt)}</a>`:""}.`:"Cần giúp đỡ, hãy hỏi Tổ công nghệ số cộng đồng của thôn."}</div>`}
+
+function contactLine(){
+  const p=[];if(CFG.hotline)p.push(`Đường dây hỗ trợ: <a href="tel:${esc(CFG.hotline)}"><b>${esc(CFG.hotline)}</b></a>`);
+  if(CFG.zalo)p.push(`Zalo: <a href="https://zalo.me/${esc(CFG.zalo)}" target="_blank" rel="noopener"><b>${esc(CFG.zalo)}</b></a>`);
+  return p.length?p.join(" · "):`Số điện thoại hỗ trợ: <span class="pending">chờ cập nhật</span>. Bà con có thể đến Nhà văn hóa thôn hoặc ${esc(CFG.ttpvhcc)}.`}
+
+/* ---------- TRANG CHỦ ---------- */
+function home(){
+  app.innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow">UBND xã La Lay · Cải cách hành chính gắn với chuyển đổi số</div>
+    <h1>LA LAY - DỊCH VỤ CÔNG KHÔNG KHOẢNG CÁCH</h1>
+    <p>Tra cứu thủ tục, chuẩn bị hồ sơ, làm dịch vụ công trực tuyến ngay tại thôn – có Tổ công nghệ số cộng đồng giúp đỡ, đỡ phải đi lại nhiều lần.</p>
+    <form class="search" onsubmit="event.preventDefault();location.hash='thu-tuc?q='+encodeURIComponent(this.q.value)">
+      <input name="q" type="text" placeholder="Bà con cần làm gì? VD: khai sinh, kết hôn…" aria-label="Tìm thủ tục">
+      <button class="btn acc">Tìm</button></form>
+  </div></section>
+  <div class="wrap">
+  <section class="blk"><h2>Bà con cần làm gì?</h2><div class="grid">
+    <a class="tile" href="#thu-tuc"><div class="ic">📋</div><h3>Tra cứu thủ tục</h3><p>Danh mục thủ tục thường gặp, hồ sơ cần chuẩn bị và đường dẫn đến hệ thống chính thức.</p></a>
+    <a class="tile" href="#huong-dan"><div class="ic">📱</div><h3>Nộp hồ sơ trực tuyến</h3><p>7 bước làm dịch vụ công trên điện thoại bằng tài khoản định danh điện tử VNeID.</p></a>
+    <a class="tile" href="#diem-ho-tro"><div class="ic">🏠</div><h3>Điểm hỗ trợ tại 05 thôn</h3><p>Mã QR và Tổ công nghệ số cộng đồng tại nhà văn hóa thôn.</p></a>
+    <a class="tile" href="#dang-ky"><div class="ic">🙋</div><h3>Đăng ký được hướng dẫn</h3><p>Gửi yêu cầu để cán bộ, Tổ công nghệ số liên hệ hướng dẫn.</p></a>
+  </div></section>
+  <section class="blk"><h2>Thủ tục thường gặp</h2><div class="card"><ul class="list">
+    ${TTHC.slice(0,6).map(itemRow).join("")}</ul>
+    <div class="actions"><a class="btn alt sm" href="#thu-tuc">Xem tất cả ${TTHC.length} thủ tục →</a></div></div></section>
+  <section class="blk"><h2>Lưu ý an toàn</h2>
+    <div class="note red">🔒 <b>Không đưa mật khẩu, mã OTP</b> tài khoản VNeID, ngân hàng cho bất kỳ ai – kể cả người xưng là cán bộ. Tổ công nghệ số cộng đồng <b>chỉ hướng dẫn thao tác</b>, không thu hồ sơ, không thu phí, không giữ tài khoản của bà con.</div>
+    <div class="note blue">🌐 Chỉ nộp hồ sơ trên trang chính thức <b>dichvucong.gov.vn</b> hoặc ứng dụng <b>VNeID</b>. Cảnh giác với trang web, tin nhắn giả mạo cơ quan nhà nước.</div>
+    <p>${contactLine()}</p></section>
+  </div>`}
+function itemRow(t){return `<li><a href="#thu-tuc/${t.id}"><span><span class="t">${esc(t.ten)}</span><br><small>${esc(t.lv)}</small></span>${t.duyet?'<span class="badge ok">Đã rà soát</span>':'<span class="badge">Chờ rà soát</span>'}</a></li>`}
+
+/* ---------- DANH MỤC THỦ TỤC ---------- */
+function listPage(q){
+  const lvs=[...new Set(TTHC.map(t=>t.lv))];let cur="";
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Tra cứu thủ tục</div>
+  <h1 class="ptitle">Tra cứu thủ tục hành chính</h1>
+  <div class="note">Danh mục ưu tiên hướng dẫn tại xã. Nội dung từng thủ tục được Trung tâm Phục vụ hành chính công xã rà soát trước khi công khai. Thông tin chính thức, đầy đủ nhất luôn ở <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</div>
+  <label for="q">Tìm nhanh (gõ không dấu cũng được)</label><input id="q" type="text" value="${esc(q||"")}" placeholder="VD: khai sinh, chung thuc, ho kinh doanh…">
+  <div class="chips" role="group" aria-label="Lĩnh vực"><button class="chip" aria-pressed="true" data-lv="">Tất cả</button>${lvs.map(l=>`<button class="chip" aria-pressed="false" data-lv="${esc(l)}">${esc(l)}</button>`).join("")}</div>
+  <div class="card"><ul class="list" id="res"></ul><p id="none" hidden>Chưa có thủ tục phù hợp trong danh mục. Bà con có thể <a href="#dang-ky">đăng ký được hướng dẫn</a> hoặc tìm trên <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</p></div></div>`;
+  const draw=()=>{const k=norm($("#q").value.trim());const r=TTHC.filter(t=>(!cur||t.lv===cur)&&(!k||norm(t.ten+" "+t.lv+" "+t.tu).includes(k)||k.split(/\s+/).every(w=>norm(t.ten+" "+t.tu).includes(w))));
+    $("#res").innerHTML=r.map(itemRow).join("");$("#none").hidden=r.length>0};
+  $("#q").oninput=draw;app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cur=b.dataset.lv;app.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});draw()}
+
+/* ---------- CHI TIẾT THỦ TỤC ---------- */
+function detail(id){
+  const t=TTHC.find(x=>x.id===id);if(!t)return listPage();
+  const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:PEND;
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › <a href="#thu-tuc">Tra cứu thủ tục</a> › ${esc(t.lv)}</div>
+  <h1 class="ptitle">${esc(t.ten)}</h1>
+  ${t.duyet?`<span class="badge ok">Đã được Trung tâm PVHCC xã rà soát${t.ngayDuyet?" ngày "+esc(t.ngayDuyet):""}</span>`:`<div class="note">⚠️ Nội dung chi tiết của thủ tục này <b>đang chờ rà soát</b>. Bà con xem thông tin chính thức trên Cổng Dịch vụ công quốc gia hoặc hỏi Tổ công nghệ số cộng đồng, Trung tâm Phục vụ hành chính công xã.</div>`}
+  <div class="card"><dl class="info">
+    <dt>Lĩnh vực</dt><dd>${esc(t.lv)}</dd>
+    <dt>Nơi tiếp nhận</dt><dd>${t.noiNop?esc(t.noiNop):PEND}</dd>
+    <dt>Hồ sơ cần chuẩn bị</dt><dd>${li(t.hoSo)}</dd>
+    <dt>Thời hạn giải quyết</dt><dd>${t.thoiHan?esc(t.thoiHan):PEND}</dd>
+    <dt>Phí, lệ phí</dt><dd>${t.phi?esc(t.phi):PEND}</dd>
+    <dt>Lưu ý</dt><dd>${li(t.luuY)}</dd></dl></div>
+  <div class="card"><h2 style="font-size:20px">Làm thủ tục này trực tuyến</h2>
+    <ol class="steps" style="margin-top:12px">
+      <li><b>Mở Cổng Dịch vụ công quốc gia</b>Bấm nút bên dưới, đăng nhập bằng tài khoản định danh điện tử VNeID.</li>
+      <li><b>Tìm đúng tên thủ tục</b>Dán tên thủ tục vào ô tìm kiếm (bấm "Sao chép tên thủ tục"), chọn cơ quan thực hiện là xã La Lay, tỉnh Quảng Trị.</li>
+      <li><b>Điền tờ khai, đính kèm giấy tờ rồi nộp</b>Ghi lại mã hồ sơ để theo dõi. Xem chi tiết tại mục <a href="#huong-dan">Nộp trực tuyến</a>.</li></ol>
+    <div class="actions"><a class="btn" href="${CFG.dvc}" target="_blank" rel="noopener">Mở Cổng Dịch vụ công ↗</a>
+      <button class="btn alt" id="cp">Sao chép tên thủ tục</button>
+      <a class="btn green" href="#dang-ky?tt=${t.id}">Đăng ký được hướng dẫn</a></div></div></div>`;
+  $("#cp").onclick=()=>copy(t.ten,"Đã sao chép tên thủ tục")}
+
+/* ---------- HƯỚNG DẪN NỘP TRỰC TUYẾN ---------- */
+function guide(){
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Nộp trực tuyến</div>
+  <h1 class="ptitle">7 bước làm dịch vụ công trực tuyến</h1>
+  <p>Áp dụng chung cho các thủ tục được cung cấp trực tuyến. Mỗi thủ tục có thể có yêu cầu riêng – bà con xem kỹ trên trang thủ tục.</p>
+  <div class="card"><ol class="steps">
+    <li><b>Chuẩn bị</b>Điện thoại có kết nối Internet; tài khoản định danh điện tử VNeID đã kích hoạt (nhiều dịch vụ yêu cầu tài khoản mức 2); giấy tờ cần nộp được chụp rõ nét, đủ 4 góc.</li>
+    <li><b>Vào trang chính thức</b>Truy cập <a href="${CFG.dvc}" target="_blank" rel="noopener">dichvucong.gov.vn</a>. Một số dịch vụ liên thông cũng có thể thực hiện trên ứng dụng VNeID.</li>
+    <li><b>Đăng nhập</b>Chọn đăng nhập bằng tài khoản định danh điện tử VNeID và xác nhận trên ứng dụng VNeID của chính mình.</li>
+    <li><b>Tìm thủ tục, chọn cơ quan thực hiện</b>Gõ tên thủ tục vào ô tìm kiếm, chọn đúng cơ quan: UBND xã La Lay (hoặc cơ quan được nêu tại thủ tục), tỉnh Quảng Trị.</li>
+    <li><b>Điền tờ khai, đính kèm giấy tờ</b>Kiểm tra kỹ họ tên, ngày sinh, số định danh cá nhân trước khi bấm nộp.</li>
+    <li><b>Nộp hồ sơ, ghi lại mã hồ sơ</b>Nếu thủ tục có thu phí, lệ phí thì thanh toán trực tuyến theo hướng dẫn trên hệ thống.</li>
+    <li><b>Theo dõi và nhận kết quả</b>Xem trạng thái tại mục quản lý hồ sơ; bổ sung khi được yêu cầu; nhận kết quả theo hình thức đã chọn.</li></ol></div>
+  <div class="note red">🔒 Bà con tự nhập mật khẩu và mã OTP trên điện thoại của mình. Người hỗ trợ không được hỏi, ghi lại hay giữ mật khẩu, mã OTP.</div>
+  <div class="actions"><a class="btn" href="${CFG.dvc}" target="_blank" rel="noopener">Mở Cổng Dịch vụ công ↗</a><a class="btn alt" href="#dang-ky">Cần người hướng dẫn</a></div></div>`}
+
+/* ---------- ĐIỂM HỖ TRỢ + QR ---------- */
+function points(){
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Điểm hỗ trợ tại thôn</div>
+  <h1 class="ptitle">05 điểm hỗ trợ tại thôn</h1>
+  <p>Mỗi nhà văn hóa thôn có mã QR dẫn vào công cụ này và đầu mối Tổ công nghệ số cộng đồng giúp bà con chưa có điện thoại thông minh hoặc chưa quen thao tác.</p>
+  <div class="grid">${CFG.thon.map((t,i)=>`<div class="card thon"><h3>${esc(t.ten)}</h3><div class="pending" style="font-style:normal">${esc(t.diaDiem)}</div>
+    <div class="qr" id="qr${i+1}"></div>
+    <div>Đầu mối: ${t.dauMoi?`<b>${esc(t.dauMoi)}</b>`:'<span class="pending">chờ cập nhật</span>'}${t.sdt?`<br><a href="tel:${esc(t.sdt)}">${esc(t.sdt)}</a>`:""}</div>
+    <div class="actions" style="justify-content:center"><button class="btn sm alt noprint" data-p="${i+1}">🖨️ In tờ mã QR</button></div></div>`).join("")}</div>
+  <div class="note blue noprint">Cán bộ in tờ mã QR (khổ A4), dán tại nhà văn hóa thôn và vị trí sinh hoạt cộng đồng. Mỗi mã QR gắn với một thôn để người dân thấy đúng đầu mối hỗ trợ của thôn mình.</div>
+  <div class="poster" id="poster"></div></div>`;
+  CFG.thon.forEach((t,i)=>qr($("#qr"+(i+1)),BASE+"?thon="+(i+1),150));
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>poster(+b.dataset.p))}
+function qr(el,text,size){el.innerHTML="";if(window.QRCode){new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}else{el.innerHTML='<small class="pending">Không tải được thư viện mã QR – kiểm tra kết nối Internet.</small>'}}
+function poster(n){const t=CFG.thon[n-1],p=$("#poster");
+  p.innerHTML=`<img src="../anh/logo.jpg" alt="" style="width:150px;border-radius:12px"><h1>LA LAY - DỊCH VỤ CÔNG<br>KHÔNG KHOẢNG CÁCH</h1>
+  <h2 style="margin:10px 0">ĐIỂM HỖ TRỢ ${esc(t.ten.toUpperCase())}</h2><p style="font-size:20px">Quét mã để tra cứu thủ tục, xem hướng dẫn<br>làm dịch vụ công trực tuyến và đăng ký được hướng dẫn</p>
+  <div class="qr" id="pq"></div><p style="font-size:18px">Đầu mối Tổ công nghệ số cộng đồng: <b>${esc(t.dauMoi||"………………………………")}</b> &nbsp; ĐT: <b>${esc(t.sdt||"………………")}</b></p>
+  <p style="font-size:17px;border:2px solid #b5462b;border-radius:10px;padding:10px">🔒 Không đưa mật khẩu, mã OTP cho bất kỳ ai. Tổ hỗ trợ không thu hồ sơ, không thu phí.</p><p>UBND xã La Lay</p>`;
+  qr($("#pq"),BASE+"?thon="+n,310);document.body.classList.add("pp");setTimeout(()=>{print();document.body.classList.remove("pp")},400)}
+
+/* ---------- ĐĂNG KÝ HƯỚNG DẪN ---------- */
+function register(tt){
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Đăng ký được hướng dẫn</div>
+  <h1 class="ptitle">Đăng ký được hướng dẫn</h1>
+  <p>Điền vài thông tin để cán bộ hoặc Tổ công nghệ số cộng đồng liên hệ hướng dẫn. Đây là <b>yêu cầu tư vấn</b>, không phải nộp hồ sơ thủ tục hành chính.</p>
+  <form class="card" id="f">
+    <div class="row"><div><label for="ten">Tên gọi để cán bộ xưng hô</label><input id="ten" type="text" maxlength="60" placeholder="VD: Bác Hồ Văn A"></div>
+    <div><label for="thon">Thôn</label><select id="thon">${CFG.thon.map((t,i)=>`<option value="${i}" ${THON===i+1?"selected":""}>${esc(t.ten)}</option>`).join("")}<option value="-1">Khác</option></select></div></div>
+    <label for="tt">Cần hướng dẫn thủ tục</label><select id="tt">${TTHC.map(t=>`<option value="${t.id}" ${t.id===tt?"selected":""}>${esc(t.ten)}</option>`).join("")}<option value="khac">Thủ tục khác / chưa biết thủ tục nào</option></select>
+    <label for="nd">Bà con cần giúp việc gì? (ngắn gọn)</label><textarea id="nd" rows="3" maxlength="400" placeholder="VD: Chưa biết cần giấy tờ gì; chưa đăng nhập được VNeID…"></textarea>
+    <div class="row"><div><label for="cach">Muốn được hỗ trợ bằng cách</label><select id="cach"><option>Gọi điện lại cho tôi</option><option>Gặp trực tiếp tại nhà văn hóa thôn</option><option>Đến Trung tâm Phục vụ hành chính công xã</option></select></div>
+    <div><label for="sdt">Số điện thoại liên hệ</label><input id="sdt" type="tel" maxlength="15" placeholder="Để cán bộ gọi lại"></div></div>
+    <p class="pending" style="font-style:normal;font-size:14.5px">🔒 Không ghi số định danh cá nhân, mật khẩu, mã OTP vào phiếu. Trang này không lưu thông tin của bà con; phiếu được gửi trực tiếp qua điện thoại/Zalo của bà con đến đầu mối hỗ trợ.</p>
+    <div class="actions"><button class="btn">Tạo phiếu yêu cầu</button></div></form>
+  <div id="out"></div></div>`;
+  $("#f").onsubmit=e=>{e.preventDefault();
+    const th=+$("#thon").value,tObj=TTHC.find(x=>x.id===$("#tt").value);
+    const msg=`PHIẾU YÊU CẦU HƯỚNG DẪN TTHC – La Lay DVC không khoảng cách
+- Người yêu cầu: ${$("#ten").value.trim()||"(không ghi)"}
+- Thôn: ${th>=0?CFG.thon[th].ten:"Khác"}
+- Thủ tục: ${tObj?tObj.ten:"Thủ tục khác / chưa xác định"}
+- Nội dung: ${$("#nd").value.trim()||"(không ghi)"}
+- Hình thức hỗ trợ: ${$("#cach").value}
+- SĐT liên hệ: ${$("#sdt").value.trim()||"(không ghi)"}
+- Thời gian gửi: ${new Date().toLocaleString("vi-VN")}`;
+    const dm=th>=0?CFG.thon[th]:null;const ph=(dm&&dm.sdt)||CFG.zalo||CFG.hotline;
+    $("#out").innerHTML=`<div class="card"><h2 style="font-size:20px">Phiếu yêu cầu đã sẵn sàng</h2>
+      <pre style="white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font:15px/1.55 var(--body)">${esc(msg)}</pre>
+      ${ph?`<p>Chọn một cách gửi:</p><div class="actions">
+        <button class="btn" id="zl">Gửi qua Zalo</button>
+        <a class="btn alt" href="sms:${esc(ph)}?body=${encodeURIComponent(msg)}">Gửi tin nhắn SMS</a>
+        <a class="btn alt" href="tel:${esc(ph)}">Gọi ${esc(ph)}</a></div>
+        <p class="pending" style="font-style:normal;font-size:14.5px">Gửi qua Zalo: phiếu được sao chép sẵn, bà con mở Zalo rồi dán vào ô tin nhắn.</p>`
+      :`<div class="note">Số điện thoại/Zalo đầu mối đang chờ cập nhật. Bà con sao chép phiếu, hoặc đưa phiếu này cho Tổ công nghệ số cộng đồng tại nhà văn hóa thôn, hoặc đến ${esc(CFG.ttpvhcc)}.</div><div class="actions"><button class="btn alt" id="cpm">Sao chép phiếu</button></div>`}</div>`;
+    if($("#zl"))$("#zl").onclick=()=>{copy(msg,"Đã sao chép phiếu – dán vào Zalo");setTimeout(()=>window.open("https://zalo.me/"+ph,"_blank","noopener"),500)};
+    if($("#cpm"))$("#cpm").onclick=()=>copy(msg,"Đã sao chép phiếu");
+    $("#out").scrollIntoView({behavior:"smooth"})}}
+
+/* ---------- HỎI ĐÁP ---------- */
+const FAQ=[
+ ["Công cụ này có nhận hồ sơ, giải quyết thủ tục không?","Không. Công cụ chỉ hướng dẫn, hỗ trợ. Hồ sơ được nộp trên Cổng Dịch vụ công quốc gia (dichvucong.gov.vn), ứng dụng VNeID hoặc trực tiếp tại Trung tâm Phục vụ hành chính công xã."],
+ ["Tôi không có điện thoại thông minh thì làm sao?","Bà con đến nhà văn hóa thôn để Tổ công nghệ số cộng đồng hướng dẫn, hoặc đến Trung tâm Phục vụ hành chính công xã."],
+ ["Tổ công nghệ số cộng đồng có thu tiền không?","Tổ chỉ hướng dẫn, hỗ trợ thao tác; không thu hồ sơ, không thu phí, không giữ tài khoản, mật khẩu hay mã OTP của người dân. Phí, lệ phí của thủ tục (nếu có) nộp theo quy định trên hệ thống chính thức hoặc tại Trung tâm."],
+ ["Có được nhờ người khác giữ mật khẩu VNeID không?","Không nên. Mật khẩu và mã OTP chỉ do chính chủ tài khoản biết và tự nhập."],
+ ["Thông tin hướng dẫn trên trang có chắc chắn đúng không?","Nội dung được Trung tâm Phục vụ hành chính công xã rà soát trước khi đánh dấu \"Đã rà soát\". Với thủ tục còn \"Chờ rà soát\", bà con căn cứ thông tin trên Cổng Dịch vụ công quốc gia hoặc hỏi trực tiếp cán bộ."],
+ ["Quét mã QR có phải là đã nộp hồ sơ không?","Không. Quét mã QR chỉ mở trang hướng dẫn này."]];
+function faq(){app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Hỏi đáp</div><h1 class="ptitle">Hỏi đáp</h1>
+  ${FAQ.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}<p>${contactLine()}</p></div>`}
+
+/* ---------- SỔ HỖ TRỢ (dành cho Tổ CNSCĐ / Trung tâm PVHCC / Phòng VH-XH) ---------- */
+const KEY="lalay_dvc_so_ho_tro";
+const KQ=["Đã hướng dẫn xong","Đã nộp được hồ sơ trực tuyến","Chuyển Trung tâm PVHCC xã","Chưa xong, hẹn lần sau"];
+const HL=["Hài lòng","Bình thường","Chưa hài lòng","Không khảo sát"];
+const COLS=["ngay","thon","thuTuc","hinhThuc","nhom","ketQua","trong1Ngay","hailong","nguoiHoTro"];
+const HEAD=["Ngày","Thôn","Thủ tục","Hình thức","Nhóm đối tượng","Kết quả","Phản hồi trong 01 ngày làm việc","Mức độ hài lòng","Người hỗ trợ"];
+let imported=[];
+function logPage(){
+  const rows=store.get(KEY,[]);const today=new Date().toISOString().slice(0,10);
+  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> › Sổ hỗ trợ</div>
+  <h1 class="ptitle">Sổ hỗ trợ và bảng theo dõi kết quả</h1>
+  <div class="note blue">Dành cho <b>Tổ công nghệ số cộng đồng, Trung tâm PVHCC xã</b>. Sổ được lưu <b>trên chính thiết bị này</b> (không gửi lên Internet), <b>không ghi họ tên, số định danh</b> của người dân. Cuối tuần/tháng bấm "Xuất CSV" gửi Phòng Văn hóa - Xã hội; Phòng dùng "Nạp file CSV" để tổng hợp 05 thôn.</div>
+  <form class="card noprint" id="lf"><h2 style="font-size:20px">Ghi một lượt hỗ trợ</h2>
+    <div class="row"><div><label for="l1">Ngày</label><input id="l1" type="date" value="${today}" required></div>
+      <div><label for="l2">Thôn</label><select id="l2">${CFG.thon.map((t,i)=>`<option ${THON===i+1?"selected":""}>${esc(t.ten)}</option>`).join("")}<option>Trung tâm PVHCC xã</option></select></div>
+      <div><label for="l4">Hình thức</label><select id="l4"><option>Trực tiếp tại thôn</option><option>Trực tiếp tại Trung tâm</option><option>Điện thoại</option><option>Zalo/tin nhắn</option></select></div></div>
+    <label for="l3">Thủ tục</label><select id="l3">${TTHC.map(t=>`<option>${esc(t.ten)}</option>`).join("")}<option>Tài khoản VNeID / kỹ năng số chung</option><option>Thủ tục khác</option></select>
+    <div class="row"><div><label for="l5">Nhóm đối tượng</label><select id="l5"><option>Người dân tộc thiểu số</option><option>Người cao tuổi</option><option>Người ở xa trung tâm</option><option>Hộ kinh doanh, tổ chức</option><option>Khác</option></select></div>
+      <div><label for="l6">Kết quả</label><select id="l6">${KQ.map(x=>`<option>${x}</option>`).join("")}</select></div>
+      <div><label for="l7">Phản hồi trong 01 ngày làm việc?</label><select id="l7"><option>Có</option><option>Không</option></select></div>
+      <div><label for="l8">Mức độ hài lòng</label><select id="l8">${HL.map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+    <label for="l9">Người hỗ trợ (cán bộ/thành viên Tổ)</label><input id="l9" type="text" maxlength="60" value="${esc(store.get(KEY+"_nguoi",""))}">
+    <div class="actions"><button class="btn">Lưu lượt hỗ trợ</button></div></form>
+  <div class="card"><h2 style="font-size:20px">Bảng theo dõi kết quả</h2><div id="stat"></div>
+    <div class="actions noprint"><button class="btn sm" id="ex">⬇️ Xuất CSV</button>
+      <label class="btn sm alt" style="margin:0">📂 Nạp file CSV các thôn<input type="file" id="im" accept=".csv" multiple hidden></label>
+      <button class="btn sm alt" id="pr">🖨️ In báo cáo</button>
+      <button class="btn sm alt" id="clr" style="border-color:var(--warn);color:var(--warn)">Xóa sổ trên máy này</button></div>
+    <p id="impinfo" class="pending" style="font-style:normal"></p></div>
+  <div class="card"><h2 style="font-size:20px">Các lượt đã ghi trên máy này (${rows.length})</h2><div style="overflow-x:auto"><table class="st"><thead><tr>${HEAD.slice(0,6).map(h=>`<th>${h}</th>`).join("")}<th class="noprint"></th></tr></thead>
+    <tbody>${rows.slice().reverse().map((r,j)=>{const i=rows.length-1-j;return `<tr>${COLS.slice(0,6).map(c=>`<td>${esc(r[c])}</td>`).join("")}<td class="noprint"><button class="btn sm alt" data-del="${i}" aria-label="Xóa dòng">✕</button></td></tr>`}).join("")||'<tr><td colspan="7" class="pending">Chưa có lượt nào.</td></tr>'}</tbody></table></div></div></div>`;
+  $("#lf").onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
+    const r={ngay:v("#l1"),thon:v("#l2"),thuTuc:v("#l3"),hinhThuc:v("#l4"),nhom:v("#l5"),ketQua:v("#l6"),trong1Ngay:v("#l7"),hailong:v("#l8"),nguoiHoTro:v("#l9")};
+    const all=store.get(KEY,[]);all.push(r);if(!store.set(KEY,all)){toast("Trình duyệt không cho lưu – hãy dùng Chrome/Edge thường (không ẩn danh)");return}
+    store.set(KEY+"_nguoi",r.nguoiHoTro);toast("Đã lưu lượt hỗ trợ");logPage()};
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("Xóa dòng này khỏi sổ trên máy?"))return;const a=store.get(KEY,[]);a.splice(+b.dataset.del,1);store.set(KEY,a);logPage()});
+  $("#ex").onclick=()=>exportCSV(store.get(KEY,[]));
+  $("#im").onchange=async e=>{imported=[];for(const f of e.target.files){imported.push(...parseCSV(await f.text()))}
+    $("#impinfo").textContent=`Đã nạp ${imported.length} lượt từ ${e.target.files.length} file. Bảng theo dõi đang tổng hợp: sổ trên máy này + các file đã nạp.`;stats()};
+  $("#pr").onclick=()=>print();
+  $("#clr").onclick=()=>{if(confirm("Xóa toàn bộ sổ hỗ trợ trên máy này? Hãy Xuất CSV trước nếu chưa gửi.")){store.set(KEY,[]);logPage()}};
+  stats()}
+function stats(){
+  const R=store.get(KEY,[]).concat(imported);const n=R.length;
+  const cnt=k=>R.reduce((m,r)=>(m[r[k]]=(m[r[k]]||0)+1,m),{});
+  const in1=R.filter(r=>r.trong1Ngay==="Có").length;const ks=R.filter(r=>r.hailong&&r.hailong!=="Không khảo sát");const hl=ks.filter(r=>r.hailong==="Hài lòng").length;
+  const pct=(a,b)=>b?Math.round(a*100/b):0;const thonCo=new Set(R.map(r=>r.thon).filter(t=>CFG.thon.some(x=>x.ten===t))).size;
+  const tb=(o,title)=>`<h3 style="font-size:17px;margin:18px 0 6px">${title}</h3><table class="st"><tbody>${Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join("")||'<tr><td class="pending">Chưa có dữ liệu</td></tr>'}</tbody></table>`;
+  const k=(lab,val,sub,p)=>`<div><small>${lab}</small><b>${val}</b><small>${sub}</small>${p!=null?`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`:""}</div>`;
+  $("#stat").innerHTML=`<div class="kpi">
+    ${k("Tổng lượt hỗ trợ",n,"Mục tiêu thí điểm: từ 100 lượt",pct(n,100))}
+    ${k("Phản hồi trong 01 ngày làm việc",pct(in1,n)+"%",`${in1}/${n} lượt · mục tiêu ≥ 80%`,pct(in1,n))}
+    ${k("Hài lòng",pct(hl,ks.length)+"%",`${hl}/${ks.length} người được khảo sát · mục tiêu ≥ 80%`,pct(hl,ks.length))}
+    ${k("Thôn có lượt hỗ trợ",thonCo+"/"+CFG.thon.length,"Mục tiêu: 05/05 thôn",pct(thonCo,CFG.thon.length))}</div>
+    <div class="row">${'<div>'+tb(cnt("thon"),"Theo thôn")+'</div><div>'+tb(cnt("ketQua"),"Theo kết quả")+'</div>'}</div>
+    ${tb(cnt("thuTuc"),"Theo thủ tục")}${tb(cnt("nhom"),"Theo nhóm đối tượng")}
+    <p class="pending" style="font-style:normal;font-size:14px">Số liệu chỉ tính các lượt hỗ trợ được ghi sổ; không tính lượt quét mã QR là hồ sơ được giải quyết.</p>`}
+function exportCSV(rows){
+  if(!rows.length){toast("Sổ chưa có lượt nào");return}
+  const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+  const csv="﻿"+HEAD.map(q).join(",")+"\n"+rows.map(r=>COLS.map(c=>q(r[c])).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download=`so-ho-tro-dvc-${(rows[0].thon||"").replace(/\s+/g,"-")}-${new Date().toISOString().slice(0,10)}.csv`;a.click()}
+function parseCSV(txt){
+  txt=txt.replace(/^﻿/,"");const out=[];let row=[],f="",q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(f);f="";out.push(row);row=[]}else f+=c}
+  if(f||row.length){row.push(f);out.push(row)}
+  return out.slice(1).filter(r=>r.length>=COLS.length-1).map(r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]||""])))}
+
+/* ---------- ĐIỀU HƯỚNG ---------- */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||"trang-chu";const [path,qs]=h.split("?");const p=new URLSearchParams(qs||"");
+  if(path.startsWith("thu-tuc/"))detail(path.slice(8));else if(path==="thu-tuc")listPage(p.get("q"));
+  else if(path==="huong-dan")guide();else if(path==="diem-ho-tro")points();else if(path==="dang-ky")register(p.get("tt"));
+  else if(path==="hoi-dap")faq();else if(path==="so-ho-tro")logPage();else home();
+  const top=path.split("/")[0];document.querySelectorAll("nav.menu a").forEach(a=>a.getAttribute("href")==="#"+top?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
