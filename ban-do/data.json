@@ -11,7 +11,13 @@
       "status": "reference",
       "source": "https://mapcarta.com/29647158",
       "description": "Điểm định danh địa lý trên dữ liệu mở, không phải tọa độ trụ sở và không đại diện cho ranh giới hành chính.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "1AXcR2VCAgvXeSsX_8eFAw",
+        "lat": 16.374186,
+        "lng": 107.0052301,
+        "heading": 186
+      }
     },
     {
       "id": "gate",
@@ -323,7 +329,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536972",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "dmiFPBVrPKPIWweyV_zcjQ",
+        "lat": 16.3675437,
+        "lng": 107.0259467,
+        "heading": 335
+      }
     },
     {
       "id": "osm-arongtren",
@@ -335,7 +347,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/8111536968",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "P4Tuc6ShK9HTx94XIRr4Rw",
+        "lat": 16.3637654,
+        "lng": 107.0169547,
+        "heading": 82
+      }
     },
     {
       "id": "osm-adeng",
@@ -383,7 +401,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/4200121935",
       "description": "Khu dân cư theo OpenStreetMap; tên có thể là thôn, bản cũ trước khi sắp xếp. Cần đối chiếu với danh sách 05 thôn hiện hành.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "tFqivD04Gnl7a5E3hjkp6Q",
+        "lat": 16.3376208,
+        "lng": 106.9909617,
+        "heading": 224
+      }
     },
     {
       "id": "osm-nhanghi",
@@ -395,7 +419,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/4733685081",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "yuTr2pexvQrvxBnBhP8lsA",
+        "lat": 16.362986,
+        "lng": 107.0178406,
+        "heading": 0
+      }
     },
     {
       "id": "osm-xd-anphu2",
@@ -407,7 +437,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/5235752828",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "Aw5h6McnSaST3JlHewlicw",
+        "lat": 16.3567478,
+        "lng": 106.9999548,
+        "heading": 152
+      }
     },
     {
       "id": "osm-xd-2",
@@ -419,7 +455,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/7125775885",
       "description": "Theo OpenStreetMap; cần xác nhận còn hoạt động.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "wpXEKzbFSzITSAX5d_BVpQ",
+        "lat": 16.3785895,
+        "lng": 107.0006568,
+        "heading": 82
+      }
     },
     {
       "id": "osm-thac",
@@ -431,7 +473,13 @@
       "status": "reference",
       "source": "https://www.openstreetmap.org/node/14141323802",
       "description": "Theo OpenStreetMap; cần xác minh tại thực địa.",
-      "contact": ""
+      "contact": "",
+      "streetview": {
+        "pano": "-UH91ZHAazmvvXL87iKy3g",
+        "lat": 16.3167536,
+        "lng": 106.9778172,
+        "heading": 0
+      }
     },
     {
       "id": "osm-cacut",
@@ -1090,5 +1138,5 @@
     ]
   },
   "boundarySource": "OpenStreetMap, relation 19411543 – ranh giới tham khảo, không có giá trị pháp lý",
-  "updated": "2026-12-06b"
+  "updated": "2026-12-06c"
 }
