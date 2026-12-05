@@ -20,7 +20,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}a
 .hero{background:var(--surface);border-bottom:1px solid var(--line);text-align:center;padding:56px 0 52px}
 .hero img{width:min(420px,86vw);height:auto;display:block;margin:0 auto 14px}
 .hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--brand);letter-spacing:.02em}
-.hero p{color:var(--muted);margin:8px auto 0;max-width:640px}
+.hero p{color:var(--muted);margin:8px auto 0;white-space:nowrap}@media (max-width:760px){.hero p{white-space:normal}}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;padding:34px 0}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,38,31,.12)}
