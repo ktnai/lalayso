@@ -53,19 +53,25 @@
       "id": "ubnd",
       "name": "Trụ sở HĐND – UBND xã La Lay",
       "category": "admin",
-      "address": "Khu vực trụ sở UBND xã A Ngo cũ",
-      "lat": null,
-      "lng": null,
-      "status": "pending",
-      "source": "https://lalay.quangtri.gov.vn/chi-tiet-tin/-/view-article/1/1651566410505/1765783992393",
-      "description": "Trung tâm hành chính xã theo trang thông tin điện tử. Chưa có tọa độ thực địa đã xác minh.",
+      "address": "Xã La Lay, tỉnh Quảng Trị",
+      "lat": 16.3741022,
+      "lng": 107.005147,
+      "status": "verified",
+      "source": "Tọa độ do UBND xã La Lay cung cấp (Google Maps), cập nhật 06/12/2026",
+      "description": "Trụ sở Hội đồng nhân dân – Ủy ban nhân dân xã La Lay. Tọa độ do UBND xã cung cấp theo vị trí trên Google Maps.",
       "contact": "",
       "photos": [
         {
           "src": "assets/ubnd.webp",
           "caption": "Trụ sở HĐND – UBND xã La Lay"
         }
-      ]
+      ],
+      "streetview": {
+        "pano": "1AXcR2VCAgvXeSsX_8eFAw",
+        "lat": 16.374186,
+        "lng": 107.0052301,
+        "heading": 224
+      }
     },
     {
       "id": "public",
@@ -1138,5 +1144,5 @@
     ]
   },
   "boundarySource": "OpenStreetMap, relation 19411543 – ranh giới tham khảo, không có giá trị pháp lý",
-  "updated": "2026-12-06c"
+  "updated": "2026-12-06d"
 }
