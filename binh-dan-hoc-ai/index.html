@@ -139,6 +139,46 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <p class="copy">Bản mẫu thử nghiệm, chờ lãnh đạo UBND xã cho ý kiến trước khi đưa vào sử dụng.</p>
 </div></footer>
 
+<style>
+/* ===== An toàn số ===== */
+.at-ill{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.at-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:8px 0 10px}
+.at-hero h1{font-size:clamp(26px,4vw,38px);margin:6px 0 10px;color:var(--brand)}.at-hero p{margin:0 0 12px}
+.at-prog{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:14px}.at-prog div{height:100%;background:var(--brand);border-radius:99px}
+.at-progt{font-size:14px;color:var(--muted)}
+.at-goals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none;margin:12px 0}.at-goals li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:10px;padding:10px 14px}
+.at-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.at-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.at-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}.at-card h3{font-size:17px}.at-card p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.at-card.done{border-color:var(--brand);background:var(--soft)}
+.at-no{align-self:flex-start;background:var(--accent);color:#1c1606;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px}.at-st{font-size:13px;font-weight:600;color:var(--brand)}
+.at-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.at-chk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.at-chk label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 12px;cursor:pointer}.at-chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+.at-chkt{font-weight:700;color:var(--brand)}.at-src li{margin:4px 0;overflow-wrap:anywhere}.at-legal{font-size:13px;color:var(--muted);font-style:italic}
+.at-post h1{margin:10px 0 6px}
+.at-tabs{display:flex;gap:8px;margin:18px 0 20px;border-bottom:2px solid var(--line);position:sticky;top:68px;background:var(--surface);z-index:3;padding-top:6px}
+.at-tabs button{border:0;background:none;padding:12px 18px;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;border-radius:10px 10px 0 0;margin-bottom:-2px;border-bottom:4px solid transparent}
+.at-tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand);background:var(--soft)}
+.at-story{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;background:#fdf6e3;border:1px solid #f0dfae;border-radius:16px;padding:18px;margin-bottom:22px;color:#3b2f10}
+.at-story p{font-size:17px;margin:6px 0 0}.at-story figure,.at-k figure{margin:0}
+.at-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#a8670f}
+.at-k{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;padding:18px 0;border-top:1px dashed var(--line)}
+.at-k:nth-of-type(even) figure{order:2}.at-k h3{font-size:20px;margin:6px 0 8px;color:var(--brand)}.at-k p{margin:0}
+.at-k figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.at-kn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.at-mem{display:flex;gap:14px;align-items:center;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:14px 18px;margin:18px 0}.at-mem span{background:var(--accent);color:#1c1606;font-weight:700;font-size:13px;border-radius:8px;padding:3px 10px;white-space:nowrap}.at-mem b{font-size:18px;font-family:var(--display)}
+.at-pr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}.at-pr h3{font-size:18px;margin-bottom:8px;color:var(--brand)}.at-pr p{margin:0}
+.at-todo{margin:0;padding-left:22px}.at-todo li{margin:6px 0}.at-hint{font-size:14px;color:var(--muted);margin-bottom:8px!important}
+.at-q{border-top:1px solid var(--line);padding:12px 0}.at-q:first-of-type{border-top:0}
+.at-ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.at-ans button,.at-pick button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 18px;font-weight:600;cursor:pointer}
+.at-ans button:hover,.at-pick button:hover{border-color:var(--brand)}.at-ans button.sel,.at-pick button.sel{border-color:var(--brand);background:var(--soft)}
+.at-pick{display:grid;gap:8px;margin:8px 0}.at-pick button{text-align:left}
+.at-fb{margin-top:8px!important;padding:10px 12px;border-radius:10px;font-weight:600}.at-fb:empty{display:none}.at-fb.ok{background:#def1e5;color:#145234}.at-fb.no{background:#fbe7e0;color:#8a3420}
+.at-sort{display:grid;gap:8px;margin:8px 0 12px}.at-srow{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center}.at-srow select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.at-mark{font-weight:700;font-size:14px}.at-mark.ok{color:#1d6b45}.at-mark.no{color:#b5462b}
+.at-done{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;background:var(--soft);border-radius:12px;padding:14px;cursor:pointer}.at-done input{width:22px;height:22px;accent-color:var(--brand)}
+@media (max-width:760px){.at-hero,.at-story,.at-k{grid-template-columns:1fr}.at-k:nth-of-type(even) figure{order:0}.at-goals,.at-chk{grid-template-columns:1fr}.at-tabs{top:0}.at-tabs button{flex:1;padding:12px 8px;font-size:15px}.at-srow{grid-template-columns:1fr}}
+</style>
 <script>
 /* ====== BÀI HỌC CỦA XÃ LA LAY (sửa, thêm bài tại đây) ====== */
 const LESSONS=[
@@ -186,7 +226,348 @@ function fillGrid(items){const g=$('#grid');g.innerHTML=items.length?items.map(c
 function lessons(){const all=()=>LESSONS.filter(l=>(!catFilter||l.cat==catFilter)&&(!q||(l.title+l.sum).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b.id-a.id);
  app.innerHTML=listing('Bài học AI','Tổng hợp các bài hướng dẫn sử dụng trí tuệ nhân tạo dành cho cán bộ, người dân xã La Lay.',LESSONS,true);fillGrid(all());
  $('#q').addEventListener('input',e=>{q=e.target.value;fillGrid(all())});$('#cat').addEventListener('change',e=>{catFilter=e.target.value;fillGrid(all())})}
-function safety(){const items=LESSONS.filter(l=>l.cat=='An toàn số');app.innerHTML=listing('An toàn số','Nhận biết lừa đảo công nghệ cao, bảo vệ thông tin cá nhân khi sử dụng AI và mạng Internet.',items,false);fillGrid(items)}
+/* ====== CHUYÊN MỤC AN TOÀN SỐ – 12 BÀI (nguồn: Giáo trình An toàn số dành cho người dân xã La Lay, 12/2026, phiên bản 1.0) ====== */
+const AT_PARTS=['I. Kiến thức nền tảng','II. Nhận diện và phòng tránh lừa đảo','III. Sử dụng AI và Internet an toàn','IV. Ứng phó và thực hành tổng hợp'];
+/* Hình minh họa: k = kiểu hình (phone | grid | compare | steps | levels); tone: danger | warn | ok | info */
+const AT=[
+{n:1,p:0,t:'An toàn số – Bảo vệ mình trong thế giới số',goal:'Nhận biết tài sản số và ba bước an toàn trước yêu cầu bất thường.',
+ story:'Bà Mai nhận một tin nhắn nói rằng bà có quà hỗ trợ và phải bấm đường dẫn ngay. Bà chưa biết tin nhắn có thật không. Bà nên làm gì?',
+ sIll:{k:'phone',from:'Số lạ',msgs:['Chúc mừng! Bà được nhận quà hỗ trợ.','Bấm vào đường dẫn ngay hôm nay để nhận quà.'],icon:'gift',tone:'warn',label:'Tin nhắn chưa rõ thật hay giả'},
+ know:[
+ ['An toàn số là gì?','Là giữ cho thông tin, tiền, tài khoản và thiết bị của mình được an toàn khi sử dụng điện thoại, máy tính và Internet. Không cần giỏi công nghệ mới có thể tự bảo vệ mình.',
+  {k:'grid',title:'Bốn thứ cần giữ an toàn',tone:'info',items:[['doc','Thông tin'],['money','Tiền'],['key','Tài khoản'],['phone','Thiết bị']]}],
+ ['Tài sản số của mỗi người','Ảnh gia đình, danh bạ, tài khoản Zalo, email, VNeID, tiền trong ngân hàng và dữ liệu lưu trên điện thoại đều có giá trị. Mất quyền sử dụng tài khoản có thể kéo theo mất thông tin hoặc bị mạo danh.',
+  {k:'grid',title:'Tài sản số trong chiếc điện thoại',tone:'ok',items:[['photo','Ảnh gia đình'],['user','Danh bạ'],['chat','Zalo, email'],['id','VNeID'],['bank','Tiền trong ngân hàng'],['cloud','Dữ liệu trên máy']]}],
+ ['Nguy cơ thường gặp','Tin nhắn giả, người lạ xin tiền, ứng dụng độc hại, tin sai sự thật và hình ảnh hoặc giọng nói giả do AI tạo ra. Một yêu cầu có vẻ bình thường vẫn cần được kiểm tra nếu liên quan tới tiền hoặc dữ liệu.',
+  {k:'grid',title:'Nguy cơ thường gặp',tone:'warn',items:[['chat','Tin nhắn giả'],['money','Người lạ xin tiền'],['app','Ứng dụng độc hại'],['globe','Tin sai sự thật'],['ai','Ảnh, giọng nói giả do AI']]}]],
+ sumIll:{k:'steps',tone:'ok',items:[['x','Dừng lại'],['search','Kiểm chứng'],['shield','Bảo vệ']]},
+ todo:['Dừng lại: không bấm, không chuyển tiền, không cung cấp thêm thông tin.','Kiểm chứng: tự tìm số điện thoại hoặc địa chỉ chính thức; hỏi người đáng tin cậy.','Bảo vệ: chỉ làm khi đã xác minh và hiểu rõ việc đang thực hiện.'],
+ prac:'Người học làm việc theo cặp. Một người đóng vai người nhận tin nhắn trúng quà, người kia hỏi: ai gửi, yêu cầu làm gì, có cách kiểm tra nào khác? Đổi vai và nói thành tiếng ba bước an toàn.',
+ quiz:[['Ảnh gia đình, tài khoản Zalo có phải tài sản cần bảo vệ không?','Có','Có. Chúng có thể bị dùng để mạo danh hoặc xâm phạm đời tư.'],
+  ['Có nên làm ngay khi tin nhắn yêu cầu nhận quà gấp?','Không','Không. Dừng lại và xác minh trước.'],
+  ['Khi không biết thao tác có an toàn không, nên làm gì?','','Hỏi người tin cậy hoặc cơ quan có liên quan qua kênh chính thức.']],
+ mem:'Dừng lại – Kiểm chứng – Bảo vệ.',home:'Giải thích cho một người thân ba bước này.'},
+
+{n:2,p:0,t:'Thông tin cá nhân là tài sản của bạn',goal:'Phân biệt thông tin bí mật, thông tin chỉ chia sẻ khi cần thiết và thông tin nên hạn chế công khai.',
+ story:'Một người lạ nhắn tin xin ảnh hai mặt căn cước của anh Bình với lý do cập nhật hồ sơ trợ cấp. Anh Bình cần biết mình đang được yêu cầu cung cấp thông tin gì.',
+ sIll:{k:'phone',from:'Người lạ',msgs:['Anh gửi ảnh hai mặt căn cước để cập nhật hồ sơ trợ cấp nhé.'],icon:'id',tone:'warn',label:'Người lạ xin ảnh căn cước'},
+ know:[
+ ['Thông tin cá nhân là gì?','Thông tin giúp nhận ra một người cụ thể, chẳng hạn họ tên, ngày sinh, số điện thoại, ảnh, địa chỉ, số định danh, thông tin gia đình và dữ liệu sức khỏe.',
+  {k:'grid',title:'Thông tin giúp nhận ra một người',tone:'info',items:[['user','Họ tên'],['cal','Ngày sinh'],['phone','Số điện thoại'],['photo','Ảnh'],['home','Địa chỉ'],['id','Số định danh']]}],
+ ['Thông tin bí mật để đăng nhập hoặc giao dịch','Mật khẩu, mã PIN, mã OTP (mã dùng một lần), mã bảo mật thẻ, mã khôi phục tài khoản. Không đọc hoặc gửi các mã này cho người khác; chỉ tự nhập trong ứng dụng chính thức khi hiểu giao dịch.',
+  {k:'grid',title:'Không đọc, không gửi cho ai',tone:'danger',items:[['key','Mật khẩu'],['lock','Mã PIN'],['chat','Mã OTP'],['card','Mã bảo mật thẻ'],['refresh','Mã khôi phục tài khoản']]}],
+ ['Thông tin chỉ chia sẻ khi cần thiết','Ảnh căn cước, số định danh, tài khoản ngân hàng, dữ liệu sức khỏe, khuôn mặt và hồ sơ trẻ em. Chỉ cung cấp đúng mục đích, đúng nơi, đúng người có thẩm quyền. Hạn chế đăng ngày sinh, số điện thoại và lịch trình lên mạng.',
+  {k:'levels',cols:[['danger','Giữ bí mật',['Mật khẩu','Mã PIN, OTP','Mã khôi phục']],['warn','Chỉ chia sẻ khi cần',['Ảnh căn cước','Số định danh','Tài khoản ngân hàng','Hồ sơ trẻ em']],['info','Hạn chế công khai',['Ngày sinh','Số điện thoại','Lịch trình']]]}]],
+ todo:['Hỏi: vì sao cần thông tin này, ai nhận, dùng để làm gì?','Kiểm tra yêu cầu qua cơ quan hoặc dịch vụ chính thức.','Chỉ cung cấp phần cần thiết; không đăng ảnh giấy tờ lên nhóm công khai.'],
+ prac:'Dùng thẻ giấy ghi: OTP, ảnh căn cước, ảnh phong cảnh, số điện thoại, mật khẩu, số liệu tổng hợp. Phân loại thành: bí mật; chỉ chia sẻ khi cần; có thể chia sẻ nếu không xâm phạm quyền riêng tư. Không dùng dữ liệu thật của học viên.',
+ sort:{q:'Thử phân loại các thẻ dưới đây',cats:['Bí mật','Chỉ chia sẻ khi cần','Có thể chia sẻ'],items:[['Mã OTP',0],['Mật khẩu',0],['Ảnh căn cước',1],['Số điện thoại',1],['Ảnh phong cảnh',2],['Số liệu tổng hợp',2]]},
+ quiz:[['Người tự xưng là ngân hàng hỏi OTP. Có được đọc không?','Không','Không. Chỉ tự nhập mã trên kênh chính thức khi mình chủ động thực hiện giao dịch.'],
+  ['Ảnh căn cước có nên đăng vào nhóm Zalo công khai?','Không','Không. Chỉ cung cấp cho nơi có thẩm quyền khi thực sự cần.'],
+  ['Một ảnh chụp giấy tờ đã che số căn cước có chắc chắn an toàn không?','Không','Không. Ảnh, họ tên, mã QR và các chi tiết khác vẫn có thể nhận dạng người.']],
+ mem:'Thông tin của mình – chia sẻ có mục đích, giữ bí mật đúng chỗ.',home:'Xem lại một bài đăng cũ có ảnh giấy tờ hoặc số điện thoại; hạn chế quyền xem nếu cần.'},
+
+{n:3,p:0,t:'Bảo vệ điện thoại và tài khoản cá nhân',goal:'Biết khóa màn hình, đặt mật khẩu riêng, bật xác thực hai bước và kiểm tra ứng dụng.',
+ story:'Chị Hạnh làm rơi điện thoại. Máy không có mã khóa; tài khoản mạng xã hội và ngân hàng vẫn đang đăng nhập. Điều gì có thể xảy ra?',
+ sIll:{k:'phone',from:'Điện thoại bị rơi',msgs:['Không có mã khóa màn hình','Mạng xã hội: đang đăng nhập','Ngân hàng: đang đăng nhập'],icon:'warn',tone:'danger',label:'Ai nhặt được cũng mở được'},
+ know:[
+ ['Khóa cửa cho điện thoại','Dùng mã khóa khó đoán, ưu tiên mã PIN từ 6 số trở lên nếu thiết bị hỗ trợ hoặc mật khẩu dài; đặt tự động khóa màn hình. Không dùng ngày sinh, 123456 hay số điện thoại.',
+  {k:'compare',bad:'Không nên',good:'Nên',b:['Ngày sinh','123456','Số điện thoại'],g:['Mã PIN từ 6 số trở lên','Mật khẩu dài','Tự động khóa màn hình']}],
+ ['Mật khẩu và xác thực hai bước','Mỗi tài khoản quan trọng có mật khẩu riêng, dài và khó đoán; có thể dùng trình quản lý mật khẩu đáng tin cậy. Xác thực hai bước là thêm một lớp kiểm tra khi đăng nhập. Không duyệt yêu cầu đăng nhập do mình không thực hiện.',
+  {k:'steps',tone:'info',items:[['key','Mật khẩu riêng'],['phone','Lớp kiểm tra thứ hai'],['check','Đăng nhập an toàn']],note:'Không duyệt yêu cầu đăng nhập do mình không thực hiện'}],
+ ['Ứng dụng, cập nhật và sao lưu','Cập nhật hệ điều hành và ứng dụng từ nguồn chính thức. Kiểm tra quyền truy cập camera, danh bạ, vị trí, trợ năng; bỏ quyền không cần thiết. Sao lưu ảnh và dữ liệu quan trọng ở nơi đáng tin cậy.',
+  {k:'grid',title:'Giữ máy khỏe, dữ liệu an toàn',tone:'ok',items:[['refresh','Cập nhật từ nguồn chính thức'],['eye','Kiểm tra quyền camera, danh bạ, vị trí'],['x','Bỏ quyền không cần thiết'],['cloud','Sao lưu ảnh, dữ liệu']]}]],
+ todo:['Mở Cài đặt, tìm mục Màn hình khóa hoặc Face ID/Touch ID và mật mã; kiểm tra khóa màn hình.','Mở ứng dụng hoặc trang quản lý tài khoản chính thức, tìm mục Bảo mật, bật xác thực hai bước nếu có. Lưu mã khôi phục ở nơi riêng an toàn.','Vào Cài đặt, kiểm tra danh sách ứng dụng và mục cập nhật phần mềm.'],
+ prac:'Thực hành với điện thoại của chính mình: kiểm tra khóa màn hình, tự động cập nhật và xác thực hai bước của một tài khoản. Người hướng dẫn chỉ chỉ dẫn vị trí chức năng; không nhìn, nhập hoặc ghi lại mật khẩu, OTP của học viên. Không đổi mật khẩu nếu chưa có phương án khôi phục.',
+ quiz:[['Dùng một mật khẩu cho tất cả tài khoản có an toàn không?','Không','Không. Một tài khoản bị lộ có thể kéo theo các tài khoản khác.'],
+  ['Điện thoại yêu cầu duyệt đăng nhập mà mình không thực hiện, nên làm gì?','','Từ chối, kiểm tra bảo mật tài khoản từ thiết bị an toàn.'],
+  ['Ứng dụng xem thời tiết xin đọc tin nhắn, có nên đồng ý ngay?','Không','Không. Kiểm tra mục đích và chỉ cấp quyền thực sự cần thiết.']],
+ mem:'Khóa màn hình – mật khẩu riêng – thêm lớp bảo mật – cập nhật.',home:'Kiểm tra ít nhất một tài khoản và một thiết bị trong gia đình.'},
+
+{n:4,p:1,t:'Nhận biết những chiếc bẫy lừa đảo',goal:'Nhận ra tâm lý bị khai thác và các dấu hiệu yêu cầu bất thường.',
+ story:'Một người tự xưng là nhân viên ngân hàng gọi, nói tài khoản sắp bị khóa, yêu cầu chị Loan đọc mã OTP ngay. Chị Loan đang lo sợ và muốn làm theo.',
+ sIll:{k:'phone',from:'Cuộc gọi: “Nhân viên ngân hàng”',msgs:['Tài khoản của chị sắp bị khóa!','Chị đọc mã OTP ngay cho em.'],icon:'warn',tone:'danger',label:'Thúc ép, đòi mã OTP'},
+ know:[
+ ['Lừa đảo đánh vào cảm xúc','Kẻ xấu thường tạo sợ hãi (đe dọa phạt, bắt giữ), ham lợi ích (trúng thưởng, việc lương cao), lòng tin (giả danh người quen) hoặc sự vội vàng (yêu cầu làm ngay).',
+  {k:'grid',title:'Bốn cảm xúc kẻ xấu hay lợi dụng',tone:'warn',items:[['warn','Sợ hãi: đe dọa phạt, bắt giữ'],['gift','Ham lợi: trúng thưởng, lương cao'],['heart','Lòng tin: giả danh người quen'],['clock','Vội vàng: bắt làm ngay']]}],
+ ['Nhận biết yêu cầu nguy hiểm','Cảnh giác khi bị yêu cầu chuyển tiền, đặt cọc, đọc mã OTP, cài ứng dụng, quét QR, chia sẻ màn hình hoặc giữ bí mật không được hỏi ai. Logo, tên tài khoản đẹp và số điện thoại hiển thị không chứng minh danh tính.',
+  {k:'grid',title:'Gặp yêu cầu này – hãy dừng lại',tone:'danger',items:[['money','Chuyển tiền, đặt cọc'],['chat','Đọc mã OTP'],['app','Cài ứng dụng'],['qr','Quét mã QR'],['screen','Chia sẻ màn hình'],['lock','Giữ bí mật, không hỏi ai']]}],
+ ['Xác minh độc lập','Không dùng số điện thoại hoặc đường dẫn do chính người đang gọi gửi. Tự gọi số đã lưu, tự mở ứng dụng chính thức, đến ngân hàng hoặc cơ quan có liên quan để xác minh. Kẻ lừa đảo có thể biết tên và địa chỉ của bạn.',
+  {k:'compare',bad:'Không phải xác minh',good:'Xác minh độc lập',b:['Gọi số do người lạ gửi','Bấm đường dẫn người lạ gửi'],g:['Tự gọi số đã lưu từ trước','Tự mở ứng dụng chính thức','Đến ngân hàng, cơ quan liên quan']}]],
+ todo:['Kết thúc cuộc gọi đáng ngờ; không tranh cãi hoặc tiếp tục làm theo.','Nói: “Tôi sẽ tự kiểm tra với cơ quan hoặc người thân.”','Nếu chưa xác minh được, không thực hiện hành động liên quan đến tiền hoặc thông tin.'],
+ prac:'Đóng vai ba cuộc gọi: trúng quà phải đóng phí; người thân vay tiền gấp; người tự xưng Công an yêu cầu chuyển tiền xác minh. Người nhận nêu dấu hiệu đáng ngờ và cách kiểm tra độc lập. Không dùng số tài khoản thật.',
+ quiz:[['Một người gọi biết họ tên, ngày sinh của bạn. Có chứng minh họ đáng tin không?','Không','Không. Thông tin có thể đã bị thu thập từ nơi khác.'],
+  ['Yêu cầu không kể cho người thân có đáng nghi không?','Có','Có, đặc biệt khi đi kèm đe dọa hoặc chuyển tiền.'],
+  ['Gọi lại số do người lạ gửi có phải xác minh độc lập không?','Không','Không. Tự tìm kênh chính thức hoặc số đã lưu từ trước.']],
+ mem:'Càng bị thúc giục, càng phải dừng lại.',home:'Tập nói câu từ chối và chia sẻ với người cao tuổi trong gia đình.'},
+
+{n:5,p:1,t:'Đường link, mã QR và ứng dụng giả mạo',goal:'Biết kiểm tra địa chỉ, nguồn ứng dụng và quyền truy cập trước khi thao tác.',
+ story:'Anh Sơn nhận tin nhắn “cập nhật hồ sơ” kèm đường dẫn. Trang mở ra có logo quen thuộc và yêu cầu cài ứng dụng từ tệp gửi qua Zalo.',
+ sIll:{k:'phone',from:'Tin nhắn lạ',msgs:['Cập nhật hồ sơ: bấm vào đường dẫn.','Tải tệp cài đặt ứng dụng gửi qua Zalo.'],icon:'link',tone:'danger',label:'Đường dẫn lạ, tệp cài đặt lạ'},
+ know:[
+ ['Đường link là gì?','Là địa chỉ dẫn tới trang web hoặc nội dung trên mạng. Trang giả có thể giống trang thật. Ví dụ dichvucong.gov.vn là địa chỉ chính thức của Cổng Dịch vụ công quốc gia; tên miền dichvucong.gov.vn.example là ví dụ giả định khác hoàn toàn.',
+  {k:'compare',bad:'Ví dụ giả định',good:'Địa chỉ chính thức',b:['dichvucong.gov.vn.example'],g:['dichvucong.gov.vn'],note:'Đọc kỹ phần cuối của địa chỉ'}],
+ ['Mã QR không tự chứng minh an toàn','Mã QR có thể dẫn tới website hoặc chứa thông tin thanh toán. Mã bị dán đè hoặc gửi qua tin nhắn có thể đưa người dùng tới trang giả hay người nhận tiền khác. HTTPS chỉ cho biết kết nối được mã hóa, không chứng minh trang đáng tin.',
+  {k:'grid',title:'Trước khi quét và xác nhận',tone:'warn',items:[['qr','Mã có thể bị dán đè'],['globe','Xem địa chỉ đích'],['user','Kiểm tra tên người nhận'],['lock','Ổ khóa HTTPS chưa chứng minh trang thật']]}],
+ ['Ứng dụng và quyền điều khiển','Chỉ tải ứng dụng từ cửa hàng chính thức như CH Play hoặc App Store, kiểm tra nhà phát triển theo nguồn chính thức. Không cài tệp APK do người lạ gửi; không cấp quyền điều khiển từ xa, chia sẻ màn hình hoặc quyền trợ năng theo yêu cầu bất thường.',
+  {k:'compare',bad:'Không làm',good:'Nên làm',b:['Cài tệp APK người lạ gửi','Cấp quyền điều khiển từ xa','Chia sẻ màn hình, quyền trợ năng'],g:['Tải từ CH Play, App Store','Kiểm tra nhà phát triển']}]],
+ todo:['Thay vì bấm link nhận được, tự mở ứng dụng hoặc gõ địa chỉ đã kiểm chứng.','Nếu quét QR, xem địa chỉ đích; khi trả tiền kiểm tra tên người nhận, số tiền trước khi xác nhận.','Nếu bị yêu cầu tải tệp hoặc cấp quyền bất thường, dừng và hỏi người hỗ trợ tin cậy.'],
+ prac:'Dùng bản in hai địa chỉ: dichvucong.gov.vn và dichvucong.gov.vn.example. Học viên chỉ ra tên miền thật. Dùng mã QR minh họa in trên giấy (không có link hoạt động) để tập quy trình kiểm tra trước khi quét. Không truy cập trang lừa đảo thật.',
+ pick:{q:'Địa chỉ nào là Cổng Dịch vụ công quốc gia chính thức?',opts:['dichvucong.gov.vn.example','dichvucong.gov.vn'],a:1,ex:'dichvucong.gov.vn là địa chỉ chính thức; dichvucong.gov.vn.example là ví dụ giả định, khác hoàn toàn.'},
+ quiz:[['Trang web có ổ khóa thì chắc chắn là trang thật không?','Không','Không. Vẫn phải kiểm tra tên miền và nguồn cung cấp.'],
+  ['Có nên cài VNeID từ tệp APK gửi qua Zalo không?','Không','Không. Tải từ kho ứng dụng chính thức và kiểm tra nhà phát triển.'],
+  ['Quét QR thanh toán thấy tên người nhận khác với người bán, làm gì?','','Dừng xác nhận và hỏi lại người bán qua kênh tin cậy.']],
+ mem:'Kiểm tra nguồn, kiểm tra đích, rồi mới thao tác.',home:'Ghi nhớ địa chỉ dịch vụ công chính thức; kiểm tra một ứng dụng đang dùng.'},
+
+{n:6,p:1,t:'Sử dụng VNeID và dịch vụ công an toàn',goal:'Biết xác minh yêu cầu về định danh điện tử, trợ cấp và thủ tục hành chính.',
+ story:'Một người tự xưng cán bộ xã gọi điện cho bà Thủy, nói phải cài phần mềm để nhận tiền an sinh và yêu cầu bà đọc OTP, chuyển một khoản phí xác nhận.',
+ sIll:{k:'phone',from:'Cuộc gọi: “Cán bộ xã”',msgs:['Bà cài phần mềm này để nhận tiền an sinh.','Bà đọc mã OTP và chuyển phí xác nhận.'],icon:'warn',tone:'danger',label:'Giả danh cơ quan nhà nước'},
+ know:[
+ ['VNeID dùng để làm gì?','VNeID là ứng dụng định danh điện tử do cơ quan nhà nước phát triển, hỗ trợ xác thực danh tính và sử dụng các tiện ích theo quy định. Chỉ cài từ CH Play/App Store và kiểm tra đúng nhà phát triển theo hướng dẫn chính thức.',
+  {k:'steps',tone:'ok',items:[['app','Tải từ CH Play / App Store'],['search','Kiểm tra đúng nhà phát triển'],['id','Xác thực danh tính']]}],
+ ['Nhận diện giả danh cơ quan nhà nước','Cảnh giác với yêu cầu gửi ảnh căn cước, OTP, cài ứng dụng từ link lạ, xác thực khuôn mặt theo cuộc gọi không rõ nguồn hoặc chuyển tiền vào tài khoản cá nhân để nhận trợ cấp, tránh phạt, chứng minh tài sản.',
+  {k:'grid',title:'Dấu hiệu giả danh',tone:'danger',items:[['id','Đòi gửi ảnh căn cước'],['chat','Đòi đọc mã OTP'],['link','Cài ứng dụng từ link lạ'],['eye','Xác thực khuôn mặt theo cuộc gọi lạ'],['money','Chuyển tiền vào tài khoản cá nhân']]}],
+ ['Thực hiện thủ tục đúng nơi','Tự mở VNeID hoặc Cổng Dịch vụ công quốc gia tại dichvucong.gov.vn. Nếu có phí, lệ phí hợp pháp, kiểm tra mức thu và kênh thanh toán chính thức. Không coi mọi cuộc gọi thông báo là giả, nhưng phải xác minh trước khi cung cấp thông tin.',
+  {k:'grid',title:'Làm thủ tục đúng nơi',tone:'ok',items:[['app','Tự mở ứng dụng VNeID'],['globe','dichvucong.gov.vn'],['card','Phí, lệ phí: kênh thanh toán chính thức'],['police','Hỏi Công an xã, nơi tiếp nhận thủ tục']]}]],
+ todo:['Không thực hiện yêu cầu bất thường của người gọi.','Liên hệ Công an xã, Bộ phận/Trung tâm phục vụ hành chính công hoặc cán bộ phụ trách qua kênh đã được công bố để xác minh.','Khi được hỗ trợ thao tác, tự nhập mật khẩu, OTP, không giao quyền kiểm soát tài khoản.'],
+ prac:'Đóng vai hỗ trợ một người cao tuổi nhận thông tin về trợ cấp. Người học chọn ba nơi có thể xác minh: cơ quan phụ trách chính sách, Công an xã, nơi tiếp nhận thủ tục hành chính. Thực hành tự mở VNeID nếu đã cài, không đăng nhập thay hoặc thu thập dữ liệu thật.',
+ quiz:[['Người gọi yêu cầu chuyển tiền để nhận trợ cấp. Nên làm gì?','','Không chuyển; xác minh trực tiếp với cơ quan phụ trách chính sách.'],
+  ['Có được gửi OTP VNeID cho người hỗ trợ không?','Không','Không. Chủ tài khoản tự nhập OTP trên ứng dụng chính thức.'],
+  ['Nếu cần trợ giúp VNeID nhưng không biết số điện thoại, làm gì?','','Đến Công an xã hoặc nơi hỗ trợ hành chính chính thức; không gọi số do người lạ gửi.']],
+ mem:'VNeID thật – kênh chính thức – tự giữ mã bí mật.',home:'Hỏi và lưu một kênh hỗ trợ chính thức tại địa phương.'},
+
+{n:7,p:1,t:'Bảo vệ tiền của bạn trên môi trường số',goal:'Biết kiểm tra thanh toán, tránh bẫy mua bán, việc làm, đầu tư và vay tiền.',
+ story:'Một người hỏi mua nông sản gửi ảnh biên lai chuyển tiền, thúc giục giao hàng. Anh Phúc kiểm tra ứng dụng ngân hàng nhưng chưa thấy tiền vào tài khoản.',
+ sIll:{k:'phone',from:'Người hỏi mua nông sản',msgs:['Anh xem ảnh biên lai, tôi chuyển tiền rồi.','Giao hàng ngay giúp tôi nhé!'],icon:'bank',tone:'warn',label:'Ứng dụng ngân hàng: chưa thấy tiền vào'},
+ know:[
+ ['Mua bán và chuyển khoản','Chỉ giao hàng khi kiểm tra được giao dịch thực tế trên ứng dụng ngân hàng hoặc kênh ngân hàng chính thức. Không tin ảnh biên lai. Khi chuyển, kiểm tra tên người nhận, số tài khoản, số tiền và nội dung.',
+  {k:'compare',bad:'Chưa đủ để giao hàng',good:'Kiểm tra thật',b:['Ảnh biên lai chuyển tiền'],g:['Giao dịch trong ứng dụng ngân hàng','Tên người nhận, số tài khoản','Số tiền và nội dung']}],
+ ['Việc làm, đầu tư, vay tiền','Cảnh giác với việc nhẹ lương cao, làm nhiệm vụ phải ứng tiền, đầu tư lãi cao chắc chắn, cho vay cần phí trước. Tự kiểm tra pháp nhân, địa chỉ làm việc, hợp đồng và kênh tuyển dụng. Không giao giấy tờ gốc hoặc đi theo lời mời việc làm chưa rõ nơi đến.',
+  {k:'grid',title:'Lời mời cần cảnh giác',tone:'danger',items:[['money','Việc nhẹ lương cao'],['chat','Làm nhiệm vụ phải ứng tiền'],['chart','Đầu tư lãi cao chắc chắn'],['bank','Cho vay cần phí trước']]}],
+ ['Tài khoản ngân hàng là của mình','Không bán, cho thuê, cho mượn tài khoản, SIM hay mã đăng nhập. Nếu người lạ nói chuyển nhầm tiền, không tự chuyển lại theo tài khoản họ đưa; báo ngân hàng để xử lý đúng quy trình.',
+  {k:'grid',title:'Giữ tài khoản cho riêng mình',tone:'warn',items:[['bank','Không bán, cho thuê tài khoản'],['phone','Không cho mượn SIM'],['key','Không đưa mã đăng nhập'],['police','“Chuyển nhầm”: báo ngân hàng xử lý']]}]],
+ todo:['Trước khi thanh toán, đọc kỹ tên và số tiền người nhận.','Khi nhận tiền, kiểm tra số dư và lịch sử giao dịch của chính mình.','Khi bị yêu cầu nộp phí để nhận tiền, hoàn tiền hoặc làm việc, dừng lại và xác minh.'],
+ prac:'Người hướng dẫn đưa hai tấm giấy: một ảnh biên lai mô phỏng và một màn hình lịch sử giao dịch mô phỏng chưa nhận tiền. Học viên quyết định có giao hàng không. Sau đó đóng vai người được mời việc làm qua mạng phải đặt cọc hoặc đi làm xa không rõ địa chỉ.',
+ quiz:[['Ảnh biên lai thành công nhưng ngân hàng chưa ghi nhận tiền, có giao hàng không?','Không','Không. Kiểm tra giao dịch thực nhận trước.'],
+  ['Tuyển việc online phải nạp tiền làm nhiệm vụ, có nên làm thử?','Không','Không. Đây là dấu hiệu nguy hiểm; kiểm tra đơn vị tuyển dụng.'],
+  ['Người lạ chuyển nhầm và yêu cầu hoàn vào tài khoản khác, xử lý thế nào?','','Không tự chuyển; liên hệ ngân hàng theo kênh chính thức.']],
+ mem:'Tiền thật phải kiểm tra ở tài khoản thật.',home:'Lưu số hỗ trợ ngân hàng từ ứng dụng, thẻ hoặc website chính thức.'},
+
+{n:8,p:2,t:'Khi AI có thể giả mạo con người',goal:'Hiểu hình ảnh, giọng nói giả và xác minh thông tin qua nguồn độc lập.',
+ story:'Một cuộc gọi video có khuôn mặt giống con trai chị Vân. Người gọi xin tiền gấp vì gặp tai nạn và bảo chị không được gọi lại số cũ.',
+ sIll:{k:'phone',from:'Cuộc gọi video',msgs:['Mẹ ơi, con gặp tai nạn, cần tiền gấp!','Mẹ đừng gọi lại số cũ của con.'],icon:'video',tone:'danger',label:'Khuôn mặt giống – chưa chắc là thật'},
+ know:[
+ ['AI là gì?','Trí tuệ nhân tạo (AI) là công nghệ giúp máy tính thực hiện một số công việc như trả lời câu hỏi, viết văn bản, tạo ảnh và giọng nói. AI có nhiều lợi ích nhưng cũng có thể bị lợi dụng.',
+  {k:'grid',title:'AI có thể làm',tone:'info',items:[['chat','Trả lời câu hỏi'],['doc','Viết văn bản'],['photo','Tạo ảnh'],['mic','Tạo giọng nói']]}],
+ ['Deepfake và giả giọng nói','AI có thể tạo hoặc thay đổi hình ảnh, video và âm thanh để giống người thật. Đôi khi có dấu hiệu bất thường về khẩu hình, ánh sáng, giọng nói; nhưng video giả hiện đại có thể rất chân thực.',
+  {k:'grid',title:'Hình, tiếng có thể bị làm giả',tone:'warn',items:[['video','Video giả khuôn mặt'],['mic','Giọng nói giả'],['eye','Khẩu hình, ánh sáng bất thường'],['warn','Video giả có thể rất chân thực']]}],
+ ['Cách kiểm tra đáng tin cậy','Không dựa riêng vào nhìn hoặc nghe. Gọi lại số điện thoại của người thân đã lưu từ trước, hỏi người đang ở cùng họ hoặc gặp trực tiếp. Một mật hiệu gia đình có thể hỗ trợ, nhưng vẫn cần xác minh độc lập nếu có yêu cầu chuyển tiền.',
+  {k:'steps',tone:'ok',items:[['x','Dừng cuộc gọi xin tiền'],['phone','Gọi lại số đã lưu'],['family','Hỏi người ở cùng, gặp trực tiếp']]}]],
+ todo:['Dừng cuộc gọi có yêu cầu tiền khẩn cấp.','Gọi lại người thân bằng số quen thuộc; liên hệ thêm người biết tình hình.','Chỉ cân nhắc giao dịch khi đã xác minh được người nhận và sự việc.'],
+ prac:'Đóng vai cuộc gọi của người thân đi làm xa xin tiền cấp cứu. Người nhận thực hành câu trả lời: “Tôi sẽ gọi lại số quen thuộc để kiểm tra.” Mỗi gia đình thống nhất cách xác minh khi có việc khẩn. Không thu âm hoặc tạo ảnh giả của người thật trong buổi học.',
+ quiz:[['Video giống thật có chứng minh người gọi là người thân không?','Không','Không. AI có thể làm giả khuôn mặt và giọng nói.'],
+  ['Nếu không thấy dấu hiệu lỗi hình ảnh thì có thể chuyển tiền ngay không?','Không','Không. Hãy xác minh độc lập.'],
+  ['Có nên đăng mật hiệu của gia đình lên mạng xã hội?','Không','Không. Cần giữ riêng để hỗ trợ xác minh.']],
+ mem:'Thấy chưa chắc thật, nghe chưa chắc đúng – hãy kiểm chứng.',home:'Thống nhất với người thân một cách gọi lại xác minh khi cần tiền gấp.'},
+
+{n:9,p:2,t:'Sử dụng ChatGPT và các công cụ AI an toàn',goal:'Biết đặt câu hỏi không lộ dữ liệu, kiểm chứng câu trả lời và điều chỉnh quyền riêng tư.',
+ story:'Chị Hoa muốn nhờ AI viết đơn đề nghị hỗ trợ. Chị định gửi ảnh căn cước, số tài khoản và toàn bộ hồ sơ cá nhân để AI viết nhanh hơn.',
+ sIll:{k:'phone',from:'Trò chuyện với AI',me:true,msgs:['Đây là ảnh căn cước, số tài khoản và hồ sơ của tôi, hãy viết đơn.'],icon:'ai',tone:'danger',label:'Đưa dữ liệu không cần thiết vào AI'},
+ know:[
+ ['AI hữu ích nhưng không phải lúc nào cũng đúng','AI có thể hỗ trợ học tập, giải thích, viết nháp và dịch nội dung. AI cũng có thể đưa thông tin sai, nguồn không tồn tại hoặc lời khuyên không phù hợp. Kiểm tra lại với nguồn chính thức hoặc chuyên gia khi liên quan sức khỏe, pháp luật, tiền bạc.',
+  {k:'compare',bad:'AI có thể sai',good:'AI giúp được',b:['Thông tin sai','Nguồn không tồn tại','Lời khuyên không phù hợp'],g:['Giải thích, học tập','Viết nháp','Dịch nội dung'],note:'Sức khỏe, pháp luật, tiền bạc: kiểm tra lại nguồn chính thức'}],
+ ['Đừng đưa dữ liệu không cần thiết vào AI','Không nhập mật khẩu, OTP, ảnh căn cước, hồ sơ sức khỏe, dữ liệu trẻ em hoặc thông tin của người khác khi không có căn cứ phù hợp. Không tải bí mật nhà nước, tài liệu mật lên AI công cộng. Dùng tên giả, mã mẫu, số liệu tổng hợp; lưu ý tệp có thể chứa cột ẩn hoặc siêu dữ liệu.',
+  {k:'compare',bad:'Không đưa vào AI',good:'Thay bằng',b:['Mật khẩu, OTP','Ảnh căn cước','Hồ sơ sức khỏe, dữ liệu trẻ em','Tài liệu mật'],g:['Tên giả, mã mẫu','Số liệu tổng hợp','Để trống chỗ cần điền']}],
+ ['Cài đặt quyền riêng tư','ChatGPT có mục Cài đặt > Kiểm soát dữ liệu (Data Controls) để quản lý việc sử dụng nội dung cải thiện mô hình. Có thể dùng Trò chuyện tạm thời khi phù hợp; không đồng nghĩa dữ liệu không được xử lý hoặc lưu giữ. Kiểm tra quyền của ứng dụng kết nối.',
+  {k:'steps',tone:'info',items:[['settings','Cài đặt'],['lock','Kiểm soát dữ liệu'],['chat','Trò chuyện tạm thời']],note:'Không đồng nghĩa dữ liệu không được xử lý, lưu giữ'}]],
+ todo:['Trước khi gửi câu hỏi, xóa tên thật, số định danh, tài khoản và thông tin không cần thiết.','Yêu cầu AI giải thích đơn giản, nêu điểm chưa chắc chắn và nguồn để kiểm tra.','Đối chiếu kết quả trước khi áp dụng, đăng tải hoặc đưa vào văn bản.'],
+ prac:'Tập viết hai câu hỏi. Câu không an toàn: “Đây là ảnh căn cước và tài khoản của tôi, hãy viết đơn”. Câu an toàn hơn: “Hãy tạo mẫu đơn đề nghị hỗ trợ, để trống họ tên, số định danh và tài khoản”. Nếu có Internet, thử câu hỏi mẫu trên AI chính thức, không gửi hồ sơ thật.',
+ pick:{q:'Câu hỏi nào an toàn hơn khi nhờ AI viết đơn?',opts:['Đây là ảnh căn cước và tài khoản của tôi, hãy viết đơn.','Hãy tạo mẫu đơn đề nghị hỗ trợ, để trống họ tên, số định danh và tài khoản.'],a:1,ex:'AI không cần dữ liệu thật để tạo mẫu đơn; để trống rồi tự điền vào bản chính.'},
+ quiz:[['AI nêu một quy định pháp luật, có nên dùng ngay không?','Không','Không. Kiểm tra văn bản chính thức, hiệu lực và nội dung.'],
+  ['Tắt sử dụng dữ liệu để huấn luyện thì có thể đưa bí mật nhà nước vào AI công cộng không?','Không','Không. Cài đặt riêng tư không thay thế quy định bảo mật.'],
+  ['AI cần biết số căn cước thật mới tạo được mẫu đơn không?','Không','Không. Dùng chỗ trống hoặc dữ liệu giả định.']],
+ mem:'Hỏi AI bằng dữ liệu tối thiểu, dùng kết quả sau kiểm chứng.',home:'Tập hỏi AI một câu về kiến thức phổ thông không chứa dữ liệu cá nhân.'},
+
+{n:10,p:2,t:'Mạng xã hội an toàn cho cả gia đình',goal:'Biết bảo vệ quyền riêng tư, kiểm chứng tin, bảo vệ trẻ trước dụ dỗ và bắt nạt.',
+ story:'Một học sinh nhận tin nhắn từ người lạ trong trò chơi, yêu cầu gửi ảnh riêng tư, sau đó dọa phát tán nếu em kể cho cha mẹ.',
+ sIll:{k:'grid',title:'Dấu hiệu nguy hiểm – báo ngay người lớn',tone:'danger',items:[['user','Người lạ đòi ảnh riêng tư'],['warn','Đe dọa phát tán'],['lock','Bắt giữ bí mật với cha mẹ'],['family','Báo ngay người lớn tin cậy']]},
+ know:[
+ ['Chia sẻ có giới hạn','Xem lại ai có thể thấy bài đăng, số điện thoại, ảnh gia đình và vị trí. Không đăng giấy tờ cá nhân, lịch trình đi xa, hình ảnh riêng tư của người khác khi không có sự đồng ý phù hợp. Không chuyển tiếp tin chưa được xác minh.',
+  {k:'grid',title:'Trước khi đăng bài',tone:'info',items:[['eye','Ai xem được bài đăng?'],['id','Không đăng giấy tờ cá nhân'],['cal','Không đăng lịch trình đi xa'],['x','Không chuyển tiếp tin chưa xác minh']]}],
+ ['Kiểm chứng tin trước khi chia sẻ','Đọc nguồn gốc, ngày đăng, đối chiếu với cơ quan chính thức hoặc nhiều nguồn đáng tin. Ảnh và video có thể bị cắt ghép, dùng sai bối cảnh. Nếu chưa rõ, không chia sẻ.',
+  {k:'steps',tone:'ok',items:[['search','Xem nguồn gốc'],['clock','Xem ngày đăng'],['check','Đối chiếu nguồn chính thức']],note:'Nếu chưa rõ, không chia sẻ'}],
+ ['Trẻ em cần người lớn đồng hành','Dạy trẻ không gửi ảnh riêng tư, không gặp người quen qua mạng một mình, không thực hiện yêu cầu tự cô lập, giữ bí mật hoặc chuyển tiền. Khi bị đe dọa, báo ngay cha mẹ, giáo viên, Công an hoặc Tổng đài quốc gia bảo vệ trẻ em 111 (miễn phí, 24/7).',
+  {k:'grid',title:'Quy tắc cho trẻ',tone:'ok',items:[['photo','Không gửi ảnh riêng tư'],['user','Không gặp người quen qua mạng một mình'],['lock','Không giữ bí mật, không chuyển tiền'],['phone','Tổng đài 111 – miễn phí, 24/7']]}]],
+ todo:['Kiểm tra đối tượng xem bài đăng và hạn chế thông tin công khai.','Khi bị bắt nạt, lưu thông tin cần thiết an toàn, chặn và báo cáo tài khoản; không phát tán lại ảnh nhạy cảm.','Khi trẻ bị dụ dỗ, lắng nghe, bảo vệ trẻ, liên hệ người có trách nhiệm và cơ quan chức năng.'],
+ prac:'Cha mẹ và trẻ thống nhất quy tắc: không gặp người lạ một mình; báo người lớn khi bị đe dọa; không chia sẻ ảnh riêng tư. Thực hành tìm mục quyền riêng tư và nút báo cáo/chặn trên một ứng dụng quen thuộc. Không mở hoặc phát tán nội dung xâm hại để minh họa.',
+ quiz:[['Tin trong nhóm Zalo có nhiều người chia sẻ, có chắc đúng không?','Không','Không. Cần kiểm chứng nguồn và thời điểm.'],
+  ['Trẻ bị dọa phát tán ảnh riêng tư nên giữ bí mật không?','Không','Không. Báo ngay người lớn tin cậy; có thể gọi 111.'],
+  ['Có nên đăng ảnh căn cước của người khác để nhờ tìm chủ nhân không?','Không','Không đăng công khai; chuyển thông tin qua kênh phù hợp hoặc giao cơ quan có trách nhiệm.']],
+ mem:'Chia sẻ có trách nhiệm – trẻ em luôn có người để tìm giúp đỡ.',home:'Cùng người thân kiểm tra quyền riêng tư một tài khoản mạng xã hội.'},
+
+{n:11,p:3,t:'Phải làm gì khi bị lừa đảo?',goal:'Biết phản ứng nhanh, bảo vệ tài khoản, giữ chứng cứ và tìm nơi trình báo.',
+ story:'Bà Lý đã chuyển tiền theo lời một người lạ. Sau đó đối tượng yêu cầu bà chuyển thêm phí để lấy lại tiền. Bà cần hành động ngay.',
+ sIll:{k:'phone',from:'Người lạ',msgs:['Bà chuyển thêm phí thì sẽ lấy lại được tiền.'],icon:'x',tone:'danger',label:'Không chuyển thêm – hành động ngay'},
+ know:[
+ ['Việc đầu tiên: ngăn thiệt hại','Ngừng trao đổi và giao dịch. Nếu nghi bị chiếm quyền điện thoại, bật chế độ máy bay hoặc ngắt Wi-Fi và dữ liệu di động. Dùng thiết bị khác an toàn để liên hệ ngân hàng; không đăng nhập ngân hàng trên thiết bị nghi nhiễm mã độc.',
+  {k:'steps',tone:'danger',items:[['x','Ngừng trao đổi, giao dịch'],['plane','Chế độ máy bay, ngắt mạng'],['phone','Dùng máy khác gọi ngân hàng']]}],
+ ['Bảo vệ tài khoản và giữ bằng chứng','Liên hệ ngân hàng qua số chính thức ngay khi nghi có rủi ro tài chính, đề nghị hỗ trợ khóa thẻ/tài khoản hoặc tra soát phù hợp. Nếu bị lộ mật khẩu, đổi từ thiết bị an toàn và đăng xuất phiên lạ. Lưu tin nhắn, số điện thoại, thời gian, chứng từ giao dịch; không xóa hay đặt lại thiết bị vội.',
+  {k:'grid',title:'Bảo vệ tài khoản, giữ chứng cứ',tone:'ok',items:[['bank','Gọi số chính thức của ngân hàng'],['lock','Khóa thẻ, tài khoản, tra soát'],['key','Đổi mật khẩu từ thiết bị an toàn'],['doc','Lưu tin nhắn, số điện thoại, chứng từ']]}],
+ ['Trình báo và tránh bị lừa lần nữa','Đến Công an gần nhất để trình báo, mang theo chứng cứ. Khi mất SIM hoặc nghi bị chiếm SIM, liên hệ nhà mạng. Không đóng phí cho người tự nhận thu hồi tiền. Ngân hàng và Công an có thể hỗ trợ xử lý nhưng không bảo đảm thu hồi được tiền.',
+  {k:'grid',title:'Trình báo đúng nơi',tone:'warn',items:[['police','Trình báo Công an gần nhất'],['phone','Mất SIM: liên hệ nhà mạng'],['x','Không đóng phí “lấy lại tiền”'],['warn','Không bảo đảm thu hồi được tiền']]}]],
+ todo:['Dừng giao dịch; nếu nghi chiếm quyền thiết bị, ngắt kết nối ngay.','Từ thiết bị an toàn, liên hệ ngân hàng để bảo vệ tiền; liên hệ nhà mạng nếu cần.','Lưu bằng chứng, trình báo Công an; nhờ hỗ trợ kiểm tra thiết bị trước khi sử dụng lại.'],
+ prac:'Thực hành trên tình huống giấy: đã gửi OTP; đã cài ứng dụng lạ; đã chuyển tiền. Học viên chọn việc làm ngay. Lập phiếu ghi nhận: thời điểm, số điện thoại/tài khoản đối tượng, số tiền, nội dung, chứng từ, hành động đã làm. Chỉ dùng dữ liệu mẫu, không ghi mã bí mật.',
+ quiz:[['Đã gửi OTP ngân hàng nhưng chưa thấy mất tiền, nên làm gì?','','Liên hệ ngân hàng ngay để bảo vệ tài khoản.'],
+  ['Điện thoại nghi bị điều khiển từ xa, có nên tiếp tục mở ngân hàng trên máy đó?','Không','Không. Ngắt mạng, dùng thiết bị khác an toàn để liên hệ hỗ trợ.'],
+  ['Có người hứa lấy lại tiền nếu đóng phí, nên tin không?','Không','Không. Lưu bằng chứng và báo Công an; không chuyển thêm.']],
+ mem:'Dừng – bảo vệ tiền – giữ chứng cứ – trình báo.',home:'Lưu kênh hỗ trợ chính thức của ngân hàng, Công an xã và người thân tin cậy.'},
+
+{n:12,p:3,t:'Trở thành công dân số an toàn',goal:'Vận dụng kiến thức vào tình huống mới và duy trì thói quen an toàn trong gia đình.',
+ story:'Trong một ngày, anh Minh nhận tin trúng thưởng, cuộc gọi vay tiền từ người thân, tin yêu cầu cập nhật VNeID và lời mời dùng AI ghép ảnh. Anh sẽ xử lý thế nào?',
+ sIll:{k:'grid',title:'Một ngày của anh Minh',tone:'warn',items:[['gift','Tin trúng thưởng'],['family','Người thân gọi vay tiền'],['id','Tin yêu cầu cập nhật VNeID'],['ai','Lời mời dùng AI ghép ảnh']]},
+ know:[
+ ['Nhận biết trước khi hành động','Khi gặp yêu cầu bất thường, hỏi: ai đang yêu cầu; yêu cầu làm gì; nếu làm theo có mất tiền hoặc lộ dữ liệu không; mình có cách xác minh độc lập nào? Không cần nhớ hết mọi thủ đoạn mới để tự bảo vệ.',
+  {k:'grid',title:'Bốn câu tự hỏi',tone:'info',items:[['user','Ai đang yêu cầu?'],['chat','Yêu cầu làm gì?'],['money','Có mất tiền, lộ dữ liệu?'],['search','Xác minh độc lập bằng cách nào?']]}],
+ ['6 không','Không gửi mật khẩu, OTP; không mở đường dẫn lạ; không cài ứng dụng không rõ nguồn; không chuyển tiền khi chưa xác minh; không tùy tiện chia sẻ dữ liệu; không tin tuyệt đối vào nội dung AI.',
+  {k:'grid',title:'6 không',tone:'danger',items:[['key','Không gửi mật khẩu, OTP'],['link','Không mở đường dẫn lạ'],['app','Không cài ứng dụng lạ'],['money','Không chuyển tiền khi chưa xác minh'],['doc','Không tùy tiện chia sẻ dữ liệu'],['ai','Không tin tuyệt đối vào AI']]}],
+ ['3 phải','Phải xác minh qua kênh độc lập; phải bảo vệ thiết bị và tài khoản; phải tìm trợ giúp, trình báo khi có dấu hiệu lừa đảo hoặc đã xảy ra sự cố. Thực hành thường xuyên và nhắc nhau trong gia đình.',
+  {k:'grid',title:'3 phải',tone:'ok',items:[['search','Phải xác minh qua kênh độc lập'],['shield','Phải bảo vệ thiết bị, tài khoản'],['police','Phải tìm trợ giúp, trình báo']]}]],
+ todo:['Kiểm tra khóa màn hình, mật khẩu riêng, xác thực hai bước và cập nhật.','Lưu kênh liên hệ chính thức của ngân hàng, Công an, người thân; thống nhất cách xác minh khi có việc gấp.','Tự hỏi trước khi bấm, gửi hoặc chuyển; giúp người khác nhận biết mà không yêu cầu họ cung cấp dữ liệu bí mật.'],
+ prac:'Tổ chức trạm thực hành: (1) nhận diện tin nhắn lạ; (2) kiểm tra người nhận tiền; (3) xác minh cuộc gọi AI giả định; (4) ẩn dữ liệu trước khi hỏi AI; (5) xử lý khi mất tiền. Mỗi học viên giải thích bằng lời của mình, người hướng dẫn góp ý và cho thực hành lại.',
+ quiz:[['Có cần thuộc lòng tất cả hình thức lừa đảo không?','Không','Không. Quan trọng là nhận biết yêu cầu nguy hiểm, dừng và xác minh.'],
+  ['Có nên giúp người cao tuổi bằng cách giữ mật khẩu và OTP của họ?','Không','Không. Hướng dẫn để họ tự nhập; nếu cần hỗ trợ đặc biệt, bảo đảm đúng thẩm quyền và quy định.'],
+  ['Học xong, nên làm gì để kỹ năng không bị quên?','','Thực hành định kỳ, chia sẻ với gia đình và cập nhật cảnh báo chính thức.']],
+ mem:'Mỗi người tự bảo vệ mình, mỗi gia đình cùng an toàn số.',home:'Chọn ít nhất hai việc bảo mật để thực hiện ngay và nhắc người thân cùng làm.'}
+];
+const AT_CHECK=['Tôi biết dừng lại khi bị thúc giục chuyển tiền hoặc cung cấp thông tin.','Tôi biết không đọc, gửi mật khẩu và OTP cho người khác.','Điện thoại của tôi có khóa màn hình và được cập nhật phù hợp.','Tôi dùng mật khẩu riêng và biết bật xác thực hai bước.','Tôi biết kiểm tra đường dẫn, QR và nơi tải ứng dụng.','Tôi biết xác minh yêu cầu về VNeID, trợ cấp và thủ tục hành chính.','Tôi biết kiểm tra tiền thực nhận và tên người nhận trước giao dịch.','Tôi biết gọi lại số quen thuộc để xác minh cuộc gọi của người thân.','Tôi biết không đưa dữ liệu nhạy cảm hoặc tài liệu mật vào AI công cộng.','Tôi biết kiểm chứng nội dung AI và tin trên mạng trước khi sử dụng.','Tôi biết cách hỗ trợ trẻ em và nhớ số 111.','Tôi biết liên hệ ngân hàng, lưu chứng cứ và trình báo Công an khi nghi bị lừa.'];
+const AT_SRC=[['Bộ Công an – Cảnh báo 25 kịch bản lừa đảo trên không gian mạng năm 2026 (bài 4–8, 11)','https://www.bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614'],
+['Bộ Công an – Cảnh báo cài ứng dụng VNeID giả mạo (bài 5–6)','https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-cai-ung-dung-vneid-gia-mao-d22-t45880'],
+['Bộ Công an – Cảnh báo nguy cơ lộ lọt thông tin khi ghép ảnh bằng AI (bài 2, 8–9)','https://www.bocongan.gov.vn/bai-viet/cong-an-thanh-pho-ha-noi-canh-bao-nguy-co-lo-lot-thong-tin-ca-nhan-tu-trao-luu-ghep-anh-bang-ai-1795486243'],
+['Bộ Công an – Cảnh báo lừa đảo khi mua hàng online (bài 7, 11)','https://www.bocongan.gov.vn/bai-viet/xuat-hien-thu-doan-lua-dao-moi-khi-mua-hang-online-1790562304'],
+['Bộ Công an – Cảnh báo tống tiền trực tuyến (bài 4, 10)','https://www.bocongan.gov.vn/bai-viet/canh-bao-toi-pham-lua-dao-bang-thu-doan-tong-tien-truc-tuyen-1764129007'],
+['OpenAI – Kiểm soát dữ liệu trong ChatGPT (bài 9)','https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt'],
+['OpenAI – Trò chuyện tạm thời trong ChatGPT (bài 9)','https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt'],
+['CISA – Secure Our World: kỹ năng bảo mật cơ bản (bài 3)','https://www.cisa.gov/SecureOurWorld'],
+['Tổng đài bảo vệ trẻ em 111 – Thông tin từ UBND xã Nam Sách (bài 10)','https://namsach.haiphong.gov.vn/chi-dao-dieu-hanh/chung-tay-bao-ve-cham-soc-va-giao-duc-tre-em-908567'],
+['Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15','https://vanban.chinhphu.vn/?docid=214590&pageid=27160'],
+['Luật Trí tuệ nhân tạo số 134/2025/QH15','https://vanban.chinhphu.vn/?docid=216334&pageid=27160']];
+
+/* ---------- Vẽ hình minh họa (SVG tự vẽ) ---------- */
+const TONE={danger:['#b5462b','#fbe7e0'],warn:['#a8670f','#fcf0d4'],ok:['#1d6b45','#def1e5'],info:['#24607f','#e0eef6']};
+const ICO={
+lock:'<rect x="-11" y="-2" width="22" height="17" rx="3"/><path d="M-7,-2v-5a7,7 0 0 1 14,0v5"/><path d="M0,5v4"/>',
+shield:'<path d="M0,-15L13,-10V0C13,8 7,13 0,16C-7,13 -13,8 -13,0V-10Z"/><path d="M-6,0l4,4l8,-8"/>',
+warn:'<path d="M0,-15L15,13H-15Z"/><path d="M0,-5v8"/><circle cx="0" cy="8.5" r="1.3" fill="currentColor"/>',
+check:'<circle r="15"/><path d="M-7,0l5,5l9,-10"/>',
+x:'<circle r="15"/><path d="M-6,-6l12,12M6,-6l-12,12"/>',
+phone:'<rect x="-9" y="-15" width="18" height="30" rx="3"/><path d="M-3,10h6"/>',
+money:'<rect x="-15" y="-9" width="30" height="18" rx="3"/><circle r="5"/><path d="M-11,-5h2M9,5h2"/>',
+id:'<rect x="-15" y="-10" width="30" height="20" rx="3"/><circle cx="-7" cy="-2" r="3.5"/><path d="M-12,7c1,-4 9,-4 10,0M2,-4h9M2,1h9M2,6h6"/>',
+link:'<path d="M-2,6l-4,4a5,5 0 0 1 -7,-7l4,-4M2,-6l4,-4a5,5 0 0 1 7,7l-4,4M-5,5L5,-5"/>',
+qr:'<rect x="-14" y="-14" width="11" height="11"/><rect x="3" y="-14" width="11" height="11"/><rect x="-14" y="3" width="11" height="11"/><rect x="-10" y="-10" width="3" height="3" fill="currentColor"/><rect x="7" y="-10" width="3" height="3" fill="currentColor"/><rect x="-10" y="7" width="3" height="3" fill="currentColor"/><path d="M4,4h4v4h-4zM10,10h4v4h-4zM10,3v4M4,12v2"/>',
+app:'<rect x="-14" y="-14" width="12" height="12" rx="3"/><rect x="2" y="-14" width="12" height="12" rx="3"/><rect x="-14" y="2" width="12" height="12" rx="3"/><rect x="2" y="2" width="12" height="12" rx="3"/>',
+eye:'<path d="M-15,0Q0,-13 15,0Q0,13 -15,0Z"/><circle r="4.5"/>',
+user:'<circle cy="-6" r="6"/><path d="M-12,14c1,-10 23,-10 24,0"/>',
+family:'<circle cx="-6" cy="-7" r="5"/><circle cx="8" cy="-3" r="4"/><path d="M-15,14c0,-9 18,-9 18,0M3,14c0,-7 12,-7 12,0"/>',
+chat:'<path d="M-14,-11h28v18h-15l-7,6v-6h-6Z"/><path d="M-8,-4h16M-8,1h10"/>',
+ai:'<rect x="-12" y="-8" width="24" height="19" rx="5"/><circle cx="-5" cy="1" r="2" fill="currentColor"/><circle cx="5" cy="1" r="2" fill="currentColor"/><path d="M0,-8v-5M-4,7h8"/><circle cy="-15" r="2"/>',
+bank:'<path d="M-15,-5L0,-14L15,-5Z"/><path d="M-10,-1v10M-3.5,-1v10M3.5,-1v10M10,-1v10M-15,13h30"/>',
+police:'<path d="M0,-15L13,-10V0C13,8 7,13 0,16C-7,13 -13,8 -13,0V-10Z"/><path d="M0,-7l2.3,4.6l5,.7l-3.6,3.5l.9,5l-4.6,-2.4l-4.6,2.4l.9,-5l-3.6,-3.5l5,-.7Z"/>',
+key:'<circle cx="-7" r="6"/><path d="M-1,0H15M10,0v5M14,0v4"/>',
+gift:'<rect x="-13" y="-3" width="26" height="16"/><rect x="-15" y="-9" width="30" height="6"/><path d="M0,-9v22M0,-9c-4,-7 -11,-5 -7,0M0,-9c4,-7 11,-5 7,0"/>',
+clock:'<circle r="15"/><path d="M0,-8V0l6,4"/>',
+heart:'<path d="M0,13C-15,2 -14,-12 -6,-12C-2,-12 0,-9 0,-7C0,-9 2,-12 6,-12C14,-12 15,2 0,13Z"/>',
+photo:'<rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-4" r="3"/><path d="M-15,9l9,-8l7,6l5,-4l9,7"/>',
+video:'<rect x="-15" y="-9" width="21" height="18" rx="3"/><path d="M6,-3l9,-5v16l-9,-5Z"/>',
+mic:'<rect x="-5" y="-15" width="10" height="18" rx="5"/><path d="M-10,-1a10,10 0 0 0 20,0M0,9v6M-5,15h10"/>',
+cloud:'<path d="M-9,10a7,7 0 0 1 -1,-14a9,9 0 0 1 17,-2a6.5,6.5 0 0 1 2,16Z"/><path d="M0,7v-8m-4,4l4,-4l4,4"/>',
+refresh:'<path d="M12,-3A13,13 0 1 0 12,6"/><path d="M13,-12v9h-9"/>',
+globe:'<circle r="15"/><ellipse rx="6" ry="15"/><path d="M-15,0h30"/>',
+search:'<circle cx="-3" cy="-3" r="9"/><path d="M4,4l10,10"/>',
+doc:'<path d="M-10,-15h13l7,7v23h-20Z"/><path d="M3,-15v7h7M-5,-1h10M-5,4h10M-5,9h7"/>',
+cal:'<rect x="-14" y="-11" width="28" height="25" rx="3"/><path d="M-14,-3h28M-7,-15v7M7,-15v7"/><circle cx="-6" cy="5" r="1.5" fill="currentColor"/><circle cx="0" cy="5" r="1.5" fill="currentColor"/><circle cx="6" cy="5" r="1.5" fill="currentColor"/>',
+home:'<path d="M-15,1L0,-13L15,1M-10,-4V14H10V-4M-3,14V5h6v9"/>',
+card:'<rect x="-15" y="-10" width="30" height="20" rx="3"/><path d="M-15,-4h30M-10,5h8"/>',
+chart:'<path d="M-14,-14V14H14"/><path d="M-9,6l7,-7l5,4l9,-11M8,-8h4v4"/>',
+plane:'<path d="M0,-15c2,0 2.5,3 2.5,5v5l12,7v3l-12,-3v7l4,3v2.5l-6.5,-1.5l-6.5,1.5v-2.5l4,-3v-7l-12,3v-3l12,-7v-5c0,-2 .5,-5 2.5,-5Z"/>',
+settings:'<circle r="5"/><circle r="11" stroke-dasharray="4.3 4.3" stroke-width="6"/>',
+screen:'<rect x="-15" y="-12" width="30" height="20" rx="2"/><path d="M-6,13h12M0,4v-10m-4,4l4,-4l4,4"/>'};
+function ico(name,x,y,s,col){return `<g transform="translate(${x},${y}) scale(${s})" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:${col}">${ICO[name]||ICO.warn}</g>`}
+function wrapT(s,n){const w=s.split(' '),L=[];let c='';w.forEach(x=>{if(x.length>n&&x.includes('.')){if(c){L.push(c);c=''}let k='';x.split(/(?=\.)/).forEach(p=>{if((k+p).length>n&&k){L.push(k);k=p}else k+=p});c=k;return}if((c+' '+x).trim().length>n&&c){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L}
+function txt(s,x,y,n,o={}){const L=wrapT(s,n),lh=o.lh||17;const y0=o.mid?y-(L.length-1)*lh/2:y;return `<text x="${x}" y="${y0}" text-anchor="${o.a||'middle'}" font-size="${o.fs||13.5}" font-weight="${o.fw||600}" fill="${o.c||'#17261f'}">${L.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(l)}</tspan>`).join('')}</text>`}
+function svgWrap(h,body,alt){return `<svg class="at-ill" viewBox="0 0 480 ${h}" role="img" aria-label="${esc(alt)}" font-family="Be Vietnam Pro,Segoe UI,system-ui,sans-serif"><rect width="480" height="${h}" rx="16" fill="#f3f8f4"/>${body}</svg>`}
+function ill(o){
+ const [c,bg]=TONE[o.tone||'info'];
+ if(o.k=='phone'){let b=`<rect x="44" y="14" width="168" height="252" rx="24" fill="#1f2d26"/><rect x="52" y="24" width="152" height="232" rx="17" fill="#fbfdfb"/><rect x="104" y="30" width="48" height="6" rx="3" fill="#1f2d26"/><rect x="52" y="44" width="152" height="34" fill="#e7efe9"/><circle cx="72" cy="61" r="10" fill="#c9d6cd"/>${ico('user',72,61,.45,'#5a6b62')}`+txt(o.from,86,58,17,{a:'start',fs:12.5,fw:700,lh:14,mid:true});
+  let y=92;o.msgs.forEach(m=>{const L=wrapT(m,17),h=L.length*17+14,me=o.me;b+=`<rect x="${me?62:58}" y="${y}" width="140" height="${h}" rx="10" fill="${me?'#cfe8d8':'#e9eeeb'}"/>`+txt(m,me?132:128,y+21,17,{fs:12.5,fw:500,lh:17});y+=h+8});
+  b+=`<circle cx="345" cy="112" r="58" fill="${bg}"/><circle cx="345" cy="112" r="58" fill="none" stroke="${c}" stroke-width="3"/>${ico(o.icon,345,112,2.3,c)}`+txt(o.label,345,206,20,{fs:17,fw:700,c,lh:21});
+  return svgWrap(280,b,(o.from+': '+o.msgs.join(' ')+' – '+o.label))}
+ if(o.k=='grid'){const n=o.items.length,cols2=n==4?2:Math.min(n,3),rows=Math.ceil(n/cols2),tw=(440-(cols2-1)*12)/cols2,th=112,top=o.title?52:20;let b=o.title?txt(o.title,240,35,44,{fs:18,fw:700,c}):'';
+  o.items.forEach((it,i)=>{const r=Math.floor(i/cols2),inRow=Math.min(cols2,n-r*cols2),off=(440-(inRow*tw+(inRow-1)*12))/2,cI=i%cols2,x=20+off+cI*(tw+12),y=top+r*(th+12);
+   b+=`<rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="14" fill="#fff" stroke="${bg}" stroke-width="2"/><circle cx="${x+tw/2}" cy="${y+34}" r="23" fill="${bg}"/>${ico(it[0],x+tw/2,y+34,1.05,c)}`+txt(it[1],x+tw/2,y+78,cols2==2?22:14,{fs:15,lh:17})});
+  return svgWrap(top+rows*(th+12)+8,b,(o.title?o.title+': ':'')+o.items.map(i=>i[1]).join('; '))}
+ if(o.k=='steps'){const n=o.items.length,w=440/n;let b='';o.items.forEach((it,i)=>{const cx=20+w*i+w/2;b+=`<circle cx="${cx}" cy="70" r="40" fill="${bg}"/><circle cx="${cx}" cy="70" r="40" fill="none" stroke="${c}" stroke-width="3"/>${ico(it[0],cx,70,1.5,c)}<circle cx="${cx-30}" cy="38" r="12" fill="${c}"/><text x="${cx-30}" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${i+1}</text>`+txt(it[1],cx,136,14,{fs:15,lh:18});if(i<n-1)b+=`<path d="M${cx+50},70h${w-100}" stroke="${c}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M${cx+w-54},63l7,7l-7,7" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`});
+  let h=180;if(o.note){b+=`<rect x="40" y="182" width="400" height="34" rx="17" fill="${bg}"/>`+txt(o.note,240,204,52,{fs:14,c});h=230}
+  return svgWrap(h,b,o.items.map((x,i)=>(i+1)+'. '+x[1]).join(' → ')+(o.note?'. '+o.note:''))}
+ if(o.k=='compare'){const rows=Math.max(o.b.length,o.g.length);let b='';[[o.bad,o.b,'danger','x',20],[o.good,o.g,'ok','check',248]].forEach(([t,its,tn,ic,x])=>{const [cc,bb]=TONE[tn];b+=`<rect x="${x}" y="16" width="212" height="${58+rows*46}" rx="14" fill="#fff" stroke="${bb}" stroke-width="2"/><rect x="${x}" y="16" width="212" height="40" rx="14" fill="${bb}"/><rect x="${x}" y="40" width="212" height="16" fill="${bb}"/>${ico(ic,x+24,36,.62,cc)}`+txt(t,x+42,41,20,{a:'start',fs:15,fw:700,c:cc});
+   its.forEach((s,i)=>{const y=70+i*46;b+=`${ico(ic,x+22,y+12,.45,cc)}`+txt(s,x+38,y+12,20,{a:'start',fs:14,fw:600,lh:16,mid:true})})});
+  let h=58+rows*46+30;if(o.note){b+=`<rect x="40" y="${h-4}" width="400" height="32" rx="16" fill="#fcf0d4"/>`+txt(o.note,240,h+17,52,{fs:14,c:'#a8670f'});h+=40}
+  return svgWrap(h,b,o.bad+': '+o.b.join('; ')+'. '+o.good+': '+o.g.join('; ')+(o.note?'. '+o.note:''))}
+ if(o.k=='levels'){const w=136,rows=Math.max(...o.cols.map(x=>x[2].length));let b='';o.cols.forEach(([tn,t,its],i)=>{const [cc,bb]=TONE[tn],x=20+i*(w+16);b+=`<rect x="${x}" y="16" width="${w}" height="${66+rows*34}" rx="14" fill="#fff" stroke="${bb}" stroke-width="2"/><rect x="${x}" y="16" width="${w}" height="48" rx="14" fill="${cc}"/>`+txt(t,x+w/2,40,16,{fs:14,fw:700,c:'#fff',lh:16,mid:true});its.forEach((s,j)=>{b+=`<rect x="${x+10}" y="${74+j*34}" width="${w-20}" height="26" rx="13" fill="${bb}"/>`+txt(s,x+w/2,91+j*34,19,{fs:13,c:cc})})});
+  return svgWrap(66+rows*34+34,b,o.cols.map(x=>x[1]+': '+x[2].join(', ')).join('. '))}
+ return ''}
+
+/* ---------- Trang chuyên mục và trang bài ---------- */
+let atDone={};try{atDone=JSON.parse(localStorage.getItem('lalay-at-done')||'{}')}catch(e){}
+let atChk={};try{atChk=JSON.parse(localStorage.getItem('lalay-at-chk')||'{}')}catch(e){}
+function atSave(){try{localStorage.setItem('lalay-at-done',JSON.stringify(atDone));localStorage.setItem('lalay-at-chk',JSON.stringify(atChk))}catch(e){}}
+const ATN=n=>String(n).padStart(2,'0');
+function safety(){const extra=LESSONS.filter(l=>l.cat=='An toàn số');const done=AT.filter(b=>atDone[b.n]).length;
+ app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / An toàn số</div>
+ <section class="at-hero"><div><span class="eyebrow">Giáo trình An toàn số dành cho người dân</span><h1>Dừng lại · Kiểm chứng · Bảo vệ</h1><p>12 bài học thực hành cho cộng đồng xã La Lay: nhận biết lừa đảo công nghệ cao, bảo vệ thông tin cá nhân, sử dụng Internet và AI an toàn. Không cần kiến thức công nghệ chuyên sâu. Mỗi bài khoảng 30 phút, gồm hai phần <b>Lý thuyết</b> và <b>Bài tập luyện tập</b>.</p>
+ <div class="at-prog" aria-label="Tiến độ học"><div style="width:${done/12*100}%"></div></div><p class="at-progt">Bạn đã học xong <b>${done}/12</b> bài${done?'':' – hãy bắt đầu từ Bài 01'}.</p><a class="btn y" href="#at-${(AT.find(b=>!atDone[b.n])||AT[0]).n}">${done?'Học tiếp':'Bắt đầu học'}</a></div>${ill({k:'steps',tone:'ok',items:[['x','Dừng lại'],['search','Kiểm chứng'],['shield','Bảo vệ']]})}</section>
+ <section class="sec"><h2>Học xong, người dân có thể</h2><ul class="at-goals"><li>Nhận biết yêu cầu đáng ngờ; dừng lại và xác minh qua kênh độc lập.</li><li>Bảo vệ điện thoại, tài khoản, mật khẩu và mã xác thực.</li><li>Sử dụng VNeID, thanh toán, mạng xã hội và AI một cách thận trọng.</li><li>Biết liên hệ ngân hàng, Công an và người hỗ trợ tin cậy khi có sự cố.</li></ul>
+ <p class="lead">Cách học: 5 phút nghe câu chuyện; 10 phút học kiến thức; 10 phút thực hành; 5 phút ôn tập. Có thể học theo nhóm hoặc tự học. Các câu chuyện đều là tình huống giả định để học tập, không phải vụ việc đã xảy ra tại La Lay.</p></section>
+ ${AT_PARTS.map((pt,i)=>`<section class="sec"><h2>${esc(pt)}</h2><div class="at-list">${AT.filter(b=>b.p==i).map(b=>`<a class="at-card${atDone[b.n]?' done':''}" href="#at-${b.n}"><span class="at-no">Bài ${ATN(b.n)}</span><h3>${esc(b.t)}</h3><p>${esc(b.goal)}</p><span class="at-st">${atDone[b.n]?'✓ Đã học xong':'⏱ 30 phút · Lý thuyết + Bài tập'}</span></a>`).join('')}</div></section>`).join('')}
+ <section class="sec at-box" id="phieu"><h2>Phiếu tự đánh giá: Tôi đã biết tự bảo vệ mình chưa?</h2><p class="lead">Đánh dấu vào ô khi đã hiểu và thực hiện được. Nếu chưa, hãy học lại bài liên quan hoặc nhờ người tin cậy hướng dẫn. Đây là phiếu tự đánh giá, không phải tiêu chuẩn bắt buộc. Kết quả chỉ lưu trên máy của bạn, không gửi đi đâu.</p>
+ <div class="at-chk">${AT_CHECK.map((s,i)=>`<label><input type="checkbox" data-chk="${i}" ${atChk[i]?'checked':''}> <span>${esc(s)}</span></label>`).join('')}</div>
+ <p class="at-chkt" id="chkt"></p><div class="note"><strong>Kênh hỗ trợ:</strong> hãy tự ghi lại và kiểm chứng số hỗ trợ của ngân hàng (từ ứng dụng, thẻ hoặc website chính thức), Công an xã / nơi hỗ trợ thủ tục và người thân tin cậy. Tổng đài quốc gia bảo vệ trẻ em: <b>111</b>. Không ghi mật khẩu hoặc OTP ở bất cứ đâu.</div></section>
+ <section class="sec at-box"><h2>Dành cho người hướng dẫn</h2><p>Dùng điện thoại mẫu hoặc dữ liệu giả định; không yêu cầu người học đọc mật khẩu, OTP, cung cấp ảnh căn cước, thực hiện giao dịch thật hoặc cài ứng dụng lạ. Khi thao tác tài khoản thật, chủ tài khoản tự nhập mã bí mật. Tùy điều kiện, có thể giải thích bằng tiếng Pa Kô, Vân Kiều với người hỗ trợ phù hợp.</p>
+ <p>Tổ chức gợi ý: 4 buổi × 90 phút (mỗi buổi 3 bài) hoặc 12 buổi ngắn × 30 phút, tại nhà văn hóa thôn hoặc trường học; Tổ công nghệ số cộng đồng hướng dẫn thao tác cơ bản, phối hợp Công an xã tuyên truyền thủ đoạn và kênh trình báo. Đánh giá bằng việc người học biết từ chối cung cấp OTP, xác minh cuộc gọi, kiểm tra nguồn ứng dụng, kiểm tra tiền và chọn đúng nơi trình báo; không thu thập thông tin nhạy cảm.</p>
+ <div class="note"><strong>Phương châm:</strong> Không làm người học sợ công nghệ. Hãy giúp họ biết dùng công nghệ đúng cách và biết hỏi khi chưa chắc chắn.</div></section>
+ ${extra.length?`<section class="sec"><h2>Bài viết An toàn số</h2><div class="grid">${extra.map(card).join('')}</div></section>`:''}
+ <section class="sec at-box"><h2>Tài liệu tham khảo</h2><p class="lead">Tra cứu ngày 06/12/2026. Các bài học được diễn giải, biên soạn lại theo mục tiêu phổ cập kỹ năng; không sao chép nguyên văn tài liệu nguồn.</p><ol class="at-src">${AT_SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ol>
+ <p class="at-legal">Tài liệu đề xuất phục vụ phổ cập kỹ năng số (Tháng 12/2026, phiên bản 1.0), chưa phải văn bản ban hành chính thức của UBND xã La Lay.</p></section><div style="height:40px"></div></div>`;
+ const upd=()=>{const k=Object.values(atChk).filter(Boolean).length;$('#chkt').textContent=`Bạn đã đánh dấu ${k}/${AT_CHECK.length} kỹ năng.`};upd();
+ app.querySelectorAll('[data-chk]').forEach(x=>x.addEventListener('change',()=>{atChk[x.dataset.chk]=x.checked;atSave();upd()}))}
+function atLesson(n,tab){const b=AT.find(x=>x.n==n);if(!b){safety();return}
+ const prev=AT.find(x=>x.n==n-1),next=AT.find(x=>x.n==n+1);
+ const theory=`<div class="at-story"><div><span class="at-lbl">Câu chuyện mở đầu · Tình huống giả định</span><p>${esc(b.story)}</p></div><figure>${ill(b.sIll)}</figure></div>
+  ${b.know.map((k,i)=>`<section class="at-k"><figure>${ill(k[2])}<figcaption>Hình ${i+1}. ${esc(k[0])}</figcaption></figure><div><span class="at-kn">${i+1}</span><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div></section>`).join('')}
+  <div class="at-mem"><span>Ghi nhớ</span><b>${esc(b.mem)}</b></div>
+  <p style="text-align:center"><button class="btn y" data-tab="bt">Làm bài tập luyện tập →</button></p>`;
+ const yn=(q,i)=>q[1]?`<div class="at-ans"><button data-yn="${i}" data-v="Có">Có</button><button data-yn="${i}" data-v="Không">Không</button></div>`:`<div class="at-ans"><button data-show="${i}">Xem gợi ý trả lời</button></div>`;
+ const extra=b.sort?`<section class="at-pr"><h3>Thử sức: ${esc(b.sort.q)}</h3><p class="at-hint">Chọn nhóm cho từng thẻ, sau đó bấm Kiểm tra.</p><div class="at-sort">${b.sort.items.map((it,i)=>`<div class="at-srow"><b>${esc(it[0])}</b><select data-sort="${i}" aria-label="Nhóm của ${esc(it[0])}"><option value="">– chọn nhóm –</option>${b.sort.cats.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('')}</select><span class="at-mark" id="sm${i}"></span></div>`).join('')}</div><button class="btn y" id="sortchk">Kiểm tra</button><p class="at-fb" id="sortfb"></p></section>`
+  :b.pick?`<section class="at-pr"><h3>Thử sức: ${esc(b.pick.q)}</h3><div class="at-pick">${b.pick.opts.map((o,i)=>`<button data-pick="${i}">${esc(o)}</button>`).join('')}</div><p class="at-fb" id="pickfb"></p></section>`:'';
+ const practice=`<section class="at-pr"><h3>Ba việc nên làm</h3><ol class="at-todo">${b.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></section>
+  <section class="at-pr"><h3>Thực hành cùng người hướng dẫn</h3><p>${esc(b.prac)}</p></section>${extra}
+  <section class="at-pr"><h3>Tự kiểm tra</h3><p class="at-hint">Tự trả lời trước, sau đó bấm để đối chiếu gợi ý trả lời.</p>${b.quiz.map((q,i)=>`<div class="at-q"><p><b>Câu ${i+1}.</b> ${esc(q[0])}</p>${yn(q,i)}<p class="at-fb" id="fb${i}" hidden></p></div>`).join('')}</section>
+  <section class="at-pr"><h3>Việc làm tại nhà</h3><p>${esc(b.home)}</p></section>
+  <div class="at-mem"><span>Ghi nhớ</span><b>${esc(b.mem)}</b></div>
+  <label class="at-done"><input type="checkbox" id="atdone" ${atDone[n]?'checked':''}> Tôi đã học xong bài này</label>`;
+ app.innerHTML=`<div class="wrap" style="max-width:980px"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / <a href="#an-toan">An toàn số</a> / Bài ${ATN(n)}</div>
+ <article class="post at-post"><span class="pill" style="margin:0">${esc(AT_PARTS[b.p])}</span><h1>Bài ${ATN(n)}. ${esc(b.t)}</h1><div class="info"><span>⏱ 30 phút</span><span>🎯 ${esc(b.goal)}</span></div>
+ <div class="at-tabs" role="tablist"><button role="tab" id="t-lt" aria-controls="p-lt" aria-selected="${tab!='bt'}" data-tab="lt">📘 Lý thuyết</button><button role="tab" id="t-bt" aria-controls="p-bt" aria-selected="${tab=='bt'}" data-tab="bt">✍️ Bài tập luyện tập</button></div>
+ <div role="tabpanel" id="p-lt" aria-labelledby="t-lt" ${tab=='bt'?'hidden':''}>${theory}</div><div role="tabpanel" id="p-bt" aria-labelledby="t-bt" ${tab=='bt'?'':'hidden'}>${practice}</div>
+ <div class="navpost">${prev?`<a href="#at-${prev.n}"><small>← Bài ${ATN(prev.n)}</small>${esc(prev.t)}</a>`:'<a href="#an-toan"><small>←</small>Về danh sách bài</a>'}${next?`<a href="#at-${next.n}" style="text-align:right"><small>Bài ${ATN(next.n)} →</small>${esc(next.t)}</a>`:'<a href="#an-toan" style="text-align:right"><small>→</small>Phiếu tự đánh giá</a>'}</div></article></div>`;
+ const setTab=t=>{app.querySelectorAll('.at-tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==t));$('#p-lt').hidden=t!='lt';$('#p-bt').hidden=t!='bt';history.replaceState(null,'','#at-'+n+(t=='bt'?'-bt':''));scrollTo({top:$('.at-tabs').getBoundingClientRect().top+scrollY-90})};
+ app.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>setTab(x.dataset.tab)));
+ app.querySelectorAll('[data-yn]').forEach(x=>x.addEventListener('click',()=>{const i=+x.dataset.yn,q=b.quiz[i],ok=x.dataset.v==q[1],fb=$('#fb'+i);x.parentNode.querySelectorAll('button').forEach(y=>y.classList.toggle('sel',y==x));fb.hidden=false;fb.className='at-fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Đúng rồi. ':'✗ Chưa đúng. ')+'Gợi ý: '+q[2]}));
+ app.querySelectorAll('[data-show]').forEach(x=>x.addEventListener('click',()=>{const i=+x.dataset.show,fb=$('#fb'+i);fb.hidden=false;fb.className='at-fb ok';fb.textContent='Gợi ý: '+b.quiz[i][2]}));
+ if(b.pick)app.querySelectorAll('[data-pick]').forEach(x=>x.addEventListener('click',()=>{const ok=+x.dataset.pick==b.pick.a;app.querySelectorAll('[data-pick]').forEach(y=>y.classList.toggle('sel',y==x));const fb=$('#pickfb');fb.className='at-fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Đúng rồi. ':'✗ Chưa đúng. ')+b.pick.ex}));
+ if(b.sort)$('#sortchk').addEventListener('click',()=>{let k=0;b.sort.items.forEach((it,i)=>{const v=app.querySelector(`[data-sort="${i}"]`).value,ok=v!==''&&+v==it[1];if(ok)k++;$('#sm'+i).textContent=v===''?'':ok?'✓':'✗ '+b.sort.cats[it[1]];$('#sm'+i).className='at-mark '+(ok?'ok':'no')});const fb=$('#sortfb');fb.className='at-fb '+(k==b.sort.items.length?'ok':'no');fb.textContent=`Đúng ${k}/${b.sort.items.length} thẻ. Mật khẩu, OTP là bí mật; ảnh căn cước, số điện thoại chỉ chia sẻ khi cần; ảnh phong cảnh, số liệu tổng hợp có thể chia sẻ nếu không xâm phạm quyền riêng tư.`});
+ $('#atdone').addEventListener('change',e=>{atDone[n]=e.target.checked;atSave()});
+ scrollTo(0,0)}
+
 function post(id){const l=LESSONS.find(x=>x.id==id);if(!l){app.innerHTML='<div class="wrap"><div class="empty" style="margin:40px 0">Không tìm thấy bài viết. <a href="#bai-hoc">Quay lại danh sách</a></div></div>';return}
  const sorted=[...LESSONS].sort((a,b)=>a.id-b.id),i=sorted.indexOf(l),prev=sorted[i-1],next=sorted[i+1];
  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học AI</a> / Bài ${l.id}</div><div class="reader"><article class="post"><span class="pill" style="margin:0">${esc(l.cat)}</span><h1>Bài ${l.id}: ${esc(l.title)}</h1><div class="info"><span>📅 ${fmt(l.date)}</span><span>⏱ ${l.read} phút đọc</span><span>Phòng Văn hóa – Xã hội xã La Lay</span></div><div class="content">${l.html}</div>
@@ -219,9 +600,9 @@ const STEPS={
 function step(n){const st=STEPS[n];if(!st){app.innerHTML=home();return}
  app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / Bốn bước làm quen với AI / Bước ${n}</div><div class="reader"><article class="post"><span class="pill" style="margin:0">Bước ${n}/4</span><h1>Bước ${n}: ${esc(st.t)}</h1><div class="info"><span>📅 05/12/2026</span><span>⏱ ${st.read} phút đọc</span><span>Phòng Văn hóa – Xã hội xã La Lay</span></div><div class="content">${st.h}</div><div class="navpost">${STEPS[n-1]?`<a href="#buoc-${n-1}"><small>← Bước ${n-1}</small>${esc(STEPS[n-1].t)}</a>`:'<span></span>'}${STEPS[n+1]?`<a href="#buoc-${n+1}" style="text-align:right"><small>Bước ${n+1} →</small>${esc(STEPS[n+1].t)}</a>`:'<span></span>'}</div></article>${side()}</div></div>`;scrollTo(0,0)}
 function route(){const h=location.hash.slice(1)||'trang-chu';
- document.querySelectorAll('nav.menu a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+h||(h.startsWith('bai-')&&h!='bai-hoc'&&a.getAttribute('href')=='#bai-hoc')));
+ document.querySelectorAll('nav.menu a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+h||(h.startsWith('bai-')&&h!='bai-hoc'&&a.getAttribute('href')=='#bai-hoc')||(h.startsWith('at-')&&a.getAttribute('href')=='#an-toan')));
  document.querySelectorAll('nav.menu a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
- if(h=='bai-hoc')lessons();else if(/^buoc-\d$/.test(h))step(+h.slice(5));else if(/^bai-\d+$/.test(h))post(+h.slice(4));else if(h=='an-toan')safety();else if(h=='hoi-dap')faq();else if(h=='lien-he')contact();else app.innerHTML=home();
+ if(h=='bai-hoc')lessons();else if(/^buoc-\d$/.test(h))step(+h.slice(5));else if(/^bai-\d+$/.test(h))post(+h.slice(4));else if(h=='an-toan')safety();else if(/^at-\d+(-bt)?$/.test(h))atLesson(parseInt(h.slice(3)),h.endsWith('-bt')?'bt':'lt');else if(h=='hoi-dap')faq();else if(h=='lien-he')contact();else app.innerHTML=home();
  if(!/^bai-\d+$/.test(h))scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){catFilter=a.dataset.cat;q='';if(location.hash=='#bai-hoc'){e.preventDefault();lessons()}}});
 document.addEventListener('click',e=>{const z=e.target.closest('.zoom');const lb=$('#lb');if(z){lb.querySelector('img').src=z.dataset.src;lb.hidden=false}else if(e.target.closest('#lb'))lb.hidden=true});
