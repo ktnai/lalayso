@@ -253,7 +253,9 @@ var PAGE_CUOI=5;
     else if(p===100&&s&&s!=='Hoàn thành')h='Gợi ý: mức hoàn thành 100% nhưng trạng thái chưa là "Hoàn thành". Bạn kiểm tra lại giúp.';
     $('stt-hint').textContent=h}
   $('pct').addEventListener('input',function(){$('pct-o').textContent=$('pct').value+'%';sttHint()});
-  [].forEach.call(document.querySelectorAll('input[name=stt]'),function(r){r.addEventListener('change',sttHint)});
+  [].forEach.call(document.querySelectorAll('input[name=stt]'),function(r){r.addEventListener('change',function(){
+    if(r.value==='Hoàn thành'&&+$('pct').value===0){$('pct').value=100;$('pct-o').textContent='100%'}
+    sttHint()})});
 
   /* ---- kiểm tra, gửi ---- */
   function setErr(id,msg){var e=$('e-'+id),f=$(id);if(msg){e.textContent=msg;e.hidden=false;if(f)f.setAttribute('aria-invalid','true')}else{e.hidden=true;if(f)f.removeAttribute('aria-invalid')}}
