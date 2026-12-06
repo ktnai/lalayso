@@ -67,10 +67,10 @@
         }
       ],
       "streetview": {
-        "pano": "1AXcR2VCAgvXeSsX_8eFAw",
-        "lat": 16.374186,
-        "lng": 107.0052301,
-        "heading": 224
+        "pano": "cza8o2htqZdqSUDeRgMpwQ",
+        "lat": 16.3743341,
+        "lng": 107.0094198,
+        "heading": 10.33
       }
     },
     {
@@ -85,10 +85,10 @@
       "description": "Trung tâm Phục vụ hành chính công xã La Lay, đặt tại Trụ sở Hội đồng nhân dân – Ủy ban nhân dân xã La Lay. Tọa độ do UBND xã cung cấp theo vị trí trên Google Maps.",
       "contact": "",
       "streetview": {
-        "pano": "1AXcR2VCAgvXeSsX_8eFAw",
-        "lat": 16.374186,
-        "lng": 107.0052301,
-        "heading": 224
+        "pano": "cza8o2htqZdqSUDeRgMpwQ",
+        "lat": 16.3743341,
+        "lng": 107.0094198,
+        "heading": 10.33
       },
       "photos": [
         {
@@ -1156,5 +1156,5 @@
     ]
   },
   "boundarySource": "OpenStreetMap, relation 19411543 – ranh giới tham khảo, không có giá trị pháp lý",
-  "updated": "2026-12-06f"
+  "updated": "2026-12-06g"
 }
