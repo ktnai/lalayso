@@ -77,13 +77,19 @@
       "id": "public",
       "name": "Trung tâm Phục vụ hành chính công xã La Lay",
       "category": "admin",
-      "address": "",
-      "lat": null,
-      "lng": null,
-      "status": "pending",
-      "source": "",
-      "description": "Danh mục cần xác nhận địa chỉ, tọa độ và thông tin liên hệ công khai.",
-      "contact": ""
+      "address": "Trụ sở HĐND – UBND xã La Lay, tỉnh Quảng Trị",
+      "lat": 16.3741022,
+      "lng": 107.005147,
+      "status": "verified",
+      "source": "UBND xã La Lay xác nhận Trung tâm Phục vụ hành chính công đặt tại Trụ sở HĐND – UBND xã (06/12/2026)",
+      "description": "Trung tâm Phục vụ hành chính công xã La Lay, đặt tại Trụ sở HĐND – UBND xã. Tọa độ trùng với vị trí trụ sở do UBND xã cung cấp.",
+      "contact": "",
+      "streetview": {
+        "pano": "1AXcR2VCAgvXeSsX_8eFAw",
+        "lat": 16.374186,
+        "lng": 107.0052301,
+        "heading": 224
+      }
     },
     {
       "id": "station",
@@ -1144,5 +1150,5 @@
     ]
   },
   "boundarySource": "OpenStreetMap, relation 19411543 – ranh giới tham khảo, không có giá trị pháp lý",
-  "updated": "2026-12-06d"
+  "updated": "2026-12-06e"
 }
