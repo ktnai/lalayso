@@ -31,6 +31,45 @@ iframe{width:100%;border:0;display:block}#f-form{height:1500px}#f-td{height:420p
 .btn{display:inline-block;margin:0 0 12px;padding:10px 16px;background:var(--brand);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
 .panel h2{font-size:18px;color:var(--brand);margin:16px 0 6px}.panel h2:first-child{margin-top:0}
 .panel ul,.panel ol{padding-left:22px;line-height:1.7}.small{font-size:13px;color:var(--muted)}
+
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin-bottom:14px;background:#fff}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sh .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 15px var(--display)}
+.sh h2{font-size:17px;margin:0;color:var(--brand)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:block;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt b{display:block;font-size:16px}.opt small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.opt:has(input:checked){border-color:var(--brand);background:#eef2fb;box-shadow:0 0 0 3px rgba(31,56,100,.12)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.fl{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}.fl:first-of-type{margin-top:0}.fl i{color:#c0392b;font-style:normal}
+.hint{font-size:13px;color:var(--muted);margin:3px 0 0}
+.in,select.in,textarea.in{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:var(--ink)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.5}
+.in:focus{outline:3px solid rgba(233,169,28,.55);border-color:var(--brand)}
+.in[aria-invalid="true"]{border-color:#c0392b;background:#fff6f4}
+.err{color:#b03a2e;font-size:13px;margin:4px 0 0;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.weekbtn{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 14px var(--body);color:var(--brand);cursor:pointer}
+.chip:hover{background:var(--soft)}
+.pct{display:flex;align-items:center;gap:12px}.pct input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+.pct output{min-width:64px;text-align:center;font:700 20px var(--display);color:var(--brand);background:#eef2fb;border-radius:10px;padding:4px 8px}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stt .opt{text-align:center;padding:10px 6px;font-weight:700;font-size:15px}
+.stt .opt.s1:has(input:checked){border-color:#1f7a4a;background:#e7f5ec;box-shadow:0 0 0 3px rgba(31,122,74,.14)}
+.stt .opt.s2:has(input:checked){border-color:#b7791f;background:#fff4dc;box-shadow:0 0 0 3px rgba(183,121,31,.16)}
+.stt .opt.s3:has(input:checked){border-color:#b03a2e;background:#fdecea;box-shadow:0 0 0 3px rgba(176,58,46,.14)}
+details.more{border:1px dashed #b9c3b9;border-radius:12px;padding:10px 14px;margin-bottom:14px;background:#fbfcfb}
+details.more summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.submit{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:700 17px var(--display);cursor:pointer;box-shadow:0 4px 14px rgba(31,56,100,.25)}
+.submit:hover{filter:brightness(1.1)}.submit[disabled]{opacity:.6;cursor:wait}
+.sum{background:#fdecea;border:1px solid #f1b9b2;color:#8a2a20;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.done{text-align:center;padding:26px 14px}.done .tick{width:64px;height:64px;border-radius:50%;background:#e7f5ec;color:#1f7a4a;display:grid;place-items:center;font-size:34px;margin:0 auto 10px}
+.done h2{font-size:22px;color:#1f7a4a;margin:0 0 6px}.done .recap{display:inline-block;text-align:left;background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0 16px;font-size:15px}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.done .btn{margin:0;cursor:pointer;border:0;font-family:inherit}.btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.lsu{margin-top:18px;font-size:14px;text-align:left;max-width:640px;margin-left:auto;margin-right:auto}.lsu h3{font-size:15px;margin:0 0 6px;color:var(--brand)}.lsu ul{margin:0;padding-left:18px}.lsu li{margin:3px 0}
+.fb{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
+@media (max-width:560px){.seg,.grid2{grid-template-columns:1fr}.stt{grid-template-columns:1fr}.tabbar{gap:4px}.tabbar button{flex:1 1 0;padding:10px 4px;font-size:13.5px}}
 footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{margin:4px 0}
 </style>
 </head>
@@ -48,9 +87,70 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
   </div>
 
   <section id="nhap" class="panel on" role="tabpanel" aria-labelledby="t-nhap">
+    <div id="done" class="done" hidden aria-live="polite"></div>
+    <form id="bc" novalidate>
+      <div id="sum" class="sum" role="alert" hidden></div>
+
+      <div class="step">
+        <div class="sh"><span class="n">1</span><h2>Loại báo cáo</h2></div>
+        <div class="seg" role="radiogroup" aria-label="Loại báo cáo">
+          <label class="opt"><input type="radio" name="loai" value="Cá nhân" checked><b>👤 Cá nhân</b><small>Báo cáo kết quả từng nhiệm vụ được giao. Mỗi nhiệm vụ gửi một lần.</small></label>
+          <label class="opt"><input type="radio" name="loai" value="Đơn vị"><b>🏛️ Đơn vị</b><small>Báo cáo tổng hợp của cả đơn vị, do lãnh đạo hoặc người được giao gửi, mỗi tuần một lần.</small></label>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="n">2</span><h2>Người gửi</h2></div>
+        <label class="fl" for="dv">Đơn vị <i>*</i></label>
+        <select id="dv" class="in" required><option value="">- Chọn đơn vị -</option></select>
+        <div class="err" id="e-dv" hidden></div>
+        <label class="fl" for="ten" id="l-ten">Họ và tên người báo cáo <i>*</i></label>
+        <select id="ten" class="in" required disabled><option value="">- Chọn đơn vị trước -</option></select>
+        <div class="err" id="e-ten" hidden></div>
+        <label class="fl" for="tuan">Tuần báo cáo <i>*</i></label>
+        <input type="date" id="tuan" class="in" required>
+        <p class="hint" id="tuan-note"></p>
+        <div class="weekbtn"><button type="button" class="chip" data-w="0">Tuần này</button><button type="button" class="chip" data-w="-7">Tuần trước</button></div>
+        <div class="err" id="e-tuan" hidden></div>
+      </div>
+
+      <div class="step">
+        <div class="sh"><span class="n">3</span><h2>Nội dung báo cáo</h2></div>
+        <label class="fl" for="nhom">Nhóm nhiệm vụ <i>*</i></label>
+        <select id="nhom" class="in" required><option value="">- Chọn nhóm nhiệm vụ -</option></select>
+        <div class="err" id="e-nhom" hidden></div>
+        <label class="fl" for="nv" id="l-nv">Nhiệm vụ được giao <i>*</i></label>
+        <textarea id="nv" class="in" required placeholder="Ghi tên nhiệm vụ, kèm căn cứ giao việc (văn bản, người giao)"></textarea>
+        <div class="err" id="e-nv" hidden></div>
+        <label class="fl" for="kq">Kết quả thực hiện trong tuần <i>*</i></label>
+        <textarea id="kq" class="in" required placeholder="Đã làm được gì, sản phẩm đầu ra"></textarea>
+        <div class="err" id="e-kq" hidden></div>
+        <label class="fl" for="pct">Mức hoàn thành <i>*</i></label>
+        <div class="pct"><input type="range" id="pct" min="0" max="100" step="5" value="0" aria-label="Mức hoàn thành phần trăm"><output id="pct-o" for="pct">0%</output></div>
+        <label class="fl" id="l-stt">Trạng thái <i>*</i></label>
+        <div class="stt" role="radiogroup" aria-labelledby="l-stt">
+          <label class="opt s1"><input type="radio" name="stt" value="Hoàn thành">✅ Hoàn thành</label>
+          <label class="opt s2"><input type="radio" name="stt" value="Đang thực hiện">⏳ Đang thực hiện</label>
+          <label class="opt s3"><input type="radio" name="stt" value="Chưa hoàn thành">⚠️ Chưa hoàn thành</label>
+        </div>
+        <p class="hint" id="stt-hint"></p>
+        <div class="err" id="e-stt" hidden></div>
+      </div>
+
+      <details class="more">
+        <summary>Thông tin bổ sung (không bắt buộc)</summary>
+        <label class="fl" for="ton">Việc chưa hoàn thành, nguyên nhân</label>
+        <textarea id="ton" class="in"></textarea>
+        <label class="fl" for="dx">Đề xuất, kiến nghị</label>
+        <textarea id="dx" class="in"></textarea>
+        <label class="fl" for="lk">Đường dẫn minh chứng (Drive, ảnh, văn bản)</label>
+        <textarea id="lk" class="in" placeholder="Có thể dán nhiều đường dẫn, mỗi đường dẫn một dòng"></textarea>
+      </details>
+
+      <button class="submit" id="gui" type="submit">Gửi báo cáo</button>
+      <p class="fb">Gặp sự cố khi gửi? <a id="o-form" target="_blank" rel="noopener" hidden>Mở biểu mẫu Google gốc</a></p>
+    </form>
     <div id="w-form" class="note" hidden>Biểu mẫu báo cáo chưa được mở. Vui lòng quay lại sau hoặc liên hệ Phòng Văn hóa - Xã hội để được hướng dẫn.</div>
-    <a id="o-form" class="btn" target="_blank" rel="noopener" hidden>Mở biểu mẫu ở cửa sổ mới (khuyên dùng trên điện thoại)</a>
-    <iframe id="f-form" title="Biểu mẫu báo cáo" loading="lazy" hidden></iframe>
   </section>
 
   <section id="theodoi" class="panel" role="tabpanel" aria-labelledby="t-theodoi">
@@ -81,25 +181,129 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
   <p>Địa chỉ: Thôn A Rong - Xã La Lay - Tỉnh Quảng Trị</p>
 </div></footer>
 <script>
-/* ===== CẤU HÌNH: điền sau khi tạo biểu mẫu =====
-   FORM_URL: lấy ở tab HUONG_DAN (hàng 12) của Google Sheets, dạng .../viewform?embedded=true
-   THEO_DOI_URL: Google Sheets > Tệp > Chia sẻ > Xuất bản lên web > tab CONG_KHAI > Trang web;
-                 nên thêm &widget=true&headers=false vào cuối địa chỉ
-   HAN_NOP: thời hạn nộp theo quy định của xã; để trống nếu chưa có */
+/* ===== CẤU HÌNH =====
+   FORM_URL: biểu mẫu Google (nhận dữ liệu, ghi vào bảng DU_LIEU_THO). Không đổi nếu không tạo lại biểu mẫu.
+   THEO_DOI_URL: địa chỉ xuất bản tab CONG_KHAI (Tệp > Chia sẻ > Xuất bản lên web > Trang web).
+   HAN_NOP: thời hạn nộp theo quy định của xã; để trống nếu chưa có. */
 var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScsCUCxWnmkJFj9j53fmxPlUQ7AEw-ZjZ0tgay1zoJ675SyMQ/viewform?embedded=true", THEO_DOI_URL="", HAN_NOP="";
-/* =============================================== */
+/* Danh mục: phải khớp với biểu mẫu Google. Khi sửa danh sách người, nhóm nhiệm vụ, trạng thái
+   trong bảng rồi cập nhật vào biểu mẫu thì cũng phải sửa các danh sách dưới đây.
+   page = số thứ tự trang của đơn vị trong biểu mẫu (dùng cho pageHistory); ten = mã ô "Họ và tên" của đơn vị đó. */
+var E={loai:'1798146116',dv:'1112005079',tuan:'1676240950',nhom:'1598463400',nv:'1773394884',kq:'1880606341',pct:'1904021036',stt:'2047337023',ton:'276169508',dx:'1201421676',lk:'694467428'};
+var DV=[
+ {ten:'Văn phòng HĐND và UBND xã',page:1,e:'990981435',ds:['Nguyễn Thanh Nhật','Hồ Văn Ngâu','Trịnh Văn Hưng','Hồ Văn Bạch','Nguyễn Thị Hồng','A Đeng Trường','Phan Thị Trang']},
+ {ten:'Phòng Kinh tế',page:2,e:'929028758',ds:['Nguyễn Hữu Lập','Hồ Sỹ Hiền','Nguyễn Chính Trực','Nguyễn Quang Hữu','Hồ Văn Tập','Lê Thị Kim Chi']},
+ {ten:'Phòng Văn hóa - Xã hội',page:3,e:'1183831200',ds:['Hoàng Văn Luận','Nguyễn Tài Hạnh','Hồ Văn Lương','Trương Ngọc Kỳ','Hồ Văn Thành']},
+ {ten:'Trung tâm Phục vụ hành chính công',page:4,e:'823228721',ds:['Nguyễn Thanh Phương','Hồ A Ron','Trần Mạnh','Hồ Thị Lê','Hồ Thị Biên','Nguyễn Thị Tâm']}];
+var NHOM=['Giáo dục','Cải cách hành chính','Công nghệ thông tin và chuyển đổi số','Văn hóa','Thể thao','Nhiệm vụ khác'];
+var PAGE_CUOI=5;
+/* ==================== */
 (function(){
-  function set(fid,url,wid){var f=document.getElementById(fid),w=document.getElementById(wid);
-    if(url){f.src=url;f.hidden=false;w.hidden=true}else{w.hidden=false}}
-  set('f-form',FORM_URL,'w-form');set('f-td',THEO_DOI_URL,'w-td');
-  if(FORM_URL){var a=document.getElementById('o-form');a.href=FORM_URL.replace('?embedded=true','');a.hidden=false}
-  if(HAN_NOP)document.getElementById('han-nop').textContent=HAN_NOP;
+  var $=function(i){return document.getElementById(i)};
+  function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+  var POST=FORM_URL.replace(/viewform.*$/,'formResponse');
+
+  /* ---- tab ---- */
+  if(THEO_DOI_URL){$('f-td').src=THEO_DOI_URL;$('f-td').hidden=false;$('w-td').hidden=true}else{$('w-td').hidden=false}
+  if(HAN_NOP)$('han-nop').textContent=HAN_NOP;
   var tabs=[].slice.call(document.querySelectorAll('.tabbar button'));
   function show(id){if(!document.getElementById(id))id='nhap';
     tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===id?'true':'false')});
     [].forEach.call(document.querySelectorAll('.panel'),function(s){s.classList.toggle('on',s.id===id)})}
   tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab)})});
   show(location.hash.slice(1)||'nhap');
+
+  if(!FORM_URL){$('bc').hidden=true;$('w-form').hidden=false;return}
+  $('o-form').href=FORM_URL.replace('?embedded=true','');$('o-form').hidden=false;
+
+  /* ---- danh mục ---- */
+  DV.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.ten;$('dv').appendChild(o)});
+  NHOM.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;$('nhom').appendChild(o)});
+  function fillTen(keep){var d=DV[$('dv').value],t=$('ten');t.innerHTML='';
+    if(!d){t.disabled=true;t.innerHTML='<option value="">- Chọn đơn vị trước -</option>';return}
+    t.disabled=false;t.innerHTML='<option value="">- Chọn họ và tên -</option>';
+    d.ds.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;t.appendChild(o)});
+    if(keep&&d.ds.indexOf(keep)>-1)t.value=keep}
+  $('dv').addEventListener('change',function(){fillTen()});
+
+  function loai(){return document.querySelector('input[name=loai]:checked').value}
+  function applyLoai(){var dv=loai()==='Đơn vị';
+    $('l-ten').innerHTML=(dv?'Người gửi báo cáo của đơn vị':'Họ và tên người báo cáo')+' <i>*</i>';
+    $('l-nv').innerHTML=(dv?'Nhiệm vụ trọng tâm của đơn vị trong tuần':'Nhiệm vụ được giao')+' <i>*</i>';
+    $('nv').placeholder=dv?'Nêu các nhiệm vụ chính của đơn vị trong tuần, kèm căn cứ giao việc':'Ghi tên nhiệm vụ, kèm căn cứ giao việc (văn bản, người giao)';
+    $('kq').placeholder=dv?'Kết quả chung của đơn vị trong tuần':'Đã làm được gì, sản phẩm đầu ra'}
+  [].forEach.call(document.querySelectorAll('input[name=loai]'),function(r){r.addEventListener('change',applyLoai)});
+
+  /* ---- tuần ---- */
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function fmt(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
+  function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+  function parse(v){var p=(v||'').split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+  function tuanNote(){var d=parse($('tuan').value);if(!d||isNaN(d)){$('tuan-note').textContent='';return}
+    var m=monday(d),c=new Date(m);c.setDate(c.getDate()+6);$('tuan').value=iso(m);
+    $('tuan-note').textContent='Tuần báo cáo: thứ Hai '+fmt(m)+' đến Chủ nhật '+fmt(c)+'. Hệ thống tự lấy ngày thứ Hai của tuần bạn chọn.'}
+  $('tuan').addEventListener('change',tuanNote);
+  [].forEach.call(document.querySelectorAll('.weekbtn .chip'),function(b){b.addEventListener('click',function(){
+    var m=monday(new Date());m.setDate(m.getDate()+(+b.dataset.w));$('tuan').value=iso(m);tuanNote()})});
+
+  /* ---- mức hoàn thành, trạng thái ---- */
+  function stt(){var r=document.querySelector('input[name=stt]:checked');return r?r.value:''}
+  function sttHint(){var p=+$('pct').value,s=stt(),h='';
+    if(s==='Hoàn thành'&&p<100)h='Gợi ý: trạng thái "Hoàn thành" nhưng mức hoàn thành chưa đạt 100%. Bạn kiểm tra lại giúp.';
+    else if(p===100&&s&&s!=='Hoàn thành')h='Gợi ý: mức hoàn thành 100% nhưng trạng thái chưa là "Hoàn thành". Bạn kiểm tra lại giúp.';
+    $('stt-hint').textContent=h}
+  $('pct').addEventListener('input',function(){$('pct-o').textContent=$('pct').value+'%';sttHint()});
+  [].forEach.call(document.querySelectorAll('input[name=stt]'),function(r){r.addEventListener('change',sttHint)});
+
+  /* ---- kiểm tra, gửi ---- */
+  function setErr(id,msg){var e=$('e-'+id),f=$(id);if(msg){e.textContent=msg;e.hidden=false;if(f)f.setAttribute('aria-invalid','true')}else{e.hidden=true;if(f)f.removeAttribute('aria-invalid')}}
+  function check(){var bad=[];function need(id,ok,msg){setErr(id,ok?'':msg);if(!ok)bad.push(id)}
+    need('dv',$('dv').value!=='','Hãy chọn đơn vị.');
+    need('ten',$('ten').value!=='','Hãy chọn họ và tên.');
+    need('tuan',!!parse($('tuan').value),'Hãy chọn tuần báo cáo.');
+    need('nhom',$('nhom').value!=='','Hãy chọn nhóm nhiệm vụ.');
+    need('nv',$('nv').value.trim()!=='','Hãy ghi nhiệm vụ.');
+    need('kq',$('kq').value.trim()!=='','Hãy ghi kết quả thực hiện.');
+    need('stt',stt()!=='','Hãy chọn trạng thái.');
+    return bad}
+  function build(){var d=DV[$('dv').value],w=parse($('tuan').value),p=new URLSearchParams();
+    p.set('entry.'+E.loai,loai());p.set('entry.'+E.dv,d.ten);p.set('entry.'+d.e,$('ten').value);
+    p.set('entry.'+E.tuan+'_year',w.getFullYear());p.set('entry.'+E.tuan+'_month',w.getMonth()+1);p.set('entry.'+E.tuan+'_day',w.getDate());
+    p.set('entry.'+E.nhom,$('nhom').value);p.set('entry.'+E.nv,$('nv').value.trim());p.set('entry.'+E.kq,$('kq').value.trim());
+    p.set('entry.'+E.pct,$('pct').value);p.set('entry.'+E.stt,stt());
+    if($('ton').value.trim())p.set('entry.'+E.ton,$('ton').value.trim());
+    if($('dx').value.trim())p.set('entry.'+E.dx,$('dx').value.trim());
+    if($('lk').value.trim())p.set('entry.'+E.lk,$('lk').value.trim());
+    p.set('pageHistory','0,'+d.page+','+PAGE_CUOI);return p}
+  window.__bcBuild=build;
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function lichSu(){var h=store('lalay-bc-hist')||[];if(!h.length)return'';
+    return '<div class="lsu"><h3>Đã gửi gần đây trên thiết bị này</h3><ul>'+h.slice(0,5).map(function(x){return '<li>'+esc(x.t)+' · '+esc(x.n)+' · '+esc(x.v)+' · '+esc(x.k)+'</li>'}).join('')+'</ul></div>'}
+  function showDone(rec){$('bc').hidden=true;var el=$('done');
+    el.innerHTML='<div class="tick" aria-hidden="true">✓</div><h2>Đã gửi báo cáo</h2><p>Báo cáo đã được gửi đi để tổng hợp. Bạn có thể xem tình hình nộp ở tab "Tình hình nộp".</p>'
+     +'<div class="recap"><b>'+esc(rec.k)+'</b><br>'+esc(rec.n)+' · '+esc(rec.v)+'<br>Tuần '+esc(rec.w)+'</div>'
+     +'<div class="row"><button class="btn" id="again" type="button">Gửi nhiệm vụ khác</button><button class="btn alt" id="newp" type="button">Báo cáo cho người khác</button></div>'+lichSu();
+    el.hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+    $('again').onclick=function(){['nv','kq','ton','dx','lk'].forEach(function(i){$(i).value=''});$('nhom').value='';$('pct').value=0;$('pct-o').textContent='0%';
+      [].forEach.call(document.querySelectorAll('input[name=stt]'),function(r){r.checked=false});sttHint();el.hidden=true;$('bc').hidden=false;$('nhom').focus()};
+    $('newp').onclick=function(){$('again').onclick();$('dv').value='';fillTen();el.hidden=true;$('bc').hidden=false}}
+
+  $('bc').addEventListener('submit',function(ev){ev.preventDefault();
+    var bad=check(),sm=$('sum');
+    if(bad.length){sm.textContent='Còn '+bad.length+' mục chưa điền đúng. Vui lòng kiểm tra các ô được đánh dấu đỏ.';sm.hidden=false;var f=$(bad[0]);if(f&&f.focus)f.focus();else $('e-'+bad[0]).scrollIntoView({block:'center'});return}
+    sm.hidden=true;var btn=$('gui');btn.disabled=true;btn.textContent='Đang gửi...';
+    var d=DV[$('dv').value],rec={t:fmt(new Date())+' '+('0'+new Date().getHours()).slice(-2)+':'+('0'+new Date().getMinutes()).slice(-2),n:$('ten').value,v:d.ten,k:loai()==='Đơn vị'?'Báo cáo đơn vị':'Cá nhân - '+$('nhom').value,w:fmt(parse($('tuan').value))};
+    fetch(POST,{method:'POST',mode:'no-cors',body:build()}).then(function(){
+      var h=store('lalay-bc-hist')||[];h.unshift(rec);store('lalay-bc-hist',h.slice(0,10));
+      store('lalay-bc-me',{dv:$('dv').value,ten:$('ten').value});
+      btn.disabled=false;btn.textContent='Gửi báo cáo';showDone(rec);
+    }).catch(function(){btn.disabled=false;btn.textContent='Gửi báo cáo';
+      sm.innerHTML='Chưa gửi được do lỗi kết nối mạng. Nội dung vẫn được giữ nguyên, bạn bấm gửi lại sau ít phút, hoặc dùng <a href="'+esc($('o-form').href)+'" target="_blank" rel="noopener">biểu mẫu Google gốc</a>.';sm.hidden=false;sm.scrollIntoView({block:'center'})})});
+
+  /* ---- khởi tạo ---- */
+  var me=store('lalay-bc-me');if(me&&DV[me.dv]){$('dv').value=me.dv;fillTen(me.ten)}
+  var m0=monday(new Date());$('tuan').value=iso(m0);tuanNote();applyLoai();
 })();
 </script>
 </body>
