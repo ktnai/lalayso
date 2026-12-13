@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Lay số - Quản lý công việc</title>
+<meta name="description" content="Đăng ký và theo dõi lịch làm việc tuần của Phòng Văn hóa - Xã hội xã La Lay.">
+<link rel="icon" type="image/png" href="../anh/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#16232b;--muted:#566872;--line:#dbe3e8;--brand:#0f5e9c;--green:#1d5a40;--accent:#e9a91c;--soft:#e7f0f7;--bad:#b5462b;
+--display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2{font-family:var(--display);line-height:1.25;margin:0}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 15px}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}button:disabled{opacity:.5;cursor:default}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}.logo img{width:64px;height:48px;object-fit:cover;border-radius:9px}
+.logo b{font-family:var(--display);font-size:17px;display:block}.logo small{color:var(--muted);font-size:12px}
+.menu{margin-left:auto;display:flex;gap:2px}.menu a{padding:8px 11px;text-decoration:none;font-weight:600;font-size:14px;color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+.hero{background:linear-gradient(135deg,#0f5e9c,#1d5a40);color:#fff;padding:30px 0}.hero h1{font-size:clamp(26px,4.4vw,38px)}.hero p{margin:10px 0 0;opacity:.95}
+.week{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0 14px}.week b{min-width:250px;text-align:center}.week h2{margin-right:auto;font-size:23px}
+#msg{margin:0 0 14px;padding:10px 14px;border-radius:10px;border-left:5px solid var(--accent);background:#fff8e6}#msg:empty{display:none}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+form h2,.full,.acts{grid-column:1/-1}form h2{font-size:18px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #b8c6cf;border-radius:10px;background:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}#del{color:var(--bad);margin-left:auto}
+#gate{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#gate label{flex:1;min-width:220px}
+@media (max-width:700px){form:not(#gate){grid-template-columns:1fr}#ddl{grid-column:auto!important}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.bar h2{font-size:18px;margin-right:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:1100px;table-layout:fixed}th,td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+thead th{background:var(--soft);text-align:center;font-size:13px}th.name{width:140px;position:sticky;left:0;background:#fff;z-index:1;font-size:14px}thead th.name{background:var(--soft)}
+td.we{background:#faf6ee}
+.it{display:block;width:100%;text-align:left;padding:6px 8px;margin-bottom:5px;font-size:13px;line-height:1.4;border-left:3px solid var(--brand);overflow-wrap:anywhere;white-space:pre-line}
+.it b{color:var(--brand)}.it small{display:block;color:var(--muted)}
+.add{width:100%;border:1px dashed var(--line);background:none;color:var(--muted);padding:2px}
+.hint{font-size:14px;color:var(--muted)}
+footer{background:#0c2b3f;color:#d8e6ef;padding:22px 0;font-size:14.5px;margin-top:30px}footer a{color:#fff}
+</style>
+<style>.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1160px;margin:0 auto;padding:0 20px}.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#fff;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current="page"]{background:#e9a91c;color:#17261f}</style>
+</head>
+<body>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../">LA LAY SỐ</a><a href="../binh-dan-hoc-ai/">Bình dân học AI</a><a href="../dich-vu-cong/">Dịch vụ công</a><a href="../ban-do/">Bản đồ số</a><a href="../bao-cao/">Báo cáo</a><a href="../tthc/">Thủ tục</a><a href="../quan-ly-cong-viec/" aria-current="page">Công việc</a></nav></div>
+<header class="top"><div class="wrap">
+  <div class="logo"><img src="../anh/logo.jpg" alt="Logo xã La Lay" width="64" height="48"><span><b>LA LAY - Quản lý công việc</b><small>UBND xã La Lay · tỉnh Quảng Trị</small></span></div>
+  <nav class="menu" aria-label="Danh mục"><a href="#lich-tuan" aria-current="page">Lịch tuần</a></nav>
+</div></header>
+<section class="hero"><div class="wrap"><h1>Quản lý công việc</h1><p>Phòng Văn hóa - Xã hội xã La Lay</p></div></section>
+<main class="wrap" id="lich-tuan">
+<div class="week"><h2>Lịch tuần</h2><button id="prev">‹ Tuần trước</button><b id="range"></b><button id="next">Tuần sau ›</button></div>
+<div id="msg" role="status"></div>
+<form id="gate" hidden><label>Mã phòng<input id="ma" type="password" autocomplete="off" required></label><button class="pri">Mở lịch</button></form>
+<form id="f">
+  <h2 id="ftitle">Đăng ký lịch cá nhân</h2>
+  <label>Thành viên<select id="tv" required></select></label>
+  <label>Ngày<select id="ngay" required></select></label>
+  <label>Buổi<select id="buoi"><option>Sáng</option><option>Chiều</option><option>Cả ngày</option><option>Tối</option></select></label>
+  <label class="full">Nội dung công việc<textarea id="nd" rows="2" maxlength="500" required></textarea></label>
+  <label>Thời gian cụ thể (nếu có)<input id="gio" maxlength="60" placeholder="Ví dụ: 08 giờ 00"></label>
+  <label style="grid-column:span 2" id="ddl">Địa điểm<input id="dd" maxlength="120"></label>
+  <div class="acts">
+    <button class="pri" id="save" disabled>Đăng ký</button>
+    <button type="button" id="cancel" hidden>Hủy sửa</button>
+    <button type="button" id="del" hidden>Xóa lịch này</button>
+  </div>
+</form>
+
+
+
+<div class="bar">
+  <h2>Lịch của các thành viên</h2>
+  <button id="reload">Tải lại</button><button id="copy">Sao chép bảng lịch</button>
+</div>
+<div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<p class="hint">Bấm dấu + để đăng ký nhanh; bấm vào một mục đã có để sửa hoặc xóa.</p>
+</main>
+<footer><div class="wrap"><p><b>Ủy ban nhân dân xã La Lay</b> · Phòng Văn hóa - Xã hội</p><p><a href="../">← Về trang chủ La Lay số</a></p></div></footer>
+<script src="cau-hinh.js"></script>
+<script>
+const TV=["Hoàng Văn Luận","Nguyễn Tài Hạnh","Trần Mạnh","Trương Ngọc Kỳ","Hồ Văn Thành","Hồ Văn Lương"];
+const THU=["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ nhật"];
+const ORDER={"Sáng":0,"Cả ngày":1,"Chiều":2,"Tối":3};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const vn=(d,y)=>pad(d.getUTCDate())+"/"+pad(d.getUTCMonth()+1)+(y?"/"+d.getUTCFullYear():"");
+// Cuối tuần thì mở sẵn tuần kế tiếp để đăng ký
+const now=new Date(), t=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+const dow=(t.getUTCDay()+6)%7;
+let mon=addDays(t,dow>=5?7-dow:-dow);
+let items=[],editing=null,busy=false,loaded=false,seq=0,ma="";
+try{ma=localStorage.getItem("maPhong")||""}catch(e){}
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+TV.forEach((n,i)=>$("tv").add(new Option((i+1)+". "+n,i)));
+try{const s=localStorage.getItem("tv");if(s!==null&&TV[+s])$("tv").value=s}catch(e){}
+
+function fillDays(){
+  $("ngay").replaceChildren(...THU.map((n,i)=>new Option(n+", "+vn(addDays(mon,i)),iso(addDays(mon,i)))));
+  $("range").textContent="Từ "+vn(mon,1)+" đến "+vn(addDays(mon,6),1);
+}
+function sorted(m,day){
+  return items.filter(x=>x.tv===m&&x.ngay===day).sort((a,b)=>(ORDER[a.buoi]-ORDER[b.buoi])||String(a.gio).localeCompare(String(b.gio)));
+}
+function render(){
+  const hr=el("tr");hr.append(el("th","Thành viên","name"));
+  THU.forEach((n,i)=>{const th=el("th",n);th.append(el("br"),vn(addDays(mon,i)));hr.append(th)});
+  $("th").replaceChildren(hr);
+  $("tb").replaceChildren(...TV.map((name,m)=>{
+    const tr=el("tr");tr.append(el("th",(m+1)+". "+name,"name"));
+    THU.forEach((n,i)=>{
+      const day=iso(addDays(mon,i)),td=el("td",null,i>4?"we":"");
+      sorted(m,day).forEach(x=>{
+        const b=el("button",null,"it");b.type="button";
+        b.append(el("b",x.buoi+(x.gio?" · "+x.gio:"")),el("br"),x.noidung);
+        if(x.diadiem)b.append(el("small","Tại: "+x.diadiem));
+        b.onclick=()=>edit(x);td.append(b);
+      });
+      const a=el("button","+","add");a.type="button";a.setAttribute("aria-label","Đăng ký "+name+" "+n);
+      a.onclick=()=>{reset();$("tv").value=m;$("ngay").value=day;$("f").scrollIntoView({block:"start"});$("nd").focus()};
+      td.append(a);tr.append(td);
+    });
+    return tr;
+  }));
+}
+function reset(){
+  editing=null;$("nd").value="";$("gio").value="";$("dd").value="";
+  $("ftitle").textContent="Đăng ký lịch cá nhân";$("save").textContent="Đăng ký";
+  $("cancel").hidden=$("del").hidden=true;$("del").textContent="Xóa lịch này";
+}
+function edit(x){
+  reset();editing=x.id;
+  $("tv").value=x.tv;$("ngay").value=x.ngay;$("buoi").value=x.buoi;$("nd").value=x.noidung;$("gio").value=x.gio;$("dd").value=x.diadiem;
+  $("ftitle").textContent="Sửa lịch của "+TV[x.tv];$("save").textContent="Lưu thay đổi";
+  $("cancel").hidden=$("del").hidden=false;$("f").scrollIntoView({block:"start"});
+}
+async function call(body){
+  const r=await fetch(window.LICH_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({ma,tuan:iso(mon)},body))});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.loi||"Lỗi máy chủ");
+  return j;
+}
+function apply(list){items=list.map(x=>({...x,tv:+x.tv}));loaded=true;$("save").disabled=busy;render()}
+function ask(text){$("gate").hidden=false;$("f").hidden=true;$("msg").textContent=text}
+async function refresh(quiet){
+  if(!window.LICH_API){$("msg").textContent="Trang chưa được nối với Google Sheet nên chưa đăng ký được lịch.";return}
+  if(!ma){ask("Nhập mã phòng để xem và đăng ký lịch.");return}
+  const n=++seq;
+  if(!quiet)$("msg").textContent="Đang tải lịch…";
+  try{
+    const j=await call({viec:"xem"});
+    if(n!==seq)return;
+    $("gate").hidden=true;$("f").hidden=false;apply(j.muc);if(!quiet)$("msg").textContent="";
+  }catch(e){
+    if(n!==seq)return;
+    if(e.message==="SAI_MA"){ma="";items=[];loaded=false;render();ask("Mã phòng chưa đúng.")}
+    else $("msg").textContent="Không tải được lịch. Kiểm tra mạng rồi bấm Tải lại.";
+  }
+}
+function load(){items=[];loaded=false;$("save").disabled=true;reset();fillDays();render();refresh()}
+async function write(body,ok){
+  if(busy||!loaded)return;
+  busy=true;$("save").disabled=$("del").disabled=true;
+  const n=++seq;
+  try{const j=await call(body);if(n===seq){reset();apply(j.muc);$("msg").textContent=ok}}
+  catch(e){$("msg").textContent="Chưa lưu được. Kiểm tra mạng rồi thử lại."}
+  busy=false;$("save").disabled=!loaded;$("del").disabled=false;
+}
+$("f").onsubmit=e=>{
+  e.preventDefault();
+  const nd=$("nd").value.trim();
+  if(!nd){$("nd").focus();return}
+  const data={tv:+$("tv").value,ngay:$("ngay").value,buoi:$("buoi").value,noidung:nd,gio:$("gio").value.trim(),diadiem:$("dd").value.trim()};
+  try{localStorage.setItem("tv",data.tv)}catch(e){}
+  const id=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  write({viec:"luu",muc:{id,...data}},"Đã lưu lịch của "+TV[data.tv]+".");
+};
+$("del").onclick=()=>{
+  const b=$("del");
+  if(b.textContent==="Xóa lịch này"){b.textContent="Bấm lần nữa để xóa";return}
+  const id=editing;write({viec:"xoa",id},"Đã xóa lịch.");
+};
+$("cancel").onclick=reset;
+$("prev").onclick=()=>{mon=addDays(mon,-7);load()};
+$("next").onclick=()=>{mon=addDays(mon,7);load()};
+$("copy").onclick=async()=>{
+  const clean=s=>s.replace(/\s+/g," ");
+  const rows=[["Thành viên",...THU.map((n,i)=>n+" "+vn(addDays(mon,i)))]];
+  TV.forEach((n,m)=>rows.push([n,...THU.map((_,i)=>clean(sorted(m,iso(addDays(mon,i))).map(x=>x.buoi+(x.gio?" "+x.gio:"")+": "+x.noidung+(x.diadiem?" ("+x.diadiem+")":"")).join("; ")))]));
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("msg").textContent="Đã sao chép. Dán vào Excel hoặc Word."}
+  catch(e){$("msg").textContent="Trình duyệt không cho sao chép. Hãy bôi đen bảng rồi sao chép."}
+};
+$("gate").onsubmit=e=>{e.preventDefault();ma=$("ma").value.trim();try{localStorage.setItem("maPhong",ma)}catch(x){}load()};
+$("reload").onclick=()=>refresh();
+setInterval(()=>{if(!document.hidden&&loaded&&!busy&&!editing)refresh(true)},60000);
+load();
+</script>
+</body>
+</html>
