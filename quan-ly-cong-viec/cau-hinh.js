@@ -1,2 +1,2 @@
 // Đường link ứng dụng web Apps Script của Lịch tuần
-window.LICH_API="https://script.google.com/macros/s/AKfycbxmYStsGAc5EuQWULx2VTyYNUod1XdBv3Dmw2J0sHhJQnAnNvtpBMtF5OT9ANUZyi7h/exec";
+window.LICH_API="https://script.google.com/macros/s/AKfycbxqpI03te7qpIdIEKQGpfWH50RCO4KkGkbhvCsjup_wC1eVTaoH8C84-DrJg0WvIL6O/exec";
