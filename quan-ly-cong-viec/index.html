@@ -38,6 +38,7 @@ td.we{background:#faf6ee}
 .it{display:block;width:100%;text-align:left;padding:6px 8px;margin-bottom:5px;font-size:13px;line-height:1.4;border-left:3px solid var(--brand);overflow-wrap:anywhere;white-space:pre-line}
 .it b{color:var(--brand)}.it small{display:block;color:var(--muted)}
 .add{width:100%;border:1px dashed var(--line);background:none;color:var(--muted);padding:2px}
+.bar .tuan{display:flex;align-items:center;gap:6px}.bar .tuan input{width:64px;padding:8px}
 .hint{font-size:14px;color:var(--muted)}
 footer{background:#0c2b3f;color:#d8e6ef;padding:22px 0;font-size:14.5px;margin-top:30px}footer a{color:#fff}
 </style>
@@ -73,12 +74,14 @@ footer{background:#0c2b3f;color:#d8e6ef;padding:22px 0;font-size:14.5px;margin-t
 <div class="bar">
   <h2>Lịch của các thành viên</h2>
   <button id="reload">Tải lại</button><button id="copy">Sao chép bảng lịch</button>
+  <label class="tuan">Tuần thứ <input id="week" inputmode="numeric" maxlength="2"></label><button class="pri" id="word" disabled>Xuất Word</button>
 </div>
 <div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <p class="hint">Bấm dấu + để đăng ký nhanh; bấm vào một mục đã có để sửa hoặc xóa.</p>
 </main>
 <footer><div class="wrap"><p><b>Ủy ban nhân dân xã La Lay</b> · Phòng Văn hóa - Xã hội</p><p><a href="../">← Về trang chủ La Lay số</a></p></div></footer>
 <script src="cau-hinh.js"></script>
+<script src="xuat-word.js"></script>
 <script>
 const TV=["Hoàng Văn Luận","Nguyễn Tài Hạnh","Trần Mạnh","Trương Ngọc Kỳ","Hồ Văn Thành","Hồ Văn Lương"];
 const THU=["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ nhật"];
@@ -143,7 +146,7 @@ async function call(body){
   if(!j.ok)throw new Error(j.loi||"Lỗi máy chủ");
   return j;
 }
-function apply(list){items=list.map(x=>({...x,tv:+x.tv}));loaded=true;$("save").disabled=busy;render()}
+function apply(list){items=list.map(x=>({...x,tv:+x.tv}));loaded=true;$("save").disabled=busy;$("word").disabled=false;render()}
 async function refresh(quiet){
   if(!window.LICH_API){$("msg").textContent="Trang chưa được nối với Google Sheet nên chưa đăng ký được lịch.";return}
   const n=++seq;
@@ -157,7 +160,7 @@ async function refresh(quiet){
     $("msg").textContent="Không tải được lịch. Kiểm tra mạng rồi bấm Tải lại.";
   }
 }
-function load(){items=[];loaded=false;$("save").disabled=true;reset();fillDays();render();refresh()}
+function load(){items=[];loaded=false;$("save").disabled=$("word").disabled=true;$("week").value="";reset();fillDays();render();refresh()}
 async function write(body,ok){
   if(busy||!loaded)return;
   busy=true;$("save").disabled=$("del").disabled=true;
@@ -189,6 +192,12 @@ $("copy").onclick=async()=>{
   TV.forEach((n,m)=>rows.push([n,...THU.map((_,i)=>clean(sorted(m,iso(addDays(mon,i))).map(x=>x.buoi+(x.gio?" "+x.gio:"")+": "+x.noidung+(x.diadiem?" ("+x.diadiem+")":"")).join("; ")))]));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("msg").textContent="Đã sao chép. Dán vào Excel hoặc Word."}
   catch(e){$("msg").textContent="Trình duyệt không cho sao chép. Hãy bôi đen bảng rồi sao chép."}
+};
+$("word").onclick=()=>{
+  if(!loaded)return;
+  const a=el("a");a.href=URL.createObjectURL(lichWord({mon,items,members:TV,week:$("week").value.trim(),today:new Date()}));
+  a.download="Lich_tuan_VHXH_"+vn(mon,1).replace(/\//g,"-")+".docx";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("reload").onclick=()=>refresh();
 setInterval(()=>{if(!document.hidden&&loaded&&!busy&&!editing)refresh(true)},60000);
