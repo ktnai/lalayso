@@ -45,6 +45,7 @@ iframe{width:100%;border:0;display:block}#f-form{height:1500px}#f-td{height:420p
 .hint{font-size:13px;color:var(--muted);margin:3px 0 0}
 .in,select.in,textarea.in{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c9d2c9;border-radius:10px;background:#fff;color:var(--ink)}
 textarea.in{min-height:96px;resize:vertical;line-height:1.5}
+select.in-list{padding:4px;overflow-y:auto;cursor:pointer}select.in-list option{padding:9px 10px;border-radius:6px;white-space:normal}select.in-list option:checked{background:var(--brand);color:#fff}
 .in:focus{outline:3px solid rgba(233,169,28,.55);border-color:var(--brand)}
 .in[aria-invalid="true"]{border-color:#c0392b;background:#fff6f4}
 .err{color:#b03a2e;font-size:13px;margin:4px 0 0;font-weight:600}
@@ -117,7 +118,7 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
       <div class="step">
         <div class="sh"><span class="n">3</span><h2>Nội dung báo cáo</h2></div>
         <label class="fl" for="nhom">Nhóm nhiệm vụ <i>*</i></label>
-        <select id="nhom" class="in" required><option value="">- Chọn nhóm nhiệm vụ -</option></select>
+        <select id="nhom" class="in in-list" size="7" required><option value="">- Chọn nhóm nhiệm vụ -</option></select>
         <div class="err" id="e-nhom" hidden></div>
         <label class="fl" for="nv" id="l-nv">Nhiệm vụ được giao <i>*</i></label>
         <textarea id="nv" class="in" required placeholder="Ghi tên nhiệm vụ, kèm căn cứ giao việc (văn bản, người giao)"></textarea>
