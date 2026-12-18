@@ -256,7 +256,7 @@ function home(){return `<section class="hero"><div class="wrap"><div><span class
 <a class="step" href="#buoc-2" style="text-decoration:none;color:inherit"><b>Bước 2</b><h3>Cài ứng dụng thật</h3><p>Tải đúng ứng dụng từ kho chính thức.</p></a>
 <a class="step" href="#buoc-3" style="text-decoration:none;color:inherit"><b>Bước 3</b><h3>Hỏi cho đúng</h3><p>Áp dụng công thức hỏi 4 bước.</p></a>
 <a class="step" href="#buoc-4" style="text-decoration:none;color:inherit"><b>Bước 4</b><h3>Dùng an toàn</h3><p>Nhận biết lừa đảo, giữ kín thông tin.</p></a></div></section>
-<section class="sec"><h2>Bài học mới</h2><p class="lead">Nội dung do Phòng Văn hóa – Xã hội biên soạn. </p><div class="grid">${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,6).map(card).join('')}</div><p style="text-align:center;margin:22px 0 0"><a class="btn y" href="#bai-hoc">Xem tất cả bài học</a></p></section>
+<section class="sec"><h2>Bài học mới</h2><p class="lead">Nội dung do Phòng Văn hóa – Xã hội biên soạn. </p><div class="grid">${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,8).map(card).join('')}</div><p style="text-align:center;margin:22px 0 0"><a class="btn y" href="#bai-hoc">Xem tất cả bài học</a></p></section>
 <div style="height:40px"></div></div>`}
 function listing(title,desc,items,showTools){
  return `<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / ${esc(title)}</div><div class="head"><span class="eyebrow">Chuyên mục</span><h1>${esc(title)}</h1><p>${esc(desc)}</p><span class="pill">📘 ${items.length} bài viết</span></div>
