@@ -60,6 +60,11 @@ select.in-list{padding:4px;overflow-y:auto;cursor:pointer}select.in-list option{
 .stt .opt.s1:has(input:checked){border-color:#1f7a4a;background:#e7f5ec;box-shadow:0 0 0 3px rgba(31,122,74,.14)}
 .stt .opt.s2:has(input:checked){border-color:#b7791f;background:#fff4dc;box-shadow:0 0 0 3px rgba(183,121,31,.16)}
 .stt .opt.s3:has(input:checked){border-color:#b03a2e;background:#fdecea;box-shadow:0 0 0 3px rgba(176,58,46,.14)}
+.sub{display:flex;align-items:center;gap:8px;margin:20px 0 2px;font-size:16px;font-weight:700;color:var(--brand)}.sub:first-of-type{margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}.chk input{width:20px;height:20px}
+.in:disabled{background:#eef1ee;color:#7a857a}
+.up{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.upbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);font:700 15px var(--body);cursor:pointer}.upbtn:hover{background:var(--soft)}
+.flist{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.flist li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#fff}.flist button{border:0;background:none;color:#c0392b;font:600 13px var(--body);cursor:pointer;min-height:32px}
 details.more{border:1px dashed #b9c3b9;border-radius:12px;padding:10px 14px;margin-bottom:14px;background:#fbfcfb}
 details.more summary{cursor:pointer;font-weight:700;color:var(--brand)}
 .submit{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:700 17px var(--display);cursor:pointer;box-shadow:0 4px 14px rgba(31,56,100,.25)}
@@ -120,11 +125,27 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
         <label class="fl" for="nhom">Nhóm nhiệm vụ <i>*</i></label>
         <select id="nhom" class="in in-list" size="7" required><option value="">- Chọn nhóm nhiệm vụ -</option></select>
         <div class="err" id="e-nhom" hidden></div>
-        <label class="fl" for="nv" id="l-nv">Nhiệm vụ được giao <i>*</i></label>
-        <textarea id="nv" class="in" required placeholder="Ghi tên nhiệm vụ, kèm căn cứ giao việc (văn bản, người giao)"></textarea>
-        <div class="err" id="e-nv" hidden></div>
-        <label class="fl" for="kq">Kết quả thực hiện trong tuần <i>*</i></label>
-        <textarea id="kq" class="in" required placeholder="Đã làm được gì, sản phẩm đầu ra"></textarea>
+        <div class="sub" id="sub-a">Nhiệm vụ được giao</div>
+        <div id="cn-nv">
+          <label class="fl" for="nvten">Tên nhiệm vụ <i>*</i></label>
+          <input type="text" id="nvten" class="in" placeholder="Bắt đầu bằng động từ: Tham mưu..., Rà soát..., Tổng hợp...">
+          <div class="err" id="e-nvten" hidden></div>
+          <label class="fl" for="han">Thời hạn hoàn thành <i>*</i></label>
+          <input type="date" id="han" class="in">
+          <label class="chk"><input type="checkbox" id="tx"> Nhiệm vụ thường xuyên, không có hạn</label>
+          <div class="err" id="e-han" hidden></div>
+          <label class="fl" for="sp">Sản phẩm đầu ra <i>*</i></label>
+          <input type="text" id="sp" class="in" placeholder="Ví dụ: Công văn, báo cáo, danh sách">
+          <div class="err" id="e-sp" hidden></div>
+        </div>
+        <div id="dv-nv" hidden>
+          <label class="fl" for="nv" id="l-nv">Nhiệm vụ trọng tâm của đơn vị trong tuần <i>*</i></label>
+          <textarea id="nv" class="in" placeholder="Nêu các nhiệm vụ chính của đơn vị trong tuần, kèm căn cứ giao việc"></textarea>
+          <div class="err" id="e-nv" hidden></div>
+        </div>
+        <div class="sub" id="sub-b">Kết quả thực hiện</div>
+        <label class="fl" for="kq" id="l-kq">Nội dung kết quả trong tuần <i>*</i></label>
+        <textarea id="kq" class="in" required placeholder="Đã làm được gì trong tuần, số liệu cụ thể nếu có"></textarea>
         <div class="err" id="e-kq" hidden></div>
         <label class="fl" for="pct">Mức hoàn thành <i>*</i></label>
         <div class="pct"><input type="range" id="pct" min="0" max="100" step="5" value="0" aria-label="Mức hoàn thành phần trăm"><output id="pct-o" for="pct">0%</output></div>
@@ -136,6 +157,11 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
         </div>
         <p class="hint" id="stt-hint"></p>
         <div class="err" id="e-stt" hidden></div>
+        <label class="fl" for="mc">Minh chứng (không bắt buộc)</label>
+        <div class="up"><label class="upbtn" for="mc" id="mc-b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Tải minh chứng</label><input type="file" id="mc" multiple style="position:absolute;width:1px;height:1px;opacity:0"><span class="hint" id="mc-n">Chưa chọn tệp nào</span></div>
+        <ul class="flist" id="mc-l"></ul>
+        <p class="hint">Mỗi tệp tối đa 10 MB. Khi bấm Gửi báo cáo, tệp được lưu trên Google Drive của Phòng, trong thư mục mang tên người báo cáo.</p>
+        <div class="err" id="e-mc" hidden></div>
       </div>
 
       <details class="more">
@@ -144,8 +170,6 @@ footer{background:#0f2a1e;color:#d6e3da;padding:22px 0;font-size:14px}footer p{m
         <textarea id="ton" class="in"></textarea>
         <label class="fl" for="dx">Đề xuất, kiến nghị</label>
         <textarea id="dx" class="in"></textarea>
-        <label class="fl" for="lk">Đường dẫn minh chứng (Drive, ảnh, văn bản)</label>
-        <textarea id="lk" class="in" placeholder="Có thể dán nhiều đường dẫn, mỗi đường dẫn một dòng"></textarea>
       </details>
 
       <button class="submit" id="gui" type="submit">Gửi báo cáo</button>
@@ -190,6 +214,7 @@ var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScsCUCxWnmkJFj9j53fmxPlUQ
 /* Danh mục: phải khớp với biểu mẫu Google. Khi sửa danh sách người, nhóm nhiệm vụ, trạng thái
    trong bảng rồi cập nhật vào biểu mẫu thì cũng phải sửa các danh sách dưới đây.
    page = số thứ tự trang của đơn vị trong biểu mẫu (dùng cho pageHistory); ten = mã ô "Họ và tên" của đơn vị đó. */
+var UPLOAD_URL="https://script.google.com/macros/s/AKfycbwgIG1jFD75bg1WYJktACZ2f-vEZdBBjDSTpelTqxzQ6UokG9tPMTUhvTy-ZMl2uY-r/exec";/* Địa chỉ Apps Script (Triển khai > Ứng dụng web) nhận minh chứng và lưu vào thư mục Drive của Phòng */
 var E={loai:'1798146116',dv:'1112005079',tuan:'1676240950',nhom:'1598463400',nv:'1773394884',kq:'1880606341',pct:'1904021036',stt:'2047337023',ton:'276169508',dx:'1201421676',lk:'694467428'};
 var DV=[
  {ten:'Văn phòng HĐND và UBND xã',page:1,e:'990981435',ds:['Nguyễn Thanh Nhật','Hồ Văn Ngâu','Trịnh Văn Hưng','Hồ Văn Bạch','Nguyễn Thị Hồng','A Đeng Trường','Phan Thị Trang']},
@@ -253,9 +278,8 @@ var PAGE_CUOI=5;
   function loai(){return document.querySelector('input[name=loai]:checked').value}
   function applyLoai(){var dv=loai()==='Đơn vị';
     $('l-ten').innerHTML=(dv?'Người gửi báo cáo của đơn vị':'Họ và tên người báo cáo')+' <i>*</i>';
-    $('l-nv').innerHTML=(dv?'Nhiệm vụ trọng tâm của đơn vị trong tuần':'Nhiệm vụ được giao')+' <i>*</i>';
-    $('nv').placeholder=dv?'Nêu các nhiệm vụ chính của đơn vị trong tuần, kèm căn cứ giao việc':'Ghi tên nhiệm vụ, kèm căn cứ giao việc (văn bản, người giao)';
-    $('kq').placeholder=dv?'Kết quả chung của đơn vị trong tuần':'Đã làm được gì, sản phẩm đầu ra'}
+    $('cn-nv').hidden=dv;$('dv-nv').hidden=!dv;$('sub-a').textContent=dv?'Nhiệm vụ của đơn vị':'Nhiệm vụ được giao';
+    $('kq').placeholder=dv?'Kết quả chung của đơn vị trong tuần':'Đã làm được gì trong tuần, số liệu cụ thể nếu có'}
   [].forEach.call(document.querySelectorAll('input[name=loai]'),function(r){r.addEventListener('change',applyLoai)});
 
   /* ---- tuần ---- */
@@ -281,6 +305,25 @@ var PAGE_CUOI=5;
     if(r.value==='Hoàn thành'&&+$('pct').value===0){$('pct').value=100;$('pct-o').textContent='100%'}
     sttHint()})});
 
+  /* ---- thời hạn, minh chứng ---- */
+  $('tx').addEventListener('change',function(){$('han').disabled=$('tx').checked;if($('tx').checked)$('han').value=''});
+  var MAXB=10*1024*1024,files=[];
+  function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function drawFiles(){var ul=$('mc-l');ul.innerHTML='';
+    files.forEach(function(f,i){var li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('button');
+      sp.textContent=f.name+' ('+fsz(f.size)+')';b.type='button';b.textContent='Bỏ';b.setAttribute('aria-label','Bỏ tệp '+f.name);
+      b.onclick=function(){files.splice(i,1);drawFiles()};li.appendChild(sp);li.appendChild(b);ul.appendChild(li)});
+    $('mc-n').textContent=files.length?files.length+' tệp đã chọn':'Chưa chọn tệp nào'}
+  $('mc').addEventListener('change',function(){var big=[];
+    [].forEach.call($('mc').files,function(f){if(f.size>MAXB)big.push(f.name);else if(!files.some(function(x){return x.name===f.name&&x.size===f.size}))files.push(f)});
+    $('mc').value='';setErr('mc',big.length?'Không nhận tệp quá 10 MB: '+big.join(', ')+'.':'');drawFiles()});
+  function b64(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=no;r.readAsDataURL(f)})}
+  function upload(name){var links=[],p=Promise.resolve();
+    files.forEach(function(f,i){p=p.then(function(){$('gui').textContent='Đang tải minh chứng '+(i+1)+'/'+files.length+'...';return b64(f)}).then(function(d){
+      return fetch(UPLOAD_URL,{method:'POST',body:JSON.stringify({nguoi:name,ten:f.name,loai:f.type||'application/octet-stream',data:d})}).then(function(r){return r.json()})}).then(function(j){
+      if(!j||!j.ok)throw new Error(j&&j.loi||'upload');links.push(j.url)})});
+    return p.then(function(){return links})}
+
   /* ---- kiểm tra, gửi ---- */
   function setErr(id,msg){var e=$('e-'+id),f=$(id);if(msg){e.textContent=msg;e.hidden=false;if(f)f.setAttribute('aria-invalid','true')}else{e.hidden=true;if(f)f.removeAttribute('aria-invalid')}}
   function check(){var bad=[];function need(id,ok,msg){setErr(id,ok?'':msg);if(!ok)bad.push(id)}
@@ -288,18 +331,23 @@ var PAGE_CUOI=5;
     need('ten',$('ten').value!=='','Hãy chọn họ và tên.');
     need('tuan',!!parse($('tuan').value),'Hãy chọn tuần báo cáo.');
     need('nhom',$('nhom').value!=='','Hãy chọn nhóm nhiệm vụ.');
-    need('nv',$('nv').value.trim()!=='','Hãy ghi nhiệm vụ.');
+    if(loai()==='Đơn vị')need('nv',$('nv').value.trim()!=='','Hãy ghi nhiệm vụ.');
+    else{need('nvten',$('nvten').value.trim()!=='','Hãy ghi tên nhiệm vụ.');need('han',$('tx').checked||!!parse($('han').value),'Hãy chọn thời hạn hoặc tích nhiệm vụ thường xuyên.');need('sp',$('sp').value.trim()!=='','Hãy ghi sản phẩm đầu ra.')}
+    need('mc',!files.length||!!UPLOAD_URL,'Chức năng tải minh chứng chưa được kích hoạt. Bỏ tệp đã chọn rồi gửi, hoặc liên hệ người quản trị.');
     need('kq',$('kq').value.trim()!=='','Hãy ghi kết quả thực hiện.');
     need('stt',stt()!=='','Hãy chọn trạng thái.');
     return bad}
+  var evid=[];
+  function nvText(){if(loai()==='Đơn vị')return $('nv').value.trim();var h=$('tx').checked?'Thường xuyên':fmt(parse($('han').value));
+    return $('nvten').value.trim()+'\nThời hạn: '+h+'\nSản phẩm đầu ra: '+$('sp').value.trim()}
   function build(){var d=DV[$('dv').value],w=parse($('tuan').value),p=new URLSearchParams();
     p.set('entry.'+E.loai,loai());p.set('entry.'+E.dv,d.ten);p.set('entry.'+d.e,$('ten').value);
     p.set('entry.'+E.tuan+'_year',w.getFullYear());p.set('entry.'+E.tuan+'_month',w.getMonth()+1);p.set('entry.'+E.tuan+'_day',w.getDate());
-    p.set('entry.'+E.nhom,$('nhom').value);p.set('entry.'+E.nv,$('nv').value.trim());p.set('entry.'+E.kq,$('kq').value.trim());
+    p.set('entry.'+E.nhom,$('nhom').value);p.set('entry.'+E.nv,nvText());p.set('entry.'+E.kq,$('kq').value.trim());
     p.set('entry.'+E.pct,$('pct').value);p.set('entry.'+E.stt,stt());
     if($('ton').value.trim())p.set('entry.'+E.ton,$('ton').value.trim());
     if($('dx').value.trim())p.set('entry.'+E.dx,$('dx').value.trim());
-    if($('lk').value.trim())p.set('entry.'+E.lk,$('lk').value.trim());
+    if(evid.length)p.set('entry.'+E.lk,evid.join('\n'));
     p.set('pageHistory','0,'+d.page+','+PAGE_CUOI);return p}
   window.__bcBuild=build;
 
@@ -311,7 +359,7 @@ var PAGE_CUOI=5;
      +'<div class="recap"><b>'+esc(rec.k)+'</b><br>'+esc(rec.n)+' · '+esc(rec.v)+'<br>Tuần '+esc(rec.w)+'</div>'
      +'<div class="row"><button class="btn" id="again" type="button">Gửi nhiệm vụ khác</button><button class="btn alt" id="newp" type="button">Báo cáo cho người khác</button></div>'+lichSu();
     el.hidden=false;window.scrollTo({top:0,behavior:'smooth'});
-    $('again').onclick=function(){['nv','kq','ton','dx','lk'].forEach(function(i){$(i).value=''});$('nhom').value='';$('pct').value=0;$('pct-o').textContent='0%';
+    $('again').onclick=function(){['nv','nvten','han','sp','kq','ton','dx'].forEach(function(i){$(i).value=''});$('nhom').value='';$('tx').checked=false;$('han').disabled=false;$('pct').value=0;$('pct-o').textContent='0%';
       [].forEach.call(document.querySelectorAll('input[name=stt]'),function(r){r.checked=false});sttHint();el.hidden=true;$('bc').hidden=false;$('nhom').focus()};
     $('newp').onclick=function(){$('again').onclick();$('dv').value='';fillTen();el.hidden=true;$('bc').hidden=false}}
 
@@ -320,12 +368,12 @@ var PAGE_CUOI=5;
     if(bad.length){sm.textContent='Còn '+bad.length+' mục chưa điền đúng. Vui lòng kiểm tra các ô được đánh dấu đỏ.';sm.hidden=false;var f=$(bad[0]);if(f&&f.focus)f.focus();else $('e-'+bad[0]).scrollIntoView({block:'center'});return}
     sm.hidden=true;var btn=$('gui');btn.disabled=true;btn.textContent='Đang gửi...';
     var d=DV[$('dv').value],rec={t:fmt(new Date())+' '+('0'+new Date().getHours()).slice(-2)+':'+('0'+new Date().getMinutes()).slice(-2),n:$('ten').value,v:d.ten,k:loai()==='Đơn vị'?'Báo cáo đơn vị':'Cá nhân - '+$('nhom').value,w:fmt(parse($('tuan').value))};
-    fetch(POST,{method:'POST',mode:'no-cors',body:build()}).then(function(){
+    (files.length?upload($('ten').value):Promise.resolve([])).then(function(l){evid=l;btn.textContent='Đang gửi...';return fetch(POST,{method:'POST',mode:'no-cors',body:build()})}).then(function(){
       var h=store('lalay-bc-hist')||[];h.unshift(rec);store('lalay-bc-hist',h.slice(0,10));
       store('lalay-bc-me',{dv:$('dv').value,ten:$('ten').value});
-      btn.disabled=false;btn.textContent='Gửi báo cáo';showDone(rec);
+      files=[];drawFiles();btn.disabled=false;btn.textContent='Gửi báo cáo';showDone(rec);
     }).catch(function(){btn.disabled=false;btn.textContent='Gửi báo cáo';
-      sm.innerHTML='Chưa gửi được do lỗi kết nối mạng. Nội dung vẫn được giữ nguyên, bạn bấm gửi lại sau ít phút, hoặc dùng <a href="'+esc($('o-form').href)+'" target="_blank" rel="noopener">biểu mẫu Google gốc</a>.';sm.hidden=false;sm.scrollIntoView({block:'center'})})});
+      sm.innerHTML='Chưa gửi được (lỗi kết nối hoặc tải minh chứng chưa xong). Nội dung vẫn được giữ nguyên, bạn bấm gửi lại sau ít phút, hoặc dùng <a href="'+esc($('o-form').href)+'" target="_blank" rel="noopener">biểu mẫu Google gốc</a>.';sm.hidden=false;sm.scrollIntoView({block:'center'})})});
 
   /* ---- khởi tạo ---- */
   var me=store('lalay-bc-me');if(me&&DV[me.dv]){$('dv').value=me.dv;fillTen(me.ten)}
