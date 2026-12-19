@@ -27,6 +27,7 @@ main{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}
 .card h2{margin:0;font-size:16px;font-weight:600;color:#16365f}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a}
+label.f select{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-radius:8px;font-size:15px;color:#1c2430;background:#fff;width:100%}
 label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-radius:8px;font-size:15px;color:#1c2430;background:#fff;width:100%}
 .ro{display:flex;align-items:center;background:#f3f5f8;border-color:#d5dce6}
 .span3{grid-column:1/-1}
@@ -89,8 +90,8 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
   <div class="hint">Chỉ cần nhập tuần số, từ ngày và đến ngày. Các ô xám tự tính: tuần kế tiếp = tuần báo cáo + 1, ngày tháng cộng 7 ngày; ngày báo cáo = “Từ ngày” cộng 4 ngày (thứ Sáu nếu tuần bắt đầu từ thứ Hai). Số, ký hiệu văn bản để trống cho văn thư cấp.</div>
  </div>
  <div class="card" id="shareCard">
-  <h2>Dùng chung trên Google Sheet</h2>
-  <div class="grid"><label class="f span3">Người nhập (họ và tên)<input id="who" placeholder="Họ và tên"></label></div>
+  <h2>Người nhập báo cáo</h2>
+  <div class="grid"><label class="f span3">Họ và tên<select id="who"><option value="">Chọn họ và tên</option><option>Hoàng Văn Luận</option><option>Nguyễn Tài Hạnh</option><option>Trần Mạnh</option><option>Hồ Văn Thành</option><option>Hồ Văn Lương</option><option>Trương Ngọc Kỳ</option></select></label></div>
   <div class="saved">
    <button class="btn" id="bPull">Tải tuần này từ Sheet</button>
   </div>
@@ -102,7 +103,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
  <div class="card" id="submitCard">
   <button class="btn" id="bSubmit">Lưu và gửi báo cáo</button>
-  <div class="hint" id="submitMsg">Nhập xong phần của mình thì bấm nút này: nội dung các lĩnh vực đã nhập được lưu lên Google Sheet của Phòng. Cần ghi họ tên ở ô “Người nhập” phía trên.</div>
+  <div class="hint" id="submitMsg">Nhập xong phần của mình thì bấm nút này: nội dung các lĩnh vực đã nhập được lưu lên Google Sheet của Phòng. Cần chọn họ và tên ở khung “Người nhập báo cáo” phía trên.</div>
  </div>
 </section>
 <section id="preview"><div class="pvt">Bản xem trước theo khung báo cáo</div><div id="doc"></div></section>
@@ -210,14 +211,14 @@ function msg(t){$('shareMsg').textContent=t;$('submitMsg').textContent=t}
 function ready(){
  if(!window.BC_API){msg('Trang chưa được nối với Google Sheet. Hiện chỉ lưu trên máy này.');return false}
  if(!parse(state.from)||isNaN(parseInt(state.weekNo,10))){msg('Cần nhập đúng tuần số và ngày “Từ ngày” (dd/mm/yyyy) trước.');return false}
- if(!$('who').value.trim()){msg('Hãy nhập họ và tên người nhập.');$('who').focus();return false}
+ if(!$('who').value.trim()){msg('Hãy chọn họ và tên người nhập.');$('who').focus();return false}
  return true}
 function curInfo(){if(info.key!==repKey(state))info={key:repKey(state),lv:{}};return info}
 function showLv(){var el=$('lvInfo');if(!el)return;var i=info.key===repKey(state)?info.lv[tab]:null;
  el.textContent=i&&i.nguoi?'Trên Sheet: '+i.nguoi+' cập nhật lúc '+fmtT(i.capNhat):'';el.style.display=el.textContent?'block':'none'}
 function absorb(rows){var I=curInfo();rows.forEach(function(r){var lv=+r.linhvuc;if(lv<0)return;var o=I.lv[lv];if(!o||r.capNhat>o.capNhat)I.lv[lv]={nguoi:r.nguoi,capNhat:r.capNhat}})}
-$('who').value=(function(){try{return localStorage.getItem(WHO)||''}catch(e){return ''}})();
-$('who').oninput=function(){try{localStorage.setItem(WHO,this.value)}catch(e){}};
+(function(){var v='';try{v=localStorage.getItem(WHO)||''}catch(e){}var o=$('who').querySelectorAll('option');for(var i=0;i<o.length;i++)if(o[i].value===v||o[i].text===v){$('who').value=o[i].value||o[i].text}})();
+$('who').onchange=function(){try{localStorage.setItem(WHO,this.value)}catch(e){}};
 $('bPull').onclick=function(){
  if(!ready())return;msg('Đang tải…');var key=repKey(state);
  api({viec:'xem',tuan:key}).then(function(j){
