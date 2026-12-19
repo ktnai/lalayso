@@ -101,13 +101,25 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
   </div>
   <div class="hint">Dữ liệu tự lưu nháp trong trình duyệt của máy đang dùng, không gửi đi đâu. Nên bấm “Lưu báo cáo” khi xong và “Sao lưu” định kỳ.</div>
  </div>
+ <div class="card" id="shareCard">
+  <h2>Dùng chung trên Google Sheet</h2>
+  <div class="grid"><label class="f span3">Người nhập (họ và tên)<input id="who" placeholder="Họ và tên"></label></div>
+  <div class="saved">
+   <button class="btn" id="bPull">Tải tuần này từ Sheet</button>
+   <button class="btn" id="bPushOne">Gửi lĩnh vực đang mở</button>
+   <button class="btn" id="bPushAll">Gửi cả 7 lĩnh vực</button>
+  </div>
+  <div class="hint" id="shareMsg"></div>
+  <div class="hint">Mỗi người nhập phần lĩnh vực mình phụ trách rồi bấm “Gửi”. Người tổng hợp bấm “Tải tuần này từ Sheet” để có đủ nội dung, rồi xuất Word. Nếu người khác vừa sửa cùng lĩnh vực, ứng dụng sẽ báo trước khi ghi đè.</div>
+ </div>
  <div id="tabs" role="tablist"></div>
- <div class="card"><h2 id="hR"></h2><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
+ <div class="card"><h2 id="hR"></h2><div class="hint" id="lvInfo"></div><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
  <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
  <div class="hint">Cảnh báo vàng chỉ nhắc: mục kết quả chưa có số liệu, hoặc nhiệm vụ chỉ ghi “Tiếp tục…” mà chưa nêu sản phẩm, thời hạn. Nội dung và số liệu do người nhập chịu trách nhiệm; ứng dụng không tự đặt số văn bản, số liệu hay thời hạn.</div>
 </section>
 <section id="preview"><div class="pvt">Bản xem trước theo khung báo cáo</div><div id="doc"></div></section>
 </main>
+<script src="cau-hinh.js"></script>
 <script>
 (function(){
 'use strict';
@@ -164,7 +176,7 @@ function docHTML(){
 function renderPreview(){$('doc').innerHTML=docHTML()}
 function renderInfo(){var d=derived();$('roWeek').textContent='Tuần '+d.nw;$('roNFrom').textContent=d.nf;$('roNTo').textContent=d.nt;$('roDate').textContent=d.rd;
  $('hR').textContent='I. Kết quả tuần '+state.weekNo+' · '+NAMES[tab];$('hT').textContent='II. Nhiệm vụ tuần '+d.nw+' · '+NAMES[tab];
- var f=NAMES.filter(function(n,i){return ne(state.items[i].r).length>0}).length;$('progress').textContent='Đã có kết quả ở '+f+'/7 lĩnh vực'}
+ var f=NAMES.filter(function(n,i){return ne(state.items[i].r).length>0}).length;$('progress').textContent='Đã có kết quả ở '+f+'/7 lĩnh vực';showLv()}
 function renderTabs(){var c=$('tabs');c.innerHTML='';NAMES.forEach(function(n,i){var b=document.createElement('button');b.className='tab'+(i===tab?' on':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===tab);
  var cnt=ne(state.items[i].r).length+ne(state.items[i].t).length;b.innerHTML=(i+1)+'. '+esc(n)+' <small>('+cnt+')</small>';b.onclick=function(){tab=i;renderAll()};c.appendChild(b)})}
 function warnText(k,v){var has=/\d/.test(v);
@@ -212,6 +224,49 @@ $('bBackup').onclick=function(){persist();var blob=new Blob([JSON.stringify(db,n
 $('bRestore').onclick=function(){$('fileIn').click()};
 $('fileIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d.reports!=='object')throw 0;
  Object.keys(d.reports).forEach(function(k){db.reports[k]=d.reports[k]});if(d.draft&&confirm('Thay nội dung đang soạn bằng bản nháp trong file sao lưu?')){state=d.draft;tab=0}persist();renderAll();toast('Đã khôi phục từ file sao lưu.')}catch(e){toast('File sao lưu không hợp lệ.')}};r.readAsText(f);this.value=''};
+
+/* ===== Dùng chung qua Google Sheet ===== */
+var WHO='bcvhxh.who',info={key:'',lv:{}};
+function api(body){return fetch(window.BC_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok){var e=new Error(j.loi||'Lỗi máy chủ');e.j=j;throw e}return j})}
+function fmtT(t){var d=new Date(t);return isNaN(d)?'':d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function msg(t){$('shareMsg').textContent=t}
+function ready(){
+ if(!window.BC_API){msg('Trang chưa được nối với Google Sheet. Hiện chỉ lưu trên máy này.');return false}
+ if(!parse(state.from)||isNaN(parseInt(state.weekNo,10))){msg('Cần nhập đúng tuần số và ngày “Từ ngày” (dd/mm/yyyy) trước.');return false}
+ if(!$('who').value.trim()){msg('Hãy nhập họ và tên người nhập.');$('who').focus();return false}
+ return true}
+function curInfo(){if(info.key!==repKey(state))info={key:repKey(state),lv:{}};return info}
+function showLv(){var el=$('lvInfo');if(!el)return;var i=info.key===repKey(state)?info.lv[tab]:null;
+ el.textContent=i&&i.nguoi?'Trên Sheet: '+i.nguoi+' cập nhật lúc '+fmtT(i.capNhat):'';el.style.display=el.textContent?'block':'none'}
+function absorb(rows){var I=curInfo();rows.forEach(function(r){var lv=+r.linhvuc;if(lv<0)return;var o=I.lv[lv];if(!o||r.capNhat>o.capNhat)I.lv[lv]={nguoi:r.nguoi,capNhat:r.capNhat}})}
+$('who').value=(function(){try{return localStorage.getItem(WHO)||''}catch(e){return ''}})();
+$('who').oninput=function(){try{localStorage.setItem(WHO,this.value)}catch(e){}};
+$('bPull').onclick=function(){
+ if(!ready())return;msg('Đang tải…');var key=repKey(state);
+ api({viec:'xem',tuan:key}).then(function(j){
+  var have={};j.muc.forEach(function(r){if(+r.linhvuc>=0)have[r.linhvuc+r.loai]=1});
+  var over=0;NAMES.forEach(function(n,i){['r','t'].forEach(function(k){if(have[i+k]&&ne(state.items[i][k]).length)over++})});
+  if(!Object.keys(have).length){msg('Chưa có dữ liệu tuần '+state.weekNo+' trên Sheet.');return}
+  if(over&&!confirm('Nội dung trên Sheet sẽ thay '+over+' phần đang soạn trên máy này (ở các lĩnh vực đã có trên Sheet). Tiếp tục?')){msg('Đã hủy tải.');return}
+  var tmp={};j.muc.forEach(function(r){var lv=+r.linhvuc;if(lv<0||lv>6)return;(tmp[lv+r.loai]=tmp[lv+r.loai]||[]).push(r)});
+  Object.keys(tmp).forEach(function(k){var lv=+k.slice(0,-1),l=k.slice(-1);var a=tmp[k].sort(function(x,y){return +x.stt-+y.stt}).map(function(r){return r.noidung});state.items[lv][l]=a.length?a:['']});
+  j.muc.forEach(function(r){if(+r.linhvuc===-1){try{var m=JSON.parse(r.noidung);if(m.signer&&!state.signer)state.signer=m.signer}catch(e){}}});
+  info={key:key,lv:{}};absorb(j.muc);persist();renderAll();msg('Đã tải dữ liệu tuần '+state.weekNo+' từ Sheet.')
+ }).catch(function(e){msg('Không tải được: '+e.message)})};
+function push(list){
+ if(!ready())return;var key=repKey(state),I=curInfo();
+ var empty=list.every(function(i){return !ne(state.items[i].r).length&&!ne(state.items[i].t).length});
+ if(empty&&!confirm('Phần gửi đang trống: nội dung các lĩnh vực này trên Sheet sẽ bị xóa. Tiếp tục?'))return;
+ var muc=[],base={};
+ list.forEach(function(i){['r','t'].forEach(function(k){muc.push({lv:i,loai:k,ds:ne(state.items[i][k])})});base[i]=(I.lv[i]&&I.lv[i].capNhat)||''});
+ var body={viec:'luu',tuan:key,nguoi:$('who').value.trim(),meta:{weekNo:state.weekNo,from:state.from,to:state.to,signer:state.signer||''},muc:muc,base:base,force:false};
+ msg('Đang gửi…');
+ function send(){api(body).then(function(j){absorb(j.muc);persist();showLv();msg('Đã gửi '+list.length+' lĩnh vực lên Sheet lúc '+fmtT(new Date())+'.')}).catch(function(e){
+  if(e.j&&e.j.loi==='XUNG_DOT'){if(confirm(e.j.nguoi+' đã cập nhật lĩnh vực '+(NAMES[e.j.lv]||'')+' lúc '+fmtT(e.j.capNhat)+' sau lần bạn tải. Ghi đè nội dung của họ bằng nội dung đang soạn?\n\nChọn Hủy rồi bấm “Tải tuần này từ Sheet” để xem nội dung mới nhất.')){body.force=true;send()}else msg('Đã hủy gửi. Hãy tải từ Sheet để xem nội dung mới nhất.')}
+  else msg('Không gửi được: '+e.message)})}
+ send()}
+$('bPushOne').onclick=function(){push([tab])};
+$('bPushAll').onclick=function(){push([0,1,2,3,4,5,6])};
 renderAll();
 })();
 </script>
