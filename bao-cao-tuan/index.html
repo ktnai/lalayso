@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Báo cáo tuần – Phòng Văn hóa – Xã hội xã La Lay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;color:#1c2430;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px}
+input,textarea,button,select{font:inherit}
+input:focus,textarea:focus,button:focus-visible,select:focus{outline:2px solid #1f4e8c;outline-offset:1px}
+header{background:#16365f;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header .org{font-size:13px;letter-spacing:.04em;color:#c9d6e8}
+header h1{margin:2px 0 0;font-size:22px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #8fa8c8;background:transparent;color:#fff;font-weight:500;cursor:pointer}
+.btn.primary{background:#fff;color:#16365f;border-color:#fff;font-weight:600}
+.btn.light{background:#f2f6fc;color:#1f4e8c;border:1px dashed #1f4e8c;font-weight:600}
+.btn.del{width:44px;padding:0;background:#fff;border:1px solid #d5dce6;color:#8a1f1f;font-size:18px}
+#toast{margin:12px 24px 0;padding:10px 16px;background:#e6f2ea;color:#14532d;border:1px solid #9bc9aa;border-radius:8px;display:none}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}
+#form{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+#preview{flex:1 1 520px;min-width:0}
+.card{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:16px;font-weight:600;color:#16365f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a}
+label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-radius:8px;font-size:15px;color:#1c2430;background:#fff;width:100%}
+.ro{display:flex;align-items:center;background:#f3f5f8;border-color:#d5dce6}
+.span3{grid-column:1/-1}
+.hint{font-size:13px;color:#46536a;line-height:1.5}
+.saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved select{height:44px;border:1px solid #b9c3d1;border-radius:8px;padding:0 10px;background:#fff;min-width:200px}
+.saved .btn{color:#1f4e8c;border-color:#b9c3d1;background:#fff}
+#tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #b9c3d1;background:#fff;color:#1c2430;font-size:14px;font-weight:500;cursor:pointer}
+.tab.on{background:#16365f;color:#fff;border-color:#16365f}
+.tab small{font-size:12px;opacity:.85}
+.item{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:8px;align-items:flex-start}
+.row .n{padding-top:10px;width:22px;color:#46536a;font-size:14px}
+.row textarea{flex:1;min-width:0;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;line-height:1.5;resize:vertical;color:#1c2430}
+.warn{margin-left:30px;padding:6px 10px;background:#fff4dc;color:#7a4300;border-radius:6px;font-size:13px}
+.pvt{font-size:14px;font-weight:600;color:#46536a;margin-bottom:10px}
+#doc{background:#fff;border:1px solid #c5ceda;border-radius:4px;box-shadow:0 2px 10px rgba(22,54,95,.1);padding:36px 40px;font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;color:#000}
+#doc p{margin:2px 0;text-align:justify}
+#doc .sec{margin-top:8px}
+#doc table{width:100%;border-collapse:collapse}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}#doc{padding:20px}}
+@media print{
+ body{background:#fff}
+ .ps,header,#toast,#form,.pvt{display:none!important}
+ main{padding:0;display:block}
+ #doc{border:0;box-shadow:none;padding:0;font-size:14pt}
+ @page{size:A4;margin:20mm 15mm 20mm 30mm}
+}
+.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 20px}
+.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#17261f;background:#e9a91c;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current=page]:not(.home){background:rgba(255,255,255,.16);color:#fff}
+</style>
+</head>
+<body>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../">LA LAY SỐ</a><a href="../binh-dan-hoc-ai/">Bình dân học AI</a><a href="../dich-vu-cong/">Dịch vụ công</a><a href="../ban-do/">Bản đồ số</a><a href="../bao-cao/">Báo cáo</a><a href="../tthc/">Thủ tục</a><a href="../quan-ly-cong-viec/">Công việc</a><a href="./" aria-current="page">Báo cáo tuần</a></nav></div>
+<header>
+ <div><div class="org">UBND XÃ LA LAY · PHÒNG VĂN HÓA – XÃ HỘI</div><h1>Báo cáo công tác tuần</h1></div>
+ <div class="bar">
+  <span id="progress" style="font-size:14px;color:#dbe5f2"></span>
+  <button class="btn" id="bSave">Lưu báo cáo</button>
+  <button class="btn" id="bNext" title="Tạo báo cáo tuần kế tiếp, lấy nhiệm vụ tuần này làm nền cho phần kết quả">Tạo tuần kế tiếp</button>
+  <button class="btn" id="bPrint">In / Lưu PDF</button>
+  <button class="btn primary" id="bWord">Xuất Word</button>
+ </div>
+</header>
+<div id="toast" role="status"></div>
+<main>
+<section id="form">
+ <div class="card">
+  <h2>Thông tin chung</h2>
+  <div class="grid">
+   <label class="f">Tuần báo cáo (số)<input id="weekNo" inputmode="numeric"></label>
+   <label class="f">Từ ngày (dd/mm/yyyy)<input id="from"></label>
+   <label class="f">Đến ngày (dd/mm/yyyy)<input id="to"></label>
+   <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a">Tuần kế tiếp (tự tính)<div class="ro" id="roWeek"></div></div>
+   <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a">Tuần kế tiếp: từ ngày<div class="ro" id="roNFrom"></div></div>
+   <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a">Tuần kế tiếp: đến ngày<div class="ro" id="roNTo"></div></div>
+   <div class="f span3" style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#46536a">Ngày báo cáo (thứ Sáu của tuần báo cáo, tự tính)<div class="ro" id="roDate"></div></div>
+   <label class="f span3">Người ký (Trưởng phòng)<input id="signer" placeholder="Họ và tên"></label>
+  </div>
+  <div class="hint">Chỉ cần nhập tuần số, từ ngày và đến ngày. Các ô xám tự tính: tuần kế tiếp = tuần báo cáo + 1, ngày tháng cộng 7 ngày; ngày báo cáo = “Từ ngày” cộng 4 ngày (thứ Sáu nếu tuần bắt đầu từ thứ Hai). Số, ký hiệu văn bản để trống cho văn thư cấp.</div>
+ </div>
+ <div class="card">
+  <h2>Báo cáo đã lưu trên máy này</h2>
+  <div class="saved">
+   <select id="savedSel" aria-label="Danh sách báo cáo đã lưu"></select>
+   <button class="btn" id="bOpen">Mở</button>
+   <button class="btn" id="bDelSaved">Xóa bản lưu</button>
+   <button class="btn" id="bBackup">Sao lưu (.json)</button>
+   <button class="btn" id="bRestore">Khôi phục</button>
+   <button class="btn" id="bSample">Nạp dữ liệu mẫu</button>
+   <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </div>
+  <div class="hint">Dữ liệu tự lưu nháp trong trình duyệt của máy đang dùng, không gửi đi đâu. Nên bấm “Lưu báo cáo” khi xong và “Sao lưu” định kỳ.</div>
+ </div>
+ <div id="tabs" role="tablist"></div>
+ <div class="card"><h2 id="hR"></h2><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
+ <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
+ <div class="hint">Cảnh báo vàng chỉ nhắc: mục kết quả chưa có số liệu, hoặc nhiệm vụ chỉ ghi “Tiếp tục…” mà chưa nêu sản phẩm, thời hạn. Nội dung và số liệu do người nhập chịu trách nhiệm; ứng dụng không tự đặt số văn bản, số liệu hay thời hạn.</div>
+</section>
+<section id="preview"><div class="pvt">Bản xem trước theo khung báo cáo</div><div id="doc"></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+var NAMES=['Văn hóa – Khoa học, Thông tin','Y tế','Lao động, việc làm','Dân tộc và Tôn giáo','Nội vụ','Giáo dục – Đào tạo','Người có công'];
+var KEY='bcvhxh.v1';
+var $=function(id){return document.getElementById(id)};
+var pad=function(n){return String(n).padStart(2,'0')};
+function parse(s){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((s||'').trim());if(!m)return null;var d=new Date(Date.UTC(+m[3],+m[2]-1,+m[1]));return isNaN(d)?null:d}
+function addDays(s,n){var d=parse(s);if(!d)return '';d=new Date(d.getTime()+n*86400000);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function blank(){return {weekNo:'50',from:'14/12/2026',to:'20/12/2026',signer:'Hoàng Văn Luận',items:NAMES.map(function(){return {r:[''],t:['']}})}}
+function sample(){var s=blank();s.weekNo='48';s.from='07/12/2026';s.to='11/12/2026';
+ s.items=[
+ {r:['Tham mưu UBND xã ban hành Báo cáo số 430/BC-UBND ngày 10/12/2026 về kết quả thực hiện Phong trào “Bình dân học vụ số” năm 2026: 03 lớp, 13 buổi tập huấn, 08 buổi hướng dẫn dịch vụ công trực tuyến tại thôn.','Cả 05 Tổ công nghệ số cộng đồng duy trì hoạt động; 80/86 thành viên đã được tập huấn; hỗ trợ 673 lượt người thực hiện dịch vụ công trực tuyến.'],t:['Theo dõi phản hồi của tỉnh về việc nâng cấp Trang thông tin điện tử xã.']},
+ {r:['Tăng mới 03 thẻ bảo hiểm y tế cho các trường hợp bị mất thẻ và hết hạn bảo hiểm y tế doanh nghiệp.','Chi trả đối tượng bảo trợ xã hội đạt 854/854 đối tượng qua tài khoản, tỷ lệ 100%.'],t:['Tiếp tục rà soát đối tượng hết hạn bảo hiểm y tế và đối tượng đủ điều kiện hưởng bảo trợ xã hội.']},
+ {r:['Điều tra lao động năm 2026: mới 02 thôn gửi kết quả, còn 03 thôn chưa gửi.'],t:['Tiếp tục tổng hợp và báo cáo kết quả điều tra lao động năm 2026.']},
+ {r:['Xác nhận cho 02 em thuộc thôn đặc biệt khó khăn theo Quyết định số 3836/QĐ-UBND ngày 11/9/2026 của UBND tỉnh.'],t:['Phối hợp các ngành nhập dữ liệu dân tộc năm 2026.']},
+ {r:['Tham mưu UBND xã ban hành Công văn số 1200/UBND-VHXH ngày 09/12/2026 phân công công chức tham gia khảo sát 15 cơ quan cấp tỉnh.'],t:['Đối chiếu danh sách phân công trên phần mềm với phụ lục Công văn số 1200/UBND-VHXH.']},
+ {r:['Thẩm định chế độ hỗ trợ cho giáo viên và học sinh.'],t:['Phối hợp phòng Kinh tế thẩm định, trình UBND xã phê duyệt quyết định cấp kinh phí chi trả chế độ.']},
+ {r:[''],t:['']}];return s}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.reports)return d}catch(e){}return {draft:null,reports:{}}}
+var db=load();
+var state=db.draft||blank();
+var tab=0;
+function persist(){db.draft=state;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},4500)}
+function repKey(s){var d=parse(s.from);return (d?d.getUTCFullYear():'0000')+'-T'+pad(parseInt(s.weekNo,10)||0)}
+function ne(a){return a.filter(function(x){return x.trim()!==''})}
+function derived(){var w=parseInt(state.weekNo,10);return {nw:isNaN(w)?'…':String(w+1),nf:addDays(state.from,7)||'…',nt:addDays(state.to,7)||'…',rd:addDays(state.from,4)||'…'}}
+
+function docHTML(){
+ var d=derived(),p=d.rd.split('/');
+ var dl=p.length===3?'ngày '+p[0]+' tháng '+p[1]+' năm '+p[2]:'ngày …';
+ var h='<table><tr><td style="width:42%;text-align:center;vertical-align:top">UBND XÃ LA LAY<br><b>PHÒNG VĂN HÓA – XÃ HỘI</b><br>——————<br>Số: &nbsp;&nbsp;&nbsp;&nbsp;/BC-VHXH</td>'
+ +'<td style="width:58%;text-align:center;vertical-align:top"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b><br>——————————<br><i>La Lay, '+esc(dl)+'</i></td></tr></table>'
+ +'<p style="text-align:center;margin-top:18px"><b>BÁO CÁO</b><br><b>Kết quả thực hiện công tác tuần '+esc(state.weekNo)+'</b> <i>(từ ngày '+esc(state.from.slice(0,5))+' – '+esc(state.to)+')</i><br>'
+ +'<b>Nhiệm vụ công tác tuần '+esc(d.nw)+'</b> <i>(từ ngày '+esc(d.nf.slice(0,5))+' – '+esc(d.nt)+')</i></p>';
+ function part(title,k){
+  var o='<p style="margin-top:14px"><b>'+title+'</b></p>';
+  NAMES.forEach(function(n,i){
+   o+='<div class="sec"><p><b>'+(i+1)+'. Lĩnh vực '+esc(n)+'</b></p>';
+   ne(state.items[i][k]).forEach(function(x){o+='<p>- '+esc(x)+'</p>'});
+   o+='</div>';
+  });
+  return o;
+ }
+ h+=part('I. KẾT QUẢ THỰC HIỆN NHIỆM VỤ TUẦN '+esc(state.weekNo),'r');
+ h+=part('II. NHIỆM VỤ CÔNG TÁC TUẦN '+esc(d.nw),'t');
+ h+='<p style="margin-top:12px;text-indent:24px">Phòng Văn hóa – Xã hội báo cáo./.</p>'
+ +'<table style="margin-top:14px"><tr><td style="width:50%;vertical-align:top"><b><i>Nơi nhận:</i></b><br>- Văn phòng Đảng ủy;<br>- VP HĐND và UBND;<br>- Lưu: VH-XH.</td>'
+ +'<td style="width:50%;text-align:center;vertical-align:top"><b>TRƯỞNG PHÒNG</b><br><br><br><br><b>'+esc(state.signer||'')+'</b></td></tr></table>';
+ return h;
+}
+function renderPreview(){$('doc').innerHTML=docHTML()}
+function renderInfo(){var d=derived();$('roWeek').textContent='Tuần '+d.nw;$('roNFrom').textContent=d.nf;$('roNTo').textContent=d.nt;$('roDate').textContent=d.rd;
+ $('hR').textContent='I. Kết quả tuần '+state.weekNo+' · '+NAMES[tab];$('hT').textContent='II. Nhiệm vụ tuần '+d.nw+' · '+NAMES[tab];
+ var f=NAMES.filter(function(n,i){return ne(state.items[i].r).length>0}).length;$('progress').textContent='Đã có kết quả ở '+f+'/7 lĩnh vực'}
+function renderTabs(){var c=$('tabs');c.innerHTML='';NAMES.forEach(function(n,i){var b=document.createElement('button');b.className='tab'+(i===tab?' on':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===tab);
+ var cnt=ne(state.items[i].r).length+ne(state.items[i].t).length;b.innerHTML=(i+1)+'. '+esc(n)+' <small>('+cnt+')</small>';b.onclick=function(){tab=i;renderAll()};c.appendChild(b)})}
+function warnText(k,v){var has=/\d/.test(v);
+ if(k==='r'&&v.trim()&&!has)return 'Chưa có số liệu hoặc văn bản căn cứ: nên nêu kết quả cụ thể.';
+ if(k==='t'&&/^\s*Tiếp tục/i.test(v)&&v.length<90&&!has)return 'Chỉ ghi “Tiếp tục…”: nên nêu sản phẩm, thời hạn hoặc đầu mối.';return ''}
+function renderList(k){var box=$(k==='r'?'listR':'listT');box.innerHTML='';var arr=state.items[tab][k];
+ arr.forEach(function(v,i){
+  var it=document.createElement('div');it.className='item';
+  var row=document.createElement('div');row.className='row';
+  var n=document.createElement('div');n.className='n';n.textContent=(i+1)+'.';
+  var ta=document.createElement('textarea');ta.rows=k==='r'?4:2;ta.value=v;ta.placeholder=k==='r'?'Việc đã làm, văn bản căn cứ (số, ngày), số liệu và kết quả':'Việc sẽ làm, sản phẩm, thời hạn, đầu mối phối hợp';
+  var del=document.createElement('button');del.className='btn del';del.textContent='×';del.setAttribute('aria-label','Xóa mục này');
+  var w=document.createElement('div');w.className='warn';
+  function setW(){var t=warnText(k,ta.value);w.textContent=t;w.style.display=t?'block':'none'}
+  ta.oninput=function(){state.items[tab][k][i]=ta.value;setW();renderPreview();renderInfo();updateTabCount();persist()};
+  del.onclick=function(){arr.splice(i,1);if(!arr.length)arr.push('');persist();renderAll()};
+  row.appendChild(n);row.appendChild(ta);row.appendChild(del);it.appendChild(row);it.appendChild(w);box.appendChild(it);setW()})}
+function updateTabCount(){var bs=$('tabs').children;for(var i=0;i<bs.length;i++){var c=ne(state.items[i].r).length+ne(state.items[i].t).length;bs[i].querySelector('small').textContent='('+c+')'}}
+function renderSaved(){var sel=$('savedSel');sel.innerHTML='';var ks=Object.keys(db.reports).sort().reverse();
+ if(!ks.length){var o=document.createElement('option');o.textContent='(chưa có báo cáo nào được lưu)';o.value='';sel.appendChild(o);return}
+ ks.forEach(function(k){var r=db.reports[k],o=document.createElement('option');o.value=k;o.textContent='Tuần '+r.weekNo+' ('+r.from+' – '+r.to+')';sel.appendChild(o)})}
+function renderFields(){$('weekNo').value=state.weekNo;$('from').value=state.from;$('to').value=state.to;$('signer').value=state.signer||''}
+function renderAll(){renderFields();renderInfo();renderTabs();renderList('r');renderList('t');renderPreview();renderSaved()}
+['weekNo','from','to','signer'].forEach(function(id){$(id).oninput=function(){state[id]=this.value;renderInfo();renderPreview();persist()}});
+$('addR').onclick=function(){state.items[tab].r.push('');persist();renderList('r')};
+$('addT').onclick=function(){state.items[tab].t.push('');persist();renderList('t')};
+$('bSave').onclick=function(){var k=repKey(state);if(db.reports[k]&&!confirm('Đã có báo cáo tuần '+state.weekNo+' năm '+k.slice(0,4)+' được lưu. Ghi đè?'))return;db.reports[k]=JSON.parse(JSON.stringify(state));persist();renderSaved();toast('Đã lưu báo cáo tuần '+state.weekNo+' trên máy này.')};
+$('bOpen').onclick=function(){var k=$('savedSel').value;if(!k||!db.reports[k])return;state=JSON.parse(JSON.stringify(db.reports[k]));tab=0;persist();renderAll();toast('Đã mở báo cáo tuần '+state.weekNo+'.')};
+$('bDelSaved').onclick=function(){var k=$('savedSel').value;if(!k||!db.reports[k])return;if(!confirm('Xóa bản lưu tuần '+db.reports[k].weekNo+'? Không thể hoàn tác.'))return;delete db.reports[k];persist();renderSaved();toast('Đã xóa bản lưu.')};
+$('bNext').onclick=function(){var d=derived();if(d.nf==='…'||d.nw==='…'){toast('Cần nhập đúng tuần số và ngày (dd/mm/yyyy) trước.');return}
+ if(!confirm('Tạo báo cáo tuần '+d.nw+'? Nhiệm vụ tuần này được chép sang phần kết quả để bạn cập nhật; phần nhiệm vụ để trống.'))return;
+ var s=blank();s.weekNo=d.nw;s.from=d.nf;s.to=d.nt;s.signer=state.signer;
+ s.items=state.items.map(function(x){var t=ne(x.t);return {r:t.length?t.slice():[''],t:['']}});
+ state=s;tab=0;persist();renderAll();toast('Đã tạo tuần '+d.nw+'. Hãy cập nhật kết quả cụ thể cho từng nhiệm vụ.')};
+$('bSample').onclick=function(){if(!confirm('Thay nội dung đang soạn bằng dữ liệu mẫu tuần 48?'))return;state=sample();tab=0;persist();renderAll()};
+$('bPrint').onclick=function(){window.print()};
+$('bWord').onclick=function(){
+ var head='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Báo cáo tuần '+esc(state.weekNo)+'</title>'
+ +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
+ +'<style>@page Section1{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:14pt;line-height:1.3}p{margin:3pt 0;text-align:justify}table{width:100%;border-collapse:collapse}td{font-size:13pt}</style></head><body><div class="Section1">';
+ var blob=new Blob(['\ufeff'+head+docHTML()+'</div></body></html>'],{type:'application/msword'});
+ var d=parse(state.from),nm='BC_tuan_'+(state.weekNo||'x').replace(/[^0-9A-Za-z]/g,'')+'_'+(derived().rd==='…'?'':derived().rd.replace(/\//g,'.'))+'.doc';
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Đã tạo file '+nm+'. Mở bằng Word và kiểm tra lại trước khi trình ký.')};
+$('bBackup').onclick=function(){persist();var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sao_luu_bao_cao_vhxh.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+$('bRestore').onclick=function(){$('fileIn').click()};
+$('fileIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d.reports!=='object')throw 0;
+ Object.keys(d.reports).forEach(function(k){db.reports[k]=d.reports[k]});if(d.draft&&confirm('Thay nội dung đang soạn bằng bản nháp trong file sao lưu?')){state=d.draft;tab=0}persist();renderAll();toast('Đã khôi phục từ file sao lưu.')}catch(e){toast('File sao lưu không hợp lệ.')}};r.readAsText(f);this.value=''};
+renderAll();
+})();
+</script>
+</body>
+</html>
