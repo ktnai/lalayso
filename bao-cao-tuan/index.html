@@ -44,6 +44,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
 .row .n{padding-top:10px;width:22px;color:#46536a;font-size:14px}
 .row textarea{flex:1;min-width:0;padding:8px 10px;border:1px solid #b9c3d1;border-radius:8px;line-height:1.5;resize:vertical;color:#1c2430}
 .warn{margin-left:30px;padding:6px 10px;background:#fff4dc;color:#7a4300;border-radius:6px;font-size:13px}
+#vw{position:fixed;inset:0;background:rgba(15,25,40,.55);z-index:50;overflow:auto;padding:20px}.vwb{max-width:900px;margin:0 auto;background:#fff;border-radius:10px;padding:16px}.vwh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:0;background:#fff;padding:4px 0}#vwD{font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;color:#000;border:1px solid #c5ceda;padding:24px 30px;margin-top:8px}#vwD p{margin:2px 0;text-align:justify}#vwD .sec{margin-top:8px}#vwD p.ln{text-indent:24px}#vwD table{width:100%;border-collapse:collapse}
 .pvt{font-size:14px;font-weight:600;color:#46536a;margin-bottom:10px}
 #doc{background:#fff;border:1px solid #c5ceda;border-radius:4px;box-shadow:0 2px 10px rgba(22,54,95,.1);padding:36px 40px;font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;color:#000}
 #doc p{margin:2px 0;text-align:justify}
@@ -53,7 +54,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}#doc{padding:20px}}
 @media print{
  body{background:#fff}
- .ps,header,#toast,#form,.pvt{display:none!important}
+ .ps,header,#toast,#form,.pvt,#vw{display:none!important}
  main{padding:0;display:block}
  #doc{border:0;box-shadow:none;padding:0;font-size:14pt}
  @page{size:A4;margin:20mm 15mm 20mm 30mm}
@@ -68,12 +69,14 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div><div class="org">UBND XÃ LA LAY · PHÒNG VĂN HÓA – XÃ HỘI</div><h1>Báo cáo công tác tuần</h1></div>
  <div class="bar">
   <span id="progress" style="font-size:14px;color:#dbe5f2"></span>
+  <button class="btn" id="bView" title="Xem nội dung các lĩnh vực đã gửi lên Google Sheet của tuần này">Xem nội dung đã báo cáo</button>
   <button class="btn" id="bNext" title="Tạo báo cáo tuần kế tiếp, lấy nhiệm vụ tuần này làm nền cho phần kết quả">Tạo tuần kế tiếp</button>
   <button class="btn" id="bPrint">In / Lưu PDF</button>
   <button class="btn primary" id="bWord">Xuất Word</button>
  </div>
 </header>
 <div id="toast" role="status"></div>
+<div id="vw" style="display:none"><div class="vwb"><div class="vwh"><b id="vwT"></b><button class="btn" id="vwX">Đóng</button></div><div class="hint" id="vwI"></div><div id="vwD"></div></div></div>
 <main>
 <section id="form">
  <div class="card">
@@ -141,27 +144,27 @@ function ne(a){return a.filter(function(x){return x.trim()!==''})}
 function derived(){var w=parseInt(state.weekNo,10);return {nw:isNaN(w)?'…':String(w+1),nf:addDays(state.from,7)||'…',nt:addDays(state.to,7)||'…',rd:addDays(state.from,4)||'…'}}
 
 function lines(x){return String(x).split(/\r?\n/).map(function(l){return l.replace(/^\s*(?:[-–—•+*]\s*)+/,'').replace(/\s+/g,' ').trim()}).filter(function(l){return l!==''})}
-function docHTML(){
+function docHTML(S){S=S||state;
  var d=derived(),p=d.rd.split('/');
  var dl=p.length===3?'ngày '+p[0]+' tháng '+p[1]+' năm '+p[2]:'ngày …';
  var h='<table><tr><td style="width:42%;text-align:center;vertical-align:top">UBND XÃ LA LAY<br><b>PHÒNG VĂN HÓA – XÃ HỘI</b><br>——————<br>Số: &nbsp;&nbsp;&nbsp;&nbsp;/BC-VHXH</td>'
  +'<td style="width:58%;text-align:center;vertical-align:top"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b><br>——————————<br><i>La Lay, '+esc(dl)+'</i></td></tr></table>'
- +'<p style="text-align:center;margin-top:18px"><b>BÁO CÁO</b><br><b>Kết quả thực hiện công tác tuần '+esc(state.weekNo)+'</b> <i>(từ ngày '+esc(state.from.slice(0,5))+' – '+esc(state.to)+')</i><br>'
+ +'<p style="text-align:center;margin-top:18px"><b>BÁO CÁO</b><br><b>Kết quả thực hiện công tác tuần '+esc(S.weekNo)+'</b> <i>(từ ngày '+esc(S.from.slice(0,5))+' – '+esc(S.to)+')</i><br>'
  +'<b>Nhiệm vụ công tác tuần '+esc(d.nw)+'</b> <i>(từ ngày '+esc(d.nf.slice(0,5))+' – '+esc(d.nt)+')</i></p>';
  function part(title,k){
   var o='<p style="margin-top:14px"><b>'+title+'</b></p>';
   NAMES.forEach(function(n,i){
    o+='<div class="sec"><p><b>'+(i+1)+'. Lĩnh vực '+esc(n)+'</b></p>';
-   ne(state.items[i][k]).forEach(function(x){lines(x).forEach(function(l){o+='<p class="ln">- '+esc(l)+'</p>'})});
+   ne(S.items[i][k]).forEach(function(x){lines(x).forEach(function(l){o+='<p class="ln">- '+esc(l)+'</p>'})});
    o+='</div>';
   });
   return o;
  }
- h+=part('I. KẾT QUẢ THỰC HIỆN NHIỆM VỤ TUẦN '+esc(state.weekNo),'r');
+ h+=part('I. KẾT QUẢ THỰC HIỆN NHIỆM VỤ TUẦN '+esc(S.weekNo),'r');
  h+=part('II. NHIỆM VỤ CÔNG TÁC TUẦN '+esc(d.nw),'t');
  h+='<p style="margin-top:12px;text-indent:24px">Phòng Văn hóa – Xã hội báo cáo./.</p>'
  +'<table style="margin-top:14px"><tr><td style="width:50%;vertical-align:top"><b><i>Nơi nhận:</i></b><br>- Văn phòng Đảng ủy;<br>- VP HĐND và UBND;<br>- Lưu: VH-XH.</td>'
- +'<td style="width:50%;text-align:center;vertical-align:top"><b>TRƯỞNG PHÒNG</b><br><br><br><br><b>'+esc(state.signer||'')+'</b></td></tr></table>';
+ +'<td style="width:50%;text-align:center;vertical-align:top"><b>TRƯỞNG PHÒNG</b><br><br><br><br><b>'+esc(S.signer||'')+'</b></td></tr></table>';
  return h;
 }
 function renderPreview(){$('doc').innerHTML=docHTML()}
@@ -233,6 +236,25 @@ $('bPull').onclick=function(){
   j.muc.forEach(function(r){if(+r.linhvuc===-1){try{var m=JSON.parse(r.noidung);if(m.signer&&!state.signer)state.signer=m.signer}catch(e){}}});
   info={key:key,lv:{}};absorb(j.muc);persist();renderAll();msg('Đã tải dữ liệu tuần '+state.weekNo+' từ Sheet.')
  }).catch(function(e){msg('Không tải được: '+e.message)})};
+$('vwX').onclick=function(){$('vw').style.display='none'};
+$('bView').onclick=function(){
+ if(!window.BC_API){toast('Trang chưa được nối với Google Sheet.');return}
+ if(!parse(state.from)||isNaN(parseInt(state.weekNo,10))){toast('Cần nhập đúng tuần số và ngày “Từ ngày” (dd/mm/yyyy) trước.');return}
+ var key=repKey(state);toast('Đang tải nội dung đã báo cáo…');
+ api({viec:'xem',tuan:key}).then(function(j){
+  var S={weekNo:state.weekNo,from:state.from,to:state.to,signer:state.signer||'',items:[]},who={},n=0;
+  NAMES.forEach(function(){S.items.push({r:[],t:[]})});
+  var tmp={};j.muc.forEach(function(r){var lv=+r.linhvuc;
+   if(lv===-1){try{var m=JSON.parse(r.noidung);if(m.signer)S.signer=m.signer}catch(e){}return}
+   if(lv<0||lv>6)return;(tmp[lv+r.loai]=tmp[lv+r.loai]||[]).push(r);
+   if(!who[lv]||r.capNhat>who[lv].capNhat)who[lv]={nguoi:r.nguoi,capNhat:r.capNhat}});
+  Object.keys(tmp).forEach(function(k){S.items[+k.slice(0,-1)][k.slice(-1)]=tmp[k].sort(function(x,y){return +x.stt-+y.stt}).map(function(r){return r.noidung});n++});
+  if(!n){toast('Chưa có nội dung nào của tuần '+state.weekNo+' trên Sheet.');return}
+  var li=[];NAMES.forEach(function(nm,i){if(who[i])li.push(nm+': '+who[i].nguoi+' ('+fmtT(who[i].capNhat)+')')});
+  $('vwT').textContent='Nội dung đã báo cáo – tuần '+state.weekNo+' (dữ liệu trên Google Sheet)';
+  $('vwI').textContent='Người cập nhật gần nhất: '+li.join('; ')+'.';
+  $('vwD').innerHTML=docHTML(S);$('vw').style.display='block';$('vw').scrollTop=0;$('toast').style.display='none'
+ }).catch(function(e){toast('Không tải được: '+e.message)})};
 function push(list){
  if(!ready())return;var key=repKey(state),I=curInfo();
  var empty=list.every(function(i){return !ne(state.items[i].r).length&&!ne(state.items[i].t).length});
