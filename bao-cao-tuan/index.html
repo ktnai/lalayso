@@ -17,6 +17,7 @@ header h1{margin:2px 0 0;font-size:22px;font-weight:600}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #8fa8c8;background:transparent;color:#fff;font-weight:500;cursor:pointer}
 .btn.primary{background:#fff;color:#16365f;border-color:#fff;font-weight:600}
 .btn.light{background:#f2f6fc;color:#1f4e8c;border:1px dashed #1f4e8c;font-weight:600}
+#bSubmit{align-self:flex-start;min-height:52px;padding:0 28px;font-size:17px;font-weight:600;background:#16365f;color:#fff;border-color:#16365f}#bSubmit:hover{background:#1f4e8c}
 .btn.del{width:44px;padding:0;background:#fff;border:1px solid #d5dce6;color:#8a1f1f;font-size:18px}
 #toast{margin:12px 24px 0;padding:10px 16px;background:#e6f2ea;color:#14532d;border:1px solid #9bc9aa;border-radius:8px;display:none}
 main{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start}
@@ -101,6 +102,10 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div id="tabs" role="tablist"></div>
  <div class="card"><h2 id="hR"></h2><div class="hint" id="lvInfo"></div><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
  <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
+ <div class="card" id="submitCard">
+  <button class="btn" id="bSubmit">Lưu và gửi báo cáo</button>
+  <div class="hint" id="submitMsg">Nhập xong phần của mình thì bấm nút này: nội dung các lĩnh vực đã nhập được lưu lên Google Sheet của Phòng. Cần ghi họ tên ở ô “Người nhập” phía trên.</div>
+ </div>
 </section>
 <section id="preview"><div class="pvt">Bản xem trước theo khung báo cáo</div><div id="doc"></div></section>
 </main>
@@ -203,7 +208,7 @@ $('bWord').onclick=function(){
 var WHO='bcvhxh.who',info={key:'',lv:{}};
 function api(body){return fetch(window.BC_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(!j.ok){var e=new Error(j.loi||'Lỗi máy chủ');e.j=j;throw e}return j})}
 function fmtT(t){var d=new Date(t);return isNaN(d)?'':d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-function msg(t){$('shareMsg').textContent=t}
+function msg(t){$('shareMsg').textContent=t;$('submitMsg').textContent=t}
 function ready(){
  if(!window.BC_API){msg('Trang chưa được nối với Google Sheet. Hiện chỉ lưu trên máy này.');return false}
  if(!parse(state.from)||isNaN(parseInt(state.weekNo,10))){msg('Cần nhập đúng tuần số và ngày “Từ ngày” (dd/mm/yyyy) trước.');return false}
@@ -235,12 +240,16 @@ function push(list){
  list.forEach(function(i){['r','t'].forEach(function(k){muc.push({lv:i,loai:k,ds:ne(state.items[i][k])})});base[i]=(I.lv[i]&&I.lv[i].capNhat)||''});
  var body={viec:'luu',tuan:key,nguoi:$('who').value.trim(),meta:{weekNo:state.weekNo,from:state.from,to:state.to,signer:state.signer||''},muc:muc,base:base,force:false};
  msg('Đang gửi…');
- function send(){api(body).then(function(j){absorb(j.muc);persist();showLv();msg('Đã gửi '+list.length+' lĩnh vực lên Sheet lúc '+fmtT(new Date())+'.')}).catch(function(e){
+ function send(){api(body).then(function(j){absorb(j.muc);persist();showLv();msg('Đã lưu và gửi báo cáo tuần '+state.weekNo+' ('+list.length+' lĩnh vực) lên Google Sheet lúc '+fmtT(new Date())+'.')}).catch(function(e){
   if(e.j&&e.j.loi==='XUNG_DOT'){if(confirm(e.j.nguoi+' đã cập nhật lĩnh vực '+(NAMES[e.j.lv]||'')+' lúc '+fmtT(e.j.capNhat)+' sau lần bạn tải. Ghi đè nội dung của họ bằng nội dung đang soạn?\n\nChọn Hủy rồi bấm “Tải tuần này từ Sheet” để xem nội dung mới nhất.')){body.force=true;send()}else msg('Đã hủy gửi. Hãy tải từ Sheet để xem nội dung mới nhất.')}
   else msg('Không gửi được: '+e.message)})}
  send()}
 $('bPushOne').onclick=function(){push([tab])};
 $('bPushAll').onclick=function(){push([0,1,2,3,4,5,6])};
+$('bSubmit').onclick=function(){
+ var list=[];NAMES.forEach(function(n,i){if(ne(state.items[i].r).length||ne(state.items[i].t).length)list.push(i)});
+ if(!window.BC_API||!list.length){if(!list.length){msg('Chưa có nội dung nào để gửi. Hãy nhập kết quả hoặc nhiệm vụ trước.');return}}
+ push(list)};
 renderAll();
 })();
 </script>
