@@ -48,6 +48,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
 #doc{background:#fff;border:1px solid #c5ceda;border-radius:4px;box-shadow:0 2px 10px rgba(22,54,95,.1);padding:36px 40px;font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;color:#000}
 #doc p{margin:2px 0;text-align:justify}
 #doc .sec{margin-top:8px}
+#doc p.ln{text-indent:24px;text-align:justify}
 #doc table{width:100%;border-collapse:collapse}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}#doc{padding:20px}}
 @media print{
@@ -139,6 +140,7 @@ function repKey(s){var d=parse(s.from);return (d?d.getUTCFullYear():'0000')+'-T'
 function ne(a){return a.filter(function(x){return x.trim()!==''})}
 function derived(){var w=parseInt(state.weekNo,10);return {nw:isNaN(w)?'…':String(w+1),nf:addDays(state.from,7)||'…',nt:addDays(state.to,7)||'…',rd:addDays(state.from,4)||'…'}}
 
+function lines(x){return String(x).split(/\r?\n/).map(function(l){return l.replace(/^\s*(?:[-–—•+*]\s*)+/,'').replace(/\s+/g,' ').trim()}).filter(function(l){return l!==''})}
 function docHTML(){
  var d=derived(),p=d.rd.split('/');
  var dl=p.length===3?'ngày '+p[0]+' tháng '+p[1]+' năm '+p[2]:'ngày …';
@@ -150,7 +152,7 @@ function docHTML(){
   var o='<p style="margin-top:14px"><b>'+title+'</b></p>';
   NAMES.forEach(function(n,i){
    o+='<div class="sec"><p><b>'+(i+1)+'. Lĩnh vực '+esc(n)+'</b></p>';
-   ne(state.items[i][k]).forEach(function(x){o+='<p>- '+esc(x)+'</p>'});
+   ne(state.items[i][k]).forEach(function(x){lines(x).forEach(function(l){o+='<p class="ln">- '+esc(l)+'</p>'})});
    o+='</div>';
   });
   return o;
@@ -198,7 +200,7 @@ $('bPrint').onclick=function(){window.print()};
 $('bWord').onclick=function(){
  var head='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Báo cáo tuần '+esc(state.weekNo)+'</title>'
  +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
- +'<style>@page Section1{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:14pt;line-height:1.3}p{margin:3pt 0;text-align:justify}table{width:100%;border-collapse:collapse}td{font-size:13pt}</style></head><body><div class="Section1">';
+ +'<style>@page Section1{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:14pt;line-height:1.3}p{margin:3pt 0;text-align:justify}p.ln{text-indent:1cm}table{width:100%;border-collapse:collapse}td{font-size:13pt}</style></head><body><div class="Section1">';
  var blob=new Blob(['\ufeff'+head+docHTML()+'</div></body></html>'],{type:'application/msword'});
  var d=parse(state.from),nm='BC_tuan_'+(state.weekNo||'x').replace(/[^0-9A-Za-z]/g,'')+'_'+(derived().rd==='…'?'':derived().rd.replace(/\//g,'.'))+'.doc';
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Đã tạo file '+nm+'. Mở bằng Word và kiểm tra lại trước khi trình ký.')};
