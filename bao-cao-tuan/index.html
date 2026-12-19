@@ -76,7 +76,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  </div>
 </header>
 <div id="toast" role="status"></div>
-<div id="vw" style="display:none"><div class="vwb"><div class="vwh"><b id="vwT"></b><button class="btn" id="vwX">Đóng</button></div><div class="hint" id="vwI"></div><div id="vwD"></div></div></div>
+<div id="vw" style="display:none"><div class="vwb"><div class="vwh"><b id="vwT"></b><button class="btn" id="vwX">Đóng</button></div><label class="f" style="max-width:420px">Chọn tuần để xem<select id="vwW"></select></label><div class="hint" id="vwI"></div><div id="vwD"></div></div></div>
 <main>
 <section id="form">
  <div class="card">
@@ -141,11 +141,11 @@ function persist(){db.draft=state;try{localStorage.setItem(KEY,JSON.stringify(db
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},4500)}
 function repKey(s){var d=parse(s.from);return (d?d.getUTCFullYear():'0000')+'-T'+pad(parseInt(s.weekNo,10)||0)}
 function ne(a){return a.filter(function(x){return x.trim()!==''})}
-function derived(){var w=parseInt(state.weekNo,10);return {nw:isNaN(w)?'…':String(w+1),nf:addDays(state.from,7)||'…',nt:addDays(state.to,7)||'…',rd:addDays(state.from,4)||'…'}}
+function derived(S){S=S||state;var w=parseInt(S.weekNo,10);return {nw:isNaN(w)?'…':String(w+1),nf:addDays(S.from,7)||'…',nt:addDays(S.to,7)||'…',rd:addDays(S.from,4)||'…'}}
 
 function lines(x){return String(x).split(/\r?\n/).map(function(l){return l.replace(/^\s*(?:[-–—•+*]\s*)+/,'').replace(/\s+/g,' ').trim()}).filter(function(l){return l!==''})}
 function docHTML(S){S=S||state;
- var d=derived(),p=d.rd.split('/');
+ var d=derived(S),p=d.rd.split('/');
  var dl=p.length===3?'ngày '+p[0]+' tháng '+p[1]+' năm '+p[2]:'ngày …';
  var h='<table><tr><td style="width:42%;text-align:center;vertical-align:top">UBND XÃ LA LAY<br><b>PHÒNG VĂN HÓA – XÃ HỘI</b><br>——————<br>Số: &nbsp;&nbsp;&nbsp;&nbsp;/BC-VHXH</td>'
  +'<td style="width:58%;text-align:center;vertical-align:top"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b><br>——————————<br><i>La Lay, '+esc(dl)+'</i></td></tr></table>'
@@ -237,24 +237,33 @@ $('bPull').onclick=function(){
   info={key:key,lv:{}};absorb(j.muc);persist();renderAll();msg('Đã tải dữ liệu tuần '+state.weekNo+' từ Sheet.')
  }).catch(function(e){msg('Không tải được: '+e.message)})};
 $('vwX').onclick=function(){$('vw').style.display='none'};
-$('bView').onclick=function(){
- if(!window.BC_API){toast('Trang chưa được nối với Google Sheet.');return}
- if(!parse(state.from)||isNaN(parseInt(state.weekNo,10))){toast('Cần nhập đúng tuần số và ngày “Từ ngày” (dd/mm/yyyy) trước.');return}
- var key=repKey(state);toast('Đang tải nội dung đã báo cáo…');
+var W0={n:50,from:'14/12/2026'};
+function weekOpts(){
+ var s0=parse(W0.from).getTime(),DAY=7*86400000,now=new Date(),t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ var mx=Math.max(0,Math.floor((t-s0)/DAY)),cf=parse(state.from);if(cf)mx=Math.max(mx,Math.round((cf.getTime()-s0)/DAY));
+ var o=[];for(var k=mx;k>=0;k--){var f=addDays(W0.from,7*k);o.push({n:W0.n+k,from:f,to:addDays(f,6)})}return o}
+function showWeek(w){
+ var S={weekNo:String(w.n),from:w.from,to:w.to,signer:'',items:[]},key=parse(w.from).getUTCFullYear()+'-T'+pad(w.n);
+ $('vwT').textContent='Nội dung đã báo cáo – tuần '+w.n;$('vwI').textContent='Đang tải…';$('vwD').innerHTML='';
  api({viec:'xem',tuan:key}).then(function(j){
-  var S={weekNo:state.weekNo,from:state.from,to:state.to,signer:state.signer||'',items:[]},who={},n=0;
-  NAMES.forEach(function(){S.items.push({r:[],t:[]})});
-  var tmp={};j.muc.forEach(function(r){var lv=+r.linhvuc;
+  if($('vwW').value!==String(w.n))return;
+  var who={},n=0,tmp={};NAMES.forEach(function(){S.items.push({r:[],t:[]})});
+  j.muc.forEach(function(r){var lv=+r.linhvuc;
    if(lv===-1){try{var m=JSON.parse(r.noidung);if(m.signer)S.signer=m.signer}catch(e){}return}
    if(lv<0||lv>6)return;(tmp[lv+r.loai]=tmp[lv+r.loai]||[]).push(r);
    if(!who[lv]||r.capNhat>who[lv].capNhat)who[lv]={nguoi:r.nguoi,capNhat:r.capNhat}});
   Object.keys(tmp).forEach(function(k){S.items[+k.slice(0,-1)][k.slice(-1)]=tmp[k].sort(function(x,y){return +x.stt-+y.stt}).map(function(r){return r.noidung});n++});
-  if(!n){toast('Chưa có nội dung nào của tuần '+state.weekNo+' trên Sheet.');return}
+  if(!n){$('vwI').textContent='Chưa có nội dung nào của tuần '+w.n+' ('+w.from.slice(0,5)+' – '+w.to+') trên Sheet.';return}
   var li=[];NAMES.forEach(function(nm,i){if(who[i])li.push(nm+': '+who[i].nguoi+' ('+fmtT(who[i].capNhat)+')')});
-  $('vwT').textContent='Nội dung đã báo cáo – tuần '+state.weekNo+' (dữ liệu trên Google Sheet)';
   $('vwI').textContent='Người cập nhật gần nhất: '+li.join('; ')+'.';
-  $('vwD').innerHTML=docHTML(S);$('vw').style.display='block';$('vw').scrollTop=0;$('toast').style.display='none'
- }).catch(function(e){toast('Không tải được: '+e.message)})};
+  $('vwD').innerHTML=docHTML(S)
+ }).catch(function(e){$('vwI').textContent='Không tải được: '+e.message})}
+$('vwW').onchange=function(){showWeek(this._w[this.selectedIndex])};
+$('bView').onclick=function(){
+ if(!window.BC_API){toast('Trang chưa được nối với Google Sheet.');return}
+ var o=weekOpts(),sel=$('vwW');sel._w=o;sel.innerHTML='';var cur=0;
+ o.forEach(function(w,i){var e=document.createElement('option');e.value=String(w.n);e.textContent='Tuần '+w.n+' ('+w.from.slice(0,5)+' – '+w.to+')';sel.appendChild(e);if(String(w.n)===String(parseInt(state.weekNo,10)))cur=i});
+ sel.selectedIndex=cur;$('vw').style.display='block';$('vw').scrollTop=0;showWeek(o[cur])};
 function push(list){
  if(!ready())return;var key=repKey(state),I=curInfo();
  var empty=list.every(function(i){return !ne(state.items[i].r).length&&!ne(state.items[i].t).length});
