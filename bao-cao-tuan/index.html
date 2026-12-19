@@ -65,7 +65,6 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div><div class="org">UBND XÃ LA LAY · PHÒNG VĂN HÓA – XÃ HỘI</div><h1>Báo cáo công tác tuần</h1></div>
  <div class="bar">
   <span id="progress" style="font-size:14px;color:#dbe5f2"></span>
-  <button class="btn" id="bSave">Lưu báo cáo</button>
   <button class="btn" id="bNext" title="Tạo báo cáo tuần kế tiếp, lấy nhiệm vụ tuần này làm nền cho phần kết quả">Tạo tuần kế tiếp</button>
   <button class="btn" id="bPrint">In / Lưu PDF</button>
   <button class="btn primary" id="bWord">Xuất Word</button>
@@ -87,19 +86,6 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
    <label class="f span3">Người ký (Trưởng phòng)<input id="signer" placeholder="Họ và tên"></label>
   </div>
   <div class="hint">Chỉ cần nhập tuần số, từ ngày và đến ngày. Các ô xám tự tính: tuần kế tiếp = tuần báo cáo + 1, ngày tháng cộng 7 ngày; ngày báo cáo = “Từ ngày” cộng 4 ngày (thứ Sáu nếu tuần bắt đầu từ thứ Hai). Số, ký hiệu văn bản để trống cho văn thư cấp.</div>
- </div>
- <div class="card">
-  <h2>Báo cáo đã lưu trên máy này</h2>
-  <div class="saved">
-   <select id="savedSel" aria-label="Danh sách báo cáo đã lưu"></select>
-   <button class="btn" id="bOpen">Mở</button>
-   <button class="btn" id="bDelSaved">Xóa bản lưu</button>
-   <button class="btn" id="bBackup">Sao lưu (.json)</button>
-   <button class="btn" id="bRestore">Khôi phục</button>
-   <button class="btn" id="bSample">Nạp dữ liệu mẫu</button>
-   <input type="file" id="fileIn" accept=".json,application/json" hidden>
-  </div>
-  <div class="hint">Dữ liệu tự lưu nháp trong trình duyệt của máy đang dùng, không gửi đi đâu. Nên bấm “Lưu báo cáo” khi xong và “Sao lưu” định kỳ.</div>
  </div>
  <div class="card" id="shareCard">
   <h2>Dùng chung trên Google Sheet</h2>
@@ -195,23 +181,16 @@ function renderList(k){var box=$(k==='r'?'listR':'listT');box.innerHTML='';var a
   del.onclick=function(){arr.splice(i,1);if(!arr.length)arr.push('');persist();renderAll()};
   row.appendChild(n);row.appendChild(ta);row.appendChild(del);it.appendChild(row);it.appendChild(w);box.appendChild(it);setW()})}
 function updateTabCount(){var bs=$('tabs').children;for(var i=0;i<bs.length;i++){var c=ne(state.items[i].r).length+ne(state.items[i].t).length;bs[i].querySelector('small').textContent='('+c+')'}}
-function renderSaved(){var sel=$('savedSel');sel.innerHTML='';var ks=Object.keys(db.reports).sort().reverse();
- if(!ks.length){var o=document.createElement('option');o.textContent='(chưa có báo cáo nào được lưu)';o.value='';sel.appendChild(o);return}
- ks.forEach(function(k){var r=db.reports[k],o=document.createElement('option');o.value=k;o.textContent='Tuần '+r.weekNo+' ('+r.from+' – '+r.to+')';sel.appendChild(o)})}
 function renderFields(){$('weekNo').value=state.weekNo;$('from').value=state.from;$('to').value=state.to;$('signer').value=state.signer||''}
-function renderAll(){renderFields();renderInfo();renderTabs();renderList('r');renderList('t');renderPreview();renderSaved()}
+function renderAll(){renderFields();renderInfo();renderTabs();renderList('r');renderList('t');renderPreview()}
 ['weekNo','from','to','signer'].forEach(function(id){$(id).oninput=function(){state[id]=this.value;renderInfo();renderPreview();persist()}});
 $('addR').onclick=function(){state.items[tab].r.push('');persist();renderList('r')};
 $('addT').onclick=function(){state.items[tab].t.push('');persist();renderList('t')};
-$('bSave').onclick=function(){var k=repKey(state);if(db.reports[k]&&!confirm('Đã có báo cáo tuần '+state.weekNo+' năm '+k.slice(0,4)+' được lưu. Ghi đè?'))return;db.reports[k]=JSON.parse(JSON.stringify(state));persist();renderSaved();toast('Đã lưu báo cáo tuần '+state.weekNo+' trên máy này.')};
-$('bOpen').onclick=function(){var k=$('savedSel').value;if(!k||!db.reports[k])return;state=JSON.parse(JSON.stringify(db.reports[k]));tab=0;persist();renderAll();toast('Đã mở báo cáo tuần '+state.weekNo+'.')};
-$('bDelSaved').onclick=function(){var k=$('savedSel').value;if(!k||!db.reports[k])return;if(!confirm('Xóa bản lưu tuần '+db.reports[k].weekNo+'? Không thể hoàn tác.'))return;delete db.reports[k];persist();renderSaved();toast('Đã xóa bản lưu.')};
 $('bNext').onclick=function(){var d=derived();if(d.nf==='…'||d.nw==='…'){toast('Cần nhập đúng tuần số và ngày (dd/mm/yyyy) trước.');return}
  if(!confirm('Tạo báo cáo tuần '+d.nw+'? Nhiệm vụ tuần này được chép sang phần kết quả để bạn cập nhật; phần nhiệm vụ để trống.'))return;
  var s=blank();s.weekNo=d.nw;s.from=d.nf;s.to=d.nt;s.signer=state.signer;
  s.items=state.items.map(function(x){var t=ne(x.t);return {r:t.length?t.slice():[''],t:['']}});
  state=s;tab=0;persist();renderAll();toast('Đã tạo tuần '+d.nw+'. Hãy cập nhật kết quả cụ thể cho từng nhiệm vụ.')};
-$('bSample').onclick=function(){if(!confirm('Thay nội dung đang soạn bằng dữ liệu mẫu tuần 48?'))return;state=sample();tab=0;persist();renderAll()};
 $('bPrint').onclick=function(){window.print()};
 $('bWord').onclick=function(){
  var head='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Báo cáo tuần '+esc(state.weekNo)+'</title>'
@@ -220,10 +199,6 @@ $('bWord').onclick=function(){
  var blob=new Blob(['\ufeff'+head+docHTML()+'</div></body></html>'],{type:'application/msword'});
  var d=parse(state.from),nm='BC_tuan_'+(state.weekNo||'x').replace(/[^0-9A-Za-z]/g,'')+'_'+(derived().rd==='…'?'':derived().rd.replace(/\//g,'.'))+'.doc';
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Đã tạo file '+nm+'. Mở bằng Word và kiểm tra lại trước khi trình ký.')};
-$('bBackup').onclick=function(){persist();var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sao_luu_bao_cao_vhxh.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
-$('bRestore').onclick=function(){$('fileIn').click()};
-$('fileIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d.reports!=='object')throw 0;
- Object.keys(d.reports).forEach(function(k){db.reports[k]=d.reports[k]});if(d.draft&&confirm('Thay nội dung đang soạn bằng bản nháp trong file sao lưu?')){state=d.draft;tab=0}persist();renderAll();toast('Đã khôi phục từ file sao lưu.')}catch(e){toast('File sao lưu không hợp lệ.')}};r.readAsText(f);this.value=''};
 
 /* ===== Dùng chung qua Google Sheet ===== */
 var WHO='bcvhxh.who',info={key:'',lv:{}};
