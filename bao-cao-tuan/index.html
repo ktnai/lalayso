@@ -106,7 +106,6 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div id="tabs" role="tablist"></div>
  <div class="card"><h2 id="hR"></h2><div class="hint" id="lvInfo"></div><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
  <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
- <div class="card" id="delCard"><button class="btn" id="bDelLv" style="background:#fff;color:#8a1f1f;border-color:#c98a8a;font-weight:600">Xóa toàn bộ nội dung lĩnh vực này trên Sheet</button><div class="hint">Xóa cả phần kết quả và nhiệm vụ tuần sau của lĩnh vực đang chọn, của tuần đang chọn, ngay trên Google Sheet. Không khôi phục được.</div></div>
  <div class="card" id="submitCard">
   <button class="btn" id="bSubmit">Lưu và gửi báo cáo</button>
   <div class="hint" id="submitMsg">Nhập xong phần của mình thì bấm nút này: nội dung các lĩnh vực đã nhập được lưu lên Google Sheet của Phòng. Cần chọn họ và tên ở khung “Người nhập báo cáo” phía trên.</div>
@@ -278,10 +277,6 @@ function push(list,del){
   if(e.j&&e.j.loi==='XUNG_DOT'){if(confirm(e.j.nguoi+' đã cập nhật lĩnh vực '+(NAMES[e.j.lv]||'')+' lúc '+fmtT(e.j.capNhat)+' sau lần bạn tải. Ghi đè nội dung của họ bằng nội dung đang soạn?\n\nChọn Hủy rồi bấm “Tải tuần này từ Sheet” để xem nội dung mới nhất.')){body.force=true;send()}else msg('Đã hủy gửi. Hãy tải từ Sheet để xem nội dung mới nhất.')}
   else msg('Không gửi được: '+e.message)})}
  send()}
-$('bDelLv').onclick=function(){
- if(!ready())return;var i=tab;
- if(!confirm('Xóa TOÀN BỘ nội dung lĩnh vực “'+NAMES[i]+'” của tuần '+state.weekNo+' trên Google Sheet (cả kết quả và nhiệm vụ tuần sau)?\n\nKhông khôi phục được.'))return;
- state.items[i]={r:[''],t:['']};persist();renderAll();push([i],true)};
 $('bSubmit').onclick=function(){
  var list=[];NAMES.forEach(function(n,i){if(ne(state.items[i].r).length||ne(state.items[i].t).length)list.push(i)});
  if(!window.BC_API||!list.length){if(!list.length){msg('Chưa có nội dung nào để gửi. Hãy nhập kết quả hoặc nhiệm vụ trước.');return}}
