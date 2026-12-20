@@ -106,6 +106,7 @@ label.f input,.ro{height:40px;padding:0 10px;border:1px solid #b9c3d1;border-rad
  <div id="tabs" role="tablist"></div>
  <div class="card"><h2 id="hR"></h2><div class="hint" id="lvInfo"></div><div id="listR" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addR" style="align-self:flex-start">+ Thêm nội dung kết quả</button></div>
  <div class="card"><h2 id="hT"></h2><div id="listT" style="display:flex;flex-direction:column;gap:14px"></div><button class="btn light" id="addT" style="align-self:flex-start">+ Thêm nhiệm vụ tuần sau</button></div>
+ <div class="card" id="delCard"><button class="btn" id="bDelLv" style="background:#fff;color:#8a1f1f;border-color:#c98a8a;font-weight:600">Xóa toàn bộ nội dung lĩnh vực này trên Sheet</button><div class="hint">Xóa cả phần kết quả và nhiệm vụ tuần sau của lĩnh vực đang chọn, của tuần đang chọn, ngay trên Google Sheet. Không khôi phục được.</div></div>
  <div class="card" id="submitCard">
   <button class="btn" id="bSubmit">Lưu và gửi báo cáo</button>
   <div class="hint" id="submitMsg">Nhập xong phần của mình thì bấm nút này: nội dung các lĩnh vực đã nhập được lưu lên Google Sheet của Phòng. Cần chọn họ và tên ở khung “Người nhập báo cáo” phía trên.</div>
@@ -265,18 +266,22 @@ $('bView').onclick=function(){
  var o=weekOpts(),sel=$('vwW');sel._w=o;sel.innerHTML='';var cur=0;
  o.forEach(function(w,i){var e=document.createElement('option');e.value=String(w.n);e.textContent='Tuần '+w.n+' ('+w.from.slice(0,5)+' – '+w.to+')';sel.appendChild(e);if(String(w.n)===String(parseInt(state.weekNo,10)))cur=i});
  sel.selectedIndex=cur;$('vw').style.display='block';$('vw').scrollTop=0;showWeek(o[cur])};
-function push(list){
+function push(list,del){
  if(!ready())return;var key=repKey(state),I=curInfo();
  var empty=list.every(function(i){return !ne(state.items[i].r).length&&!ne(state.items[i].t).length});
- if(empty&&!confirm('Phần gửi đang trống: nội dung các lĩnh vực này trên Sheet sẽ bị xóa. Tiếp tục?'))return;
+ if(empty&&!del&&!confirm('Phần gửi đang trống: nội dung các lĩnh vực này trên Sheet sẽ bị xóa. Tiếp tục?'))return;
  var muc=[],base={};
  list.forEach(function(i){['r','t'].forEach(function(k){muc.push({lv:i,loai:k,ds:ne(state.items[i][k])})});base[i]=(I.lv[i]&&I.lv[i].capNhat)||''});
  var body={viec:'luu',tuan:key,nguoi:$('who').value.trim(),meta:{weekNo:state.weekNo,from:state.from,to:state.to,signer:state.signer||''},muc:muc,base:base,force:false};
  msg('Đang gửi…');
- function send(){api(body).then(function(j){absorb(j.muc);persist();showLv();msg('Đã lưu và gửi báo cáo tuần '+state.weekNo+' ('+list.length+' lĩnh vực) lên Google Sheet lúc '+fmtT(new Date())+'.')}).catch(function(e){
+ function send(){api(body).then(function(j){absorb(j.muc);persist();showLv();msg(del?'Đã xóa nội dung lĩnh vực '+NAMES[list[0]]+' của tuần '+state.weekNo+' trên Google Sheet lúc '+fmtT(new Date())+'.':'Đã lưu và gửi báo cáo tuần '+state.weekNo+' ('+list.length+' lĩnh vực) lên Google Sheet lúc '+fmtT(new Date())+'.')}).catch(function(e){
   if(e.j&&e.j.loi==='XUNG_DOT'){if(confirm(e.j.nguoi+' đã cập nhật lĩnh vực '+(NAMES[e.j.lv]||'')+' lúc '+fmtT(e.j.capNhat)+' sau lần bạn tải. Ghi đè nội dung của họ bằng nội dung đang soạn?\n\nChọn Hủy rồi bấm “Tải tuần này từ Sheet” để xem nội dung mới nhất.')){body.force=true;send()}else msg('Đã hủy gửi. Hãy tải từ Sheet để xem nội dung mới nhất.')}
   else msg('Không gửi được: '+e.message)})}
  send()}
+$('bDelLv').onclick=function(){
+ if(!ready())return;var i=tab;
+ if(!confirm('Xóa TOÀN BỘ nội dung lĩnh vực “'+NAMES[i]+'” của tuần '+state.weekNo+' trên Google Sheet (cả kết quả và nhiệm vụ tuần sau)?\n\nKhông khôi phục được.'))return;
+ state.items[i]={r:[''],t:['']};persist();renderAll();push([i],true)};
 $('bSubmit').onclick=function(){
  var list=[];NAMES.forEach(function(n,i){if(ne(state.items[i].r).length||ne(state.items[i].t).length)list.push(i)});
  if(!window.BC_API||!list.length){if(!list.length){msg('Chưa có nội dung nào để gửi. Hãy nhập kết quả hoặc nhiệm vụ trước.');return}}
