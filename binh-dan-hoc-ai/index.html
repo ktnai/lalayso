@@ -22,7 +22,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.25;text-wrap:balance;margin:0}
 </head>
 <body>
 <style>.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1160px;margin:0 auto;padding:0 20px}.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#fff;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current="page"]{background:#e9a91c;color:#17261f}</style>
-<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../">LA LAY SỐ</a><a href="../binh-dan-hoc-ai/" aria-current="page">Bình dân học AI</a><a href="../dich-vu-cong/">Dịch vụ công</a><a href="../ban-do/">Bản đồ số</a><a href="../bao-cao/">Báo cáo</a><a href="../tthc/">Thủ tục</a><a href="../quan-ly-cong-viec/">Công việc</a><a href="../bao-cao-tuan/">Báo cáo tuần</a></nav></div>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../">LA LAY SỐ</a><a href="../binh-dan-hoc-ai/" aria-current="page">Bình dân học AI</a><a href="../dich-vu-cong/">Dịch vụ công</a><a href="../ban-do/">Bản đồ số</a><a href="../bao-cao/">Báo cáo</a><a href="../tthc/">Thủ tục</a><a href="../quan-ly-cong-viec/">Công việc</a></nav></div>
 
 <style>
 .top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
@@ -376,7 +376,140 @@ html:`<p>Cùng một công cụ AI, có người hỏi một câu là được c
 <div class="note"><strong>Ví dụ:</strong> “Bạn là chuyên gia truyền thông. Hãy viết lời kêu gọi người dân tham gia buổi tập huấn sử dụng điện thoại thông minh cho người cao tuổi, giọng văn gần gũi, khoảng 100 từ, chia thành 3 gạch đầu dòng.”</div>
 <div class="warn"><strong>Lưu ý an toàn:</strong> khi viết prompt, đừng đưa vào thông tin cá nhân, mật khẩu hay tài liệu nội bộ chưa công khai. Kết quả AI đưa ra cần được đọc lại, kiểm chứng và chỉnh cho đúng thực tế trước khi sử dụng.</div>
 <div class="note"><strong>Thông điệp:</strong> Hãy coi việc viết prompt như “dạy máy hiểu mình”: càng luyện nhiều, càng nhận được kết quả đúng ý.</div>
-<p><em>Đón xem bài tiếp theo: Bài 9 – Khám phá NotebookLM: “Trí tuệ nhân tạo” đồng hành cùng hành trình tri thức.</em></p>`}
+<p><em>Đón xem bài tiếp theo: Bài 9 – Khám phá NotebookLM: “Trí tuệ nhân tạo” đồng hành cùng hành trình tri thức.</em></p>`},
+{id:9,cat:'Công cụ AI',color:'#2f6f8f',date:'2026-12-20',read:6,title:'Khám phá NotebookLM: “Trí tuệ nhân tạo” đồng hành cùng hành trình tri thức',sum:'NotebookLM của Google: tải tài liệu lên để tóm tắt, hỏi đáp, tạo ghi chú; lý do nên dùng, bản miễn phí và Plus, các nhược điểm và lưu ý an toàn khi tải tài liệu.',
+html:`<p>Bà con có bao giờ ôm một đống tài liệu dày cộp định “cày” cho xong mà đọc mãi không hết? <strong>NotebookLM</strong> là trợ lý AI của Google giúp đọc, tóm tắt và trả lời câu hỏi ngay trên chính tài liệu của mình. Nội dung theo bài gốc (tháng 4/2025); tính năng và giới hạn có thể đã thay đổi.</p>
+<h2>1. NotebookLM là gì?</h2>
+<p>NotebookLM là trợ lý AI do Google phát triển để giúp hiểu và làm việc với tài liệu cá nhân. Mỗi “notebook” là một cuốn sổ tay theo từng chủ đề; bà con có thể tạo nhiều sổ tay. Truy cập tại <strong>notebooklm.google.com</strong>, đăng nhập bằng tài khoản Google.</p>
+<p>Bà con tải tài liệu lên (PDF, Google Docs, Slides, trang web, video, âm thanh…), AI sẽ:</p>
+<ul>
+<li>tóm tắt nội dung nhanh;</li>
+<li>trả lời câu hỏi dựa trên chính tài liệu đã tải lên;</li>
+<li>phân tích, giải thích, liên kết thông tin;</li>
+<li>gợi ý dàn bài, tóm tắt nghiên cứu, tạo nội dung từ tài liệu.</li>
+</ul>
+<div class="note"><strong>Điểm đặc biệt:</strong> NotebookLM chỉ dựa vào tài liệu bà con đưa, không lấy kiến thức “từ đâu đó” trên Internet, nên bám sát nội dung hơn. Dù vậy, bà con vẫn nên đối chiếu những chỗ quan trọng với tài liệu gốc.</div>
+<h2>2. Vì sao nên dùng?</h2>
+<ul>
+<li><strong>Quản lý tài liệu gọn:</strong> gom tài liệu cùng chủ đề vào một sổ tay.</li>
+<li><strong>Tìm kiếm nhanh:</strong> nhớ đoạn hay nhưng không nhớ nằm ở đâu thì nhờ AI tìm.</li>
+<li><strong>Tóm tắt nhanh:</strong> rút gọn tài liệu dài.</li>
+<li><strong>Hỏi đáp trực tiếp:</strong> hỏi bất cứ gì trong phạm vi tài liệu.</li>
+<li><strong>Làm việc nhóm:</strong> chia sẻ sổ tay cho người khác qua Gmail, phân quyền xem hoặc chỉnh sửa.</li>
+</ul>
+<p><strong>Ví dụ câu hỏi:</strong> “Tóm tắt giúp chương 2 và 3 của giáo trình này”; “Rút ra 3 điểm chính từ báo cáo doanh thu quý này”; “Đọc giúp hợp đồng này, có điều khoản nào bất lợi không?”.</p>
+<h2>3. Những chức năng đáng chú ý</h2>
+<ul>
+<li>Tạo sổ tay theo chủ đề, nhiều loại tệp: PDF, video, âm thanh, đường dẫn (URL); bài gốc nêu chưa đọc được tệp Excel.</li>
+<li>Tự động kết nối nội dung liên quan trong tài liệu, tự tạo ghi chú, dàn ý, dòng thời gian, câu hỏi thường gặp, sơ đồ tư duy.</li>
+<li>Góp ý bài viết: soi lỗi, gợi ý cách viết trôi chảy hơn.</li>
+<li>Chức năng “Khám phá”: tìm nguồn tài liệu trên Internet rồi thêm vào nguồn của sổ tay.</li>
+</ul>
+<h2>4. Miễn phí hay trả phí?</h2>
+<ul>
+<li><strong>Miễn phí:</strong> tối đa 50 tệp mỗi sổ tay, phù hợp học sinh, sinh viên, nhân viên văn phòng.</li>
+<li><strong>NotebookLM Plus:</strong> 300 tệp mỗi sổ tay, dành cho người dùng chuyên nghiệp, doanh nghiệp lớn.</li>
+</ul>
+<h2>5. Nhược điểm cần biết (theo bài gốc)</h2>
+<ul>
+<li>Tổng quan bằng âm thanh chưa hỗ trợ tiếng Việt.</li>
+<li>Chưa đọc được tệp Excel.</li>
+<li>Tệp PDF dạng quét (chụp từ giấy hoặc ảnh) có thể đọc chưa chính xác, nhảy chữ, thiếu đoạn; nên kiểm tra lại. PDF điện tử (sao chép được chữ) thì nhận dạng chính xác.</li>
+</ul>
+<div class="warn"><strong>Lưu ý an toàn:</strong> chỉ tải lên những tài liệu được phép chia sẻ. Không tải tài liệu mật, văn bản nội bộ chưa công khai hoặc dữ liệu cá nhân của người dân khi chưa có quy định cho phép.</div>
+<p><em>Đón xem bài tiếp theo: Bài 10 – Làm slide xịn trong 5 phút với Gamma AI.</em></p>`},
+{id:10,cat:'Công cụ AI',color:'#2f6f8f',date:'2026-12-20',read:6,title:'Làm slide xịn trong 5 phút với Gamma AI',sum:'Hướng dẫn 4 bước làm slide với Gamma: đăng nhập, nhờ AI tạo bản nháp, tùy chỉnh, trình chiếu và xuất; lợi ích và lưu ý kiểm tra nội dung trước khi dùng.',
+html:`<p>Làm slide thường tốn nhiều giờ chỉnh bố cục, font chữ, hình ảnh. <strong>Gamma</strong> là nền tảng AI giúp tạo bài thuyết trình, tài liệu hoặc trang web từ vài dòng mô tả. Nội dung theo bài gốc (tháng 4/2025); giao diện và gói dịch vụ có thể đã thay đổi.</p>
+<h2>1. Gamma là gì?</h2>
+<p>Gamma là nền tảng ứng dụng AI để tự động tạo slide thuyết trình, tài liệu trình bày hoặc trang đích (landing page). Bà con đưa “nguyên liệu” là ý tưởng, Gamma lo phần trình bày. Ví dụ: “Tôi cần slide giới thiệu sản phẩm trà sữa mới dành cho Gen Z” → Gamma tạo khoảng 10 trang có hình ảnh, nội dung, bố cục.</p>
+<h2>2. Cách làm slide với Gamma</h2>
+<h3>Bước 1. Vào Gamma và đăng nhập</h3>
+<p>Truy cập <strong>gamma.app</strong>, đăng ký bằng Gmail. Theo bài gốc, đăng ký miễn phí, không cần thẻ ngân hàng.</p>
+<h3>Bước 2. Nhờ AI tạo bản nháp</h3>
+<ul>
+<li>Bấm “Tạo mới AI”, chọn cách tạo: dán văn bản, tạo từ mô tả, hoặc nhập tệp/URL.</li>
+<li>Chọn loại nội dung: Thuyết trình, Trang web, Tài liệu hoặc Xã hội.</li>
+<li>Nhập mô tả càng chi tiết càng tốt. Ví dụ: “Tạo bài thuyết trình về tác động của AI trong ngành truyền thông, dành cho sinh viên năm cuối, giọng điệu hài hước và dễ hiểu.”</li>
+<li>Gamma mất khoảng 30–60 giây để tạo bản nháp.</li>
+</ul>
+<h3>Bước 3. Tùy chỉnh</h3>
+<ul>
+<li>Bấm vào nội dung để sửa chữ; nhấn dấu “+” để thêm hình ảnh hoặc dán liên kết hình.</li>
+<li>Kéo – thả để sắp xếp lại bố cục; thêm slide, chia cột, chèn biểu đồ, chèn video YouTube.</li>
+<li>Chọn Giao diện để đổi màu, phông chữ; chọn ảnh bìa; thêm logo, đổi nền cho đồng bộ nhận diện.</li>
+</ul>
+<h3>Bước 4. Trình chiếu và chia sẻ</h3>
+<ul>
+<li><strong>Trình chiếu:</strong> trình chiếu ngay trên Gamma.</li>
+<li><strong>Chia sẻ:</strong> lấy đường dẫn gửi người khác, giống Google Docs.</li>
+<li><strong>Xuất:</strong> tải về dạng PDF hoặc hình ảnh để in ấn, lưu trữ.</li>
+</ul>
+<h2>3. Vì sao nhiều người chọn Gamma?</h2>
+<ul>
+<li>Tiết kiệm thời gian: từ vài giờ xuống vài phút.</li>
+<li>Giao diện kéo – thả, không cần biết thiết kế.</li>
+<li>Nội dung gợi ý sát nhu cầu khi mô tả rõ.</li>
+<li>Dùng được cho nhiều dịp: lớp học, hội thảo, thuyết trình ý tưởng.</li>
+</ul>
+<div class="warn"><strong>Lưu ý khi dùng cho công việc:</strong> AI chỉ tạo bản nháp. Bà con cần tự kiểm tra số liệu, căn cứ, tên đơn vị, chính tả và hình ảnh trước khi trình chiếu. Với nội dung của cơ quan, không đưa thông tin nội bộ chưa công khai lên nền tảng trực tuyến khi chưa được phép.</div>
+<div class="note"><strong>Thông điệp:</strong> Khi AI làm phần nền, bà con là người quyết định nội dung và chịu trách nhiệm về kết quả.</div>
+<p><em>Đón xem bài tiếp theo: Bài 11 – Khám phá tri thức cùng AI: cuộc cách mạng trong tư duy tìm kiếm.</em></p>`},
+{id:11,cat:'Kỹ năng dùng AI',color:'#7a4fa0',date:'2026-12-20',read:5,title:'Khám phá tri thức cùng AI: cuộc cách mạng trong tư duy tìm kiếm',sum:'AI thay đổi cách tìm kiếm thông tin: từ gõ từ khóa sang đối thoại; các công cụ tìm kiếm AI; kỹ năng đặt câu hỏi đúng và nguyên tắc luôn kiểm chứng thông tin.',
+html:`<p>Google lâu nay là công cụ tìm kiếm quen thuộc, nhưng để tìm đúng thứ cần, ta thường phải đọc, lọc và kiên nhẫn. AI đang thay đổi cách tìm kiếm: bà con có thể trò chuyện, hỏi han và nhận câu trả lời đã được tóm gọn. Nội dung theo bài gốc (tháng 4/2025).</p>
+<h2>1. Từ “truy vấn” sang “đối thoại”</h2>
+<p>Thay vì nghĩ cách gõ từ khóa cho chuẩn, bà con có thể hỏi AI như hỏi một người bạn, ví dụ: “Phân tích giúp mình sự khác biệt giữa ChatGPT và Gemini, gạch đầu dòng cho dễ hiểu.” AI hiểu ngữ cảnh và trả về bản tóm tắt rõ ràng, không cần mở hàng chục trang.</p>
+<h2>2. AI không chỉ tìm mà còn phân tích, chọn lọc</h2>
+<p>Với một chủ đề rộng, tìm kiếm truyền thống trả về rất nhiều kết quả. AI có thể đọc, chắt lọc và tóm gọn thành bản dễ hiểu; có thể vẽ sơ đồ minh họa hoặc dịch sang ngôn ngữ khác theo yêu cầu.</p>
+<h2>3. Mở rộng tri thức cho người không chuyên</h2>
+<p>Bà con không cần là chuyên gia mới hiểu các chủ đề như biến đổi khí hậu. Hãy yêu cầu AI giải thích theo cách dễ hiểu, ví dụ: “Biến đổi khí hậu là gì? Kể cho mình nghe kiểu nói chuyện quán cà phê.”</p>
+<h2>4. Các công cụ tìm kiếm thế hệ mới</h2>
+<ul>
+<li><strong>ChatGPT</strong> có tích hợp web: trả lời cập nhật, gọn gàng.</li>
+<li><strong>Perplexity.ai:</strong> tìm thông tin kèm nguồn rõ ràng.</li>
+<li><strong>Bing + Copilot:</strong> tìm kiếm kèm hình, sơ đồ minh họa.</li>
+<li><strong>Claude</strong> (Anthropic): tóm tắt nhanh tài liệu dài.</li>
+</ul>
+<h2>5. Tư duy mới: từ “người tìm kiếm” thành “người chỉ đạo thông tin”</h2>
+<p>Kỹ năng quan trọng không còn chỉ là biết dùng Google mà là <strong>biết đặt câu hỏi đúng</strong>. Bà con dùng AI như công cụ để xây dựng hiểu biết của riêng mình.</p>
+<div class="warn"><strong>Luôn kiểm chứng thông tin:</strong> AI học từ dữ liệu và đôi khi vẫn nhầm lẫn hoặc đưa ra thông tin chưa được kiểm chứng. Với vấn đề quan trọng, hãy đối chiếu nhiều nguồn khác nhau và dùng tư duy phản biện của chính mình.</div>
+<div class="note"><strong>Thông điệp:</strong> Thay vì hỏi “AI có thay thế Google không?”, hãy hỏi “Mình đã sẵn sàng thay đổi tư duy tìm kiếm chưa?”. Kết hợp sự nhanh nhạy của AI với sự tỉnh táo của mình là cách dùng hiệu quả nhất.</div>
+<p><em>Đón xem bài tiếp theo: Bài 12 – Cảnh báo đỏ: Những cú lừa thời AI.</em></p>`},
+{id:12,cat:'An toàn số',color:'#b5493a',date:'2026-12-20',read:6,title:'Cảnh báo đỏ: Những cú lừa thời AI',sum:'Ba chiêu lừa đảo dùng AI: giả giọng người thân, video deepfake, chatbot “tình yêu”; cách phòng tránh và bốn lời khuyên để tự bảo vệ.',
+html:`<p>AI vừa là trợ thủ, vừa có thể bị kẻ xấu lợi dụng. Các chiêu lừa đảo mới tinh vi đến mức người rành công nghệ cũng có thể sập bẫy. Bài này điểm ba chiêu thường gặp theo bài gốc và cách phòng tránh. Các tình huống bên dưới là ví dụ minh họa trong bài gốc.</p>
+<h2>1. Giả giọng người thân bằng AI</h2>
+<p><strong>Chiêu trò:</strong> kẻ gian dùng AI tạo giọng nói hoặc tin nhắn giả mạo người thân, bạn bè, đồng nghiệp, kể chuyện khẩn cấp (kẹt ở sân bay, mất ví…) rồi nhờ chuyển tiền gấp.</p>
+<p><strong>Tình huống minh họa:</strong> một người nhận cuộc gọi từ “em gái” báo mất ví, nhờ chuyển 5 triệu đồng, chuyển ngay mà không kiểm tra; trong khi em gái đang ở nhà.</p>
+<ul>
+<li>Nhận tin nhắn hoặc cuộc gọi lạ: gọi lại vào số thật của người thân để xác minh.</li>
+<li>Hỏi một câu mà chỉ người thật biết; trả lời sai thì cúp máy.</li>
+<li>Không chuyển tiền khi chưa kiểm tra kỹ, kể cả khi giọng nói nghe rất thật.</li>
+</ul>
+<h2>2. Video deepfake</h2>
+<p><strong>Chiêu trò:</strong> dùng AI tạo video giả mạo, khuôn mặt và giọng nói như thật, để lừa đảo, tống tiền hoặc bôi nhọ.</p>
+<p><strong>Tình huống minh họa:</strong> một người làm nội dung trên mạng xã hội bị dựng video “chửi bới người hâm mộ”, video lan nhanh, bị chỉ trích; kẻ xấu còn đòi tiền để “xóa” video.</p>
+<ul>
+<li>Nhận video đáng ngờ: liên hệ trực tiếp người trong video để xác minh.</li>
+<li>Không trả tiền cho người đe dọa bằng video; báo cho cơ quan chức năng.</li>
+<li>Hạn chế đăng công khai hình ảnh, video cá nhân.</li>
+</ul>
+<h2>3. Chatbot “tình yêu”</h2>
+<p><strong>Chiêu trò:</strong> dùng chatbot AI đóng vai người yêu lý tưởng, nhắn tin ngọt ngào mỗi ngày; sau khi có lòng tin thì xin tiền, quà hoặc dụ đầu tư vào dự án “ma”.</p>
+<p><strong>Tình huống minh họa:</strong> một người quen “Mai” qua ứng dụng hẹn hò, sau một tháng được nhờ chuyển 20 triệu đồng chữa bệnh cho mẹ, chuyển xong thì đối phương biến mất.</p>
+<ul>
+<li>Người quen trên mạng xin tiền: đề nghị gặp trực tiếp hoặc gọi video; từ chối thì rất đáng ngờ.</li>
+<li>Đừng để cảm xúc lấn át lý trí.</li>
+<li>Kiểm tra ảnh đại diện bằng công cụ tìm kiếm hình ảnh như Google Lens để phát hiện ảnh giả.</li>
+</ul>
+<h2>4. Bốn lời khuyên để tự bảo vệ</h2>
+<ul>
+<li><strong>Cảnh giác:</strong> điều gì quá tốt để là thật (ứng dụng miễn phí, người yêu hoàn hảo, dự đoán trúng 100%) thường là bẫy.</li>
+<li><strong>Bảo vệ dữ liệu:</strong> không chia sẻ thông tin cá nhân, mật khẩu hoặc mã OTP với bất kỳ ai, kể cả “AI thân thiện”.</li>
+<li><strong>Cập nhật kiến thức</strong> về công nghệ AI và chiêu lừa mới qua nguồn tin cậy.</li>
+<li><strong>Bình tĩnh:</strong> thấy dấu hiệu đáng ngờ thì dừng lại, hít thở sâu rồi kiểm tra.</li>
+</ul>
+<div class="warn"><strong>Quy tắc 3 không:</strong> không vội chuyển tiền, không đọc mã OTP, không cung cấp mật khẩu. Kiểm tra bằng kênh khác trước khi làm theo yêu cầu. Khi nghi bị lừa, báo cho người thân và cơ quan chức năng ở địa phương.</div>
+<div class="note"><strong>Thông điệp:</strong> AI là “con dao hai lưỡi”. Kiến thức và sự tỉnh táo là cách bảo vệ tốt nhất; hãy chia sẻ bài này cho người thân, nhất là người lớn tuổi.</div>
+<p><em>Đón xem bài tiếp theo: Bài 13 – Rolly AI, trợ lý tài chính.</em></p>`}
 ];
 const FAQ=[
 ['Dùng AI có mất tiền không?','Nhiều trợ lý AI có bản miễn phí đủ dùng cho nhu cầu hằng ngày. Một số tính năng nâng cao cần trả phí. Bà con không cần mua gói trả phí để bắt đầu học.'],
@@ -406,7 +539,7 @@ function home(){return `<section class="hero"><div class="wrap"><div><span class
 <a class="step" href="#buoc-2" style="text-decoration:none;color:inherit"><b>Bước 2</b><h3>Cài ứng dụng thật</h3><p>Tải đúng ứng dụng từ kho chính thức.</p></a>
 <a class="step" href="#buoc-3" style="text-decoration:none;color:inherit"><b>Bước 3</b><h3>Hỏi cho đúng</h3><p>Áp dụng công thức hỏi 4 bước.</p></a>
 <a class="step" href="#buoc-4" style="text-decoration:none;color:inherit"><b>Bước 4</b><h3>Dùng an toàn</h3><p>Nhận biết lừa đảo, giữ kín thông tin.</p></a></div></section>
-<section class="sec"><h2>Bài học mới</h2><p class="lead">Nội dung do Phòng Văn hóa – Xã hội biên soạn. </p><div class="grid">${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,8).map(card).join('')}</div><p style="text-align:center;margin:22px 0 0"><a class="btn y" href="#bai-hoc">Xem tất cả bài học</a></p></section>
+<section class="sec"><h2>Bài học mới</h2><p class="lead">Nội dung do Phòng Văn hóa – Xã hội biên soạn. </p><div class="grid">${[...LESSONS].sort((a,b)=>b.id-a.id).slice(0,6).map(card).join('')}</div><p style="text-align:center;margin:22px 0 0"><a class="btn y" href="#bai-hoc">Xem tất cả bài học</a></p></section>
 <div style="height:40px"></div></div>`}
 function listing(title,desc,items,showTools){
  return `<div class="wrap"><div class="crumb"><a href="#trang-chu">Trang chủ</a> / ${esc(title)}</div><div class="head"><span class="eyebrow">Chuyên mục</span><h1>${esc(title)}</h1><p>${esc(desc)}</p><span class="pill">📘 ${items.length} bài viết</span></div>
@@ -840,7 +973,42 @@ const EX={
 {t:'tf',q:'Nếu kết quả AI chưa đúng ý, bà con nên bỏ cuộc vì AI không thể sửa lại.',a:false,e:'Sai. Bà con có thể yêu cầu viết lại, thêm bớt chi tiết hoặc làm rõ phần nào đó.'},
 {t:'tf',q:'Nên cung cấp ngữ cảnh như đối tượng, mục đích sử dụng và tình huống để AI hiểu rõ yêu cầu.',a:true,e:'Đúng. Ngữ cảnh đầy đủ giúp AI đưa ra câu trả lời chính xác hơn.'},
 {t:'mc',q:'Một prompt tốt thường nêu những yếu tố nào?',o:['Vai trò, nhiệm vụ, ngữ cảnh, giọng văn, độ dài và định dạng','Chỉ tên của người dùng','Chỉ một từ khóa duy nhất','Mật khẩu và số điện thoại'],e:'Từ các nguyên tắc của bài, prompt tốt nêu rõ vai trò, nhiệm vụ, ngữ cảnh, giọng văn, độ dài và định dạng.'},
-{t:'mc',q:'Khi viết prompt, điều nào sau đây là an toàn?',o:['Không đưa thông tin cá nhân, mật khẩu hay tài liệu nội bộ chưa công khai','Đưa mật khẩu để AI làm việc nhanh hơn','Đưa toàn bộ tài liệu nội bộ chưa công khai','Đưa số căn cước để AI nhớ'],e:'Không nhập thông tin cá nhân, mật khẩu hay tài liệu nội bộ; kết quả AI cần được kiểm chứng trước khi dùng.'}]
+{t:'mc',q:'Khi viết prompt, điều nào sau đây là an toàn?',o:['Không đưa thông tin cá nhân, mật khẩu hay tài liệu nội bộ chưa công khai','Đưa mật khẩu để AI làm việc nhanh hơn','Đưa toàn bộ tài liệu nội bộ chưa công khai','Đưa số căn cước để AI nhớ'],e:'Không nhập thông tin cá nhân, mật khẩu hay tài liệu nội bộ; kết quả AI cần được kiểm chứng trước khi dùng.'}],
+9:[
+{t:'mc',q:'NotebookLM là gì?',o:['Trợ lý AI của Google giúp hiểu và làm việc với tài liệu của chính mình','Một mạng xã hội','Một phần mềm chỉnh ảnh','Một trình duyệt web'],e:'NotebookLM là trợ lý AI do Google phát triển để giúp hiểu và làm việc với tài liệu cá nhân.'},
+{t:'mc',q:'Điểm đặc biệt của NotebookLM là gì?',o:['Chỉ dựa vào tài liệu người dùng cung cấp, không lấy kiến thức từ Internet','Luôn lấy thông tin từ mạng xã hội','Chỉ trả lời bằng hình ảnh','Không cần tài liệu nào'],e:'NotebookLM bám sát nội dung tài liệu bà con tải lên, nên hạn chế “chế” thông tin; vẫn nên đối chiếu chỗ quan trọng với tài liệu gốc.'},
+{t:'mc',q:'Truy cập NotebookLM bằng cách nào?',o:['Vào notebooklm.google.com, đăng nhập tài khoản Google','Chỉ cài được trên máy in','Đăng ký bằng thẻ ngân hàng','Gọi điện thoại cho Google'],e:'Truy cập notebooklm.google.com và đăng nhập bằng tài khoản Google.'},
+{t:'match',q:'Nối gói dịch vụ với giới hạn theo bài gốc',p:[['Miễn phí','Tối đa 50 tệp mỗi sổ tay'],['NotebookLM Plus','300 tệp mỗi sổ tay']],e:'Theo bài gốc (4/2025): bản miễn phí 50 tệp, Plus 300 tệp mỗi sổ tay.'},
+{t:'mc',q:'Nhược điểm nào được nêu trong bài?',o:['Chưa đọc được tệp Excel và PDF quét có thể đọc chưa chính xác','Không đọc được tệp PDF điện tử','Không tải được bất kỳ tệp nào','Không có bản miễn phí'],e:'Bài nêu: chưa đọc Excel, PDF quét có thể nhảy chữ hoặc thiếu đoạn, tổng quan âm thanh chưa hỗ trợ tiếng Việt.'},
+{t:'tf',q:'PDF điện tử (sao chép được chữ) được NotebookLM nhận dạng chính xác hơn PDF quét.',a:true,e:'Đúng. Với PDF quét nên kiểm tra lại nội dung.'},
+{t:'tf',q:'Mỗi sổ tay (notebook) chỉ dùng được cho một chủ đề duy nhất của cả tài khoản.',a:false,e:'Sai. Bà con có thể tạo nhiều sổ tay cho nhiều chủ đề khác nhau.'},
+{t:'mc',q:'Khi dùng NotebookLM cho công việc, điều nào là an toàn?',o:['Chỉ tải tài liệu được phép chia sẻ, không tải tài liệu mật hoặc dữ liệu cá nhân của người dân','Tải mọi tài liệu nội bộ lên','Tải cả mật khẩu cho tiện','Chia sẻ sổ tay công khai cho tất cả mọi người'],e:'Cần cân nhắc quyền chia sẻ tài liệu; không tải tài liệu mật hoặc dữ liệu cá nhân khi chưa có quy định cho phép.'}],
+10:[
+{t:'mc',q:'Gamma là gì?',o:['Nền tảng AI tạo slide, tài liệu trình bày hoặc trang web từ mô tả','Phần mềm diệt vi-rút','Trò chơi trực tuyến','Ứng dụng gọi điện'],e:'Gamma là nền tảng ứng dụng AI tự động tạo slide thuyết trình, tài liệu trình bày hoặc landing page.'},
+{t:'mc',q:'Truy cập Gamma ở địa chỉ nào?',o:['gamma.app','notebooklm.google.com','grok.com','gemini.google.com'],e:'Truy cập gamma.app và đăng ký bằng Gmail.'},
+{t:'match',q:'Nối bước làm slide với việc cần làm',p:[['Bước 1','Vào gamma.app và đăng nhập'],['Bước 2','Nhờ AI tạo bản nháp từ mô tả'],['Bước 3','Tùy chỉnh chữ, hình, bố cục, giao diện'],['Bước 4','Trình chiếu, chia sẻ hoặc xuất PDF/hình ảnh']],e:'Quy trình 4 bước: vào Gamma, nhờ AI tạo, tùy chỉnh, trình chiếu và xuất.'},
+{t:'mc',q:'Theo bài gốc, Gamma mất khoảng bao lâu để tạo bản nháp?',o:['Khoảng 30–60 giây','Khoảng 3 giờ','Khoảng 1 tuần','Phải chờ đến hôm sau'],e:'Bài gốc nêu Gamma mất khoảng 30–60 giây để tạo slide.'},
+{t:'mc',q:'Muốn tải slide về để in ấn hoặc lưu trữ thì dùng chức năng nào?',o:['Xuất (PDF hoặc hình ảnh)','Chia sẻ','Giao diện','Ảnh bìa'],e:'Nhấn Xuất để tải về dạng PDF hoặc hình ảnh; Chia sẻ để lấy đường dẫn.'},
+{t:'tf',q:'Mô tả càng chi tiết thì AI càng làm slide sát với ý muốn.',a:true,e:'Đúng. Bài gốc khuyên nhập mô tả tỉ mỉ.'},
+{t:'tf',q:'Slide do AI tạo ra không cần kiểm tra lại trước khi trình chiếu.',a:false,e:'Sai. Cần tự kiểm tra số liệu, căn cứ, tên đơn vị, chính tả và hình ảnh.'},
+{t:'mc',q:'Với nội dung của cơ quan, bà con nên làm gì khi dùng Gamma?',o:['Không đưa thông tin nội bộ chưa công khai lên khi chưa được phép','Đưa toàn bộ tài liệu nội bộ lên','Dùng chung tài khoản với người lạ','Không cần đọc lại'],e:'AI chỉ tạo bản nháp; bà con chịu trách nhiệm về nội dung và cần bảo mật thông tin nội bộ.'}],
+11:[
+{t:'mc',q:'Điểm khác chính giữa tìm kiếm truyền thống và tìm kiếm với AI là gì?',o:['Từ gõ từ khóa sang trò chuyện, hỏi đáp và nhận câu trả lời đã tóm gọn','AI không cần Internet','AI chỉ trả lời bằng hình ảnh','AI luôn đúng tuyệt đối'],e:'Với AI, bà con có thể hỏi như đang trò chuyện và nhận bản tóm tắt rõ ràng.'},
+{t:'match',q:'Nối công cụ với đặc điểm nêu trong bài',p:[['ChatGPT','Có tích hợp web, trả lời cập nhật, gọn gàng'],['Perplexity.ai','Tìm thông tin kèm nguồn rõ ràng'],['Bing + Copilot','Tìm kiếm kèm hình, sơ đồ minh họa'],['Claude','Tóm tắt nhanh tài liệu dài']],e:'Bài 11 giới thiệu bốn công cụ tìm kiếm thế hệ mới với điểm mạnh khác nhau.'},
+{t:'mc',q:'Kỹ năng quan trọng trong kỷ nguyên AI theo bài học là gì?',o:['Biết đặt câu hỏi đúng','Chỉ biết gõ từ khóa ngắn','Không cần suy nghĩ','Chỉ dùng một công cụ duy nhất'],e:'Bài nhấn mạnh: biết đặt câu hỏi đúng và coi AI như công cụ để xây dựng hiểu biết của mình.'},
+{t:'mc',q:'Nên yêu cầu AI giải thích chủ đề khó như thế nào để dễ hiểu?',o:['Nhờ giải thích theo cách đời thường, ví dụ “kể kiểu nói chuyện quán cà phê”','Chỉ hỏi bằng một từ','Yêu cầu dùng thuật ngữ chuyên ngành tối đa','Không nêu ngữ cảnh'],e:'Yêu cầu AI giải thích dễ hiểu giúp người không chuyên cũng nắm được chủ đề phức tạp.'},
+{t:'tf',q:'AI có thể tóm tắt, vẽ sơ đồ minh họa và dịch sang ngôn ngữ khác theo yêu cầu.',a:true,e:'Đúng. Đây là những việc AI hỗ trợ theo bài gốc.'},
+{t:'tf',q:'Thông tin AI đưa ra luôn chính xác nên không cần kiểm tra lại.',a:false,e:'Sai. AI đôi khi nhầm lẫn; cần đối chiếu nhiều nguồn, nhất là vấn đề quan trọng.'},
+{t:'mc',q:'Khi dùng AI để tra cứu thông tin quan trọng, bà con nên làm gì?',o:['Kiểm tra lại từ nhiều nguồn khác nhau','Tin ngay và chia sẻ','Chỉ dựa vào câu trả lời đầu tiên','Không cần nguồn'],e:'Kết hợp sự nhanh nhạy của AI với tư duy phản biện của chính mình.'}],
+12:[
+{t:'mc',q:'Chiêu “giả giọng người thân bằng AI” thường nhờ nạn nhân làm gì?',o:['Chuyển tiền gấp','Tải ứng dụng giải trí','Đi du lịch cùng','Gửi ảnh phong cảnh'],e:'Kẻ gian giả giọng người thân, kể chuyện khẩn cấp rồi nhờ chuyển tiền gấp.'},
+{t:'mc',q:'Nhận cuộc gọi “người thân” nhờ chuyển tiền gấp, việc đầu tiên nên làm là gì?',o:['Gọi lại vào số thật của người thân để xác minh','Chuyển tiền ngay vì giọng rất giống','Đọc mã OTP để chứng minh','Đăng lên mạng xã hội'],e:'Cần gọi lại số thật, hoặc hỏi một câu chỉ người thật biết; không chuyển tiền khi chưa kiểm tra.'},
+{t:'match',q:'Nối chiêu lừa đảo với cách phòng tránh',p:[['Giả giọng người thân','Gọi lại số thật, đặt câu hỏi chỉ người thật biết'],['Video deepfake','Liên hệ trực tiếp người trong video, không trả tiền cho kẻ đe dọa, báo cơ quan chức năng'],['Chatbot “tình yêu”','Đề nghị gặp trực tiếp hoặc gọi video, kiểm tra ảnh bằng Google Lens']],e:'Mỗi chiêu có cách kiểm tra riêng; điểm chung là không vội chuyển tiền.'},
+{t:'mc',q:'Deepfake là gì theo bài học?',o:['Video giả mạo do AI tạo, khuôn mặt và giọng nói giống như thật','Một ứng dụng diệt vi-rút','Một loại mật khẩu','Một trò chơi trực tuyến'],e:'Deepfake dùng AI tạo video giả mạo có thể dùng để lừa đảo, tống tiền, bôi nhọ.'},
+{t:'mc',q:'Người quen qua mạng xin tiền gấp, dù chưa gặp mặt, dấu hiệu nào đáng ngờ nhất?',o:['Từ chối gặp trực tiếp hoặc gọi video','Nhắn tin lịch sự','Có ảnh đại diện','Trả lời tin nhắn nhanh'],e:'Nếu đối phương từ chối gặp mặt hoặc gọi video mà vẫn xin tiền thì rất đáng ngờ.'},
+{t:'tf',q:'Có thể cung cấp mã OTP cho “AI thân thiện” vì nó không lừa người dùng.',a:false,e:'Sai. Không chia sẻ thông tin cá nhân, mật khẩu hoặc mã OTP với bất kỳ ai, kể cả “AI thân thiện”.'},
+{t:'tf',q:'Những điều quá tốt để là thật (miễn phí, hoàn hảo, trúng 100%) thường là bẫy.',a:true,e:'Đúng. Hãy cảnh giác như thám tử.'},
+{t:'mc',q:'Khi nghi ngờ bị lừa, bà con nên làm gì?',o:['Dừng lại, kiểm tra bằng kênh khác và báo người thân, cơ quan chức năng','Chuyển tiền để xác minh','Tiếp tục làm theo yêu cầu','Giữ im lặng, không nói với ai'],e:'Bình tĩnh dừng lại, kiểm tra bằng kênh khác; thông báo cho người thân và cơ quan chức năng.'}]
 };
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function exHTML(id){const L=EX[id];if(!L)return '<div class="empty">Bài tập củng cố của bài này đang được biên soạn.</div>';
