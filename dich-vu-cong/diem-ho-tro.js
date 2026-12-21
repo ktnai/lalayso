@@ -44,3 +44,4 @@ window.points=function(){
  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>poster(+b.dataset.p))};
 if((decodeURIComponent(location.hash.slice(1))||"").split("?")[0]==="diem-ho-tro")route();
 })();
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:".list a>.badge:not(.ok){display:none}"}));
