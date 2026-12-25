@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="muc-do.js"></script>
 <style>
 :root{--bg:#f3f6f8;--surface:#fff;--ink:#16232b;--muted:#566872;--line:#dbe3e8;--brand:#0f5e9c;--brand-ink:#fff;--green:#1d5a40;--accent:#e9a91c;--soft:#e7f0f7;--warn:#b5462b;--ok:#1f7a4a;
 --display:"Lexend","Segoe UI",system-ui,sans-serif;--body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color-scheme:light}
@@ -216,7 +217,8 @@ const _slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").r
 const TTHC=(()=>{const out=[],ids=new Set();const add=o=>{let id=o.id||_slug(o.ten),i=2;while(ids.has(id))id=(o.id||_slug(o.ten))+"-"+i++;ids.add(id);
   out.push(Object.assign({id,tu:"",uuTien:false,noiNop:"",trinhTu:[],hoSo:[],yeuCau:[],thoiHan:"",phi:"",mucDo:"",canCu:[],qdCongBo:"",duyet:false,ngayDuyet:""},o,{id}))};
   UU_TIEN.forEach(o=>add(Object.assign({uuTien:true},o)));Object.entries(DANH_MUC).forEach(([lv,a])=>a.forEach(ten=>add({lv,ten})));return out})();
-const LINH_VUC=[...new Set(TTHC.map(t=>t.lv))];
+TTHC.forEach(t=>{const v=window.MUC_DO_DVC&&window.MUC_DO_DVC[t.ten];if(v)t.mucDo=v==="F"?"DVCTT toàn trình":"DVCTT một phần"});
+  const LINH_VUC=[...new Set(TTHC.map(t=>t.lv))];
 /* ===================================================================== */
 
 const $=s=>document.querySelector(s),app=$("#app");
@@ -286,6 +288,7 @@ function listPage(p){
       <div><label for="st" style="margin-top:0">Nội dung</label><select id="st"><option value="">Tất cả</option><option value="ok" ${st==="ok"?"selected":""}>Đã rà soát</option><option value="cho" ${st==="cho"?"selected":""}>Chờ rà soát</option></select></div>
       <button class="btn">Tra cứu</button></div></form>
   <div class="note" style="font-size:15px">Danh mục tên thủ tục cấp xã dùng để <b>tham khảo, tra cứu nhanh</b>; đang được Trung tâm Phục vụ hành chính công xã đối chiếu với quyết định công bố thủ tục hành chính của Chủ tịch UBND tỉnh Quảng Trị. Thông tin chính thức: <a href="${CFG.dvc}" target="_blank" rel="noopener">Cổng Dịch vụ công quốc gia</a>.</div>
+  <div class="note" style="font-size:15px">Cột <b>Mức độ DVC</b> lấy tham khảo từ Cổng Dịch vụ công quốc gia (tra ngày 21/12/2026), chưa phải xác nhận của Trung tâm PVHCC xã; thủ tục chưa tra được giữ “Chờ rà soát”.</div>
   <div class="tt-layout">
    <div class="card" style="margin-top:0;padding:0;overflow:hidden">
     <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${k||lv||st?`Kết quả: ${r.length} thủ tục`:"Danh sách thủ tục hành chính"}</b><span class="pending" style="font-style:normal">Trang ${cur}/${pages}</span></div>
@@ -514,5 +517,6 @@ function route(){
   window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 </script>
+  <script src="thon.js"></script><script src="diem-ho-tro.js"></script>
 </body>
 </html>
