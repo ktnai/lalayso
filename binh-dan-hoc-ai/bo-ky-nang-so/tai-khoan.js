@@ -91,11 +91,10 @@ const hoso=()=>{const h=TK.hs,kq=h.ketQua||{},K=api.keys(),n=K.filter(k=>kq[k]&&
 ${cho?`<p class="tkw">Có ${cho} kết quả chưa gửi lên được. Trang sẽ tự gửi lại khi có mạng.</p>`:''}${loi()}<div class="act"><a class="btn" href="#trang-chu">Học tiếp</a>${TK.qt?'<a class="btn" href="#thong-ke">Xem thống kê</a>':''}<button class="btn l" data-tk="sua">Sửa thông tin</button><button class="btn l" data-tk="ra">Đăng xuất</button></div>
 <h2>Rút lại đồng ý</h2><p>Bạn có thể xóa tài khoản bất cứ lúc nào. Thông tin đăng ký và toàn bộ kết quả sẽ bị xóa, không lấy lại được.</p><p id="xoa"><button class="lk do2" data-tk="xoa">Xóa tài khoản và dữ liệu</button></p>`};
 const tb=()=>`<div class="w tk"><h1>Thông báo xử lý dữ liệu cá nhân</h1>${tbn()}</div>`;
-const tbn=()=>`<p class="tkw">Dự thảo, chờ người có thẩm quyền duyệt.</p>
-<h2>Thu thập những gì</h2><ul><li>Bắt buộc: họ và tên, thôn, đối tượng, nhóm tuổi, địa chỉ email của tài khoản Google, điểm và thời điểm làm bài kiểm tra. Người dưới 16 tuổi có thêm họ tên cha, mẹ hoặc người giám hộ.</li><li>Không bắt buộc: trường, lớp hoặc đơn vị; số điện thoại.</li><li>Không thu số căn cước, ngày sinh, địa chỉ chi tiết, ảnh, mật khẩu Google.</li></ul>
+const tbn=()=>`<h2>Thu thập những gì</h2><ul><li>Bắt buộc: họ và tên, thôn, đối tượng, nhóm tuổi, địa chỉ email của tài khoản Google, điểm và thời điểm làm bài kiểm tra. Người dưới 16 tuổi có thêm họ tên cha, mẹ hoặc người giám hộ.</li><li>Không bắt buộc: trường, lớp hoặc đơn vị; số điện thoại.</li><li>Không thu số căn cước, ngày sinh, địa chỉ chi tiết, ảnh, mật khẩu Google.</li></ul>
 <h2>Dùng để làm gì</h2><ul><li>Tạo tài khoản, lưu kết quả, quản lý và thống kê việc học.</li><li>Gọi, nhắn hỗ trợ học tập, chỉ khi bạn đồng ý riêng.</li></ul>
 <h2>Ai quản lý, lưu ở đâu</h2><p>Bên quản lý: ${esc(C.donViQuanLy)}. Dữ liệu lưu trên dịch vụ Firebase của Google, máy chủ đặt ngoài Việt Nam. Chỉ bạn và người quản trị được giao xem được.</p>
-<h2>Lưu bao lâu</h2><p>Đến khi bạn xóa tài khoản hoặc chương trình kết thúc. [Chờ xác nhận thời hạn cụ thể]</p>
+<h2>Lưu bao lâu</h2><p>${esc(C.thoiHan)}, hoặc sớm hơn nếu bạn xóa tài khoản.</p>
 <h2>Quyền của bạn</h2><p>Bạn được biết, xem, sửa, xóa dữ liệu của mình và rút lại đồng ý. Việc sửa và xóa làm ngay ở trang <a href="#tai-khoan">Tài khoản</a>. Người đại diện theo pháp luật thực hiện các quyền này thay cho trẻ em. Cần giúp, gọi ${esc(C.lienHe)}.</p>`;
 /* gộp điểm trên tài khoản vào trạng thái của trang */
 const hop=()=>{const S=api.S(),kq=TK.hs.ketQua||{};for(const k in kq){S[k]=S[k]||{};S[k].best=Math.max(S[k].best||0,kq[k].diem)}api.luu();day()};
