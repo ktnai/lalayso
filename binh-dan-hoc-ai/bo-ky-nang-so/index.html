@@ -46,9 +46,9 @@ nav.menu a:hover{background:var(--soft)}nav.menu a[aria-current="page"]{color:va
 
 <style>
 .top h1,.top a{line-height:1.25}.logo span{line-height:1.5}.logo b{display:inline-block}.ps a,nav.menu a{flex:none}
-.sub{border-bottom:1px solid var(--line);font-size:15px}.sub .w{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;min-height:46px}.sub a{font-weight:600;padding:8px 0}.sub a.dl{background:#1d5a40;color:#fff;text-decoration:none;border-radius:8px;padding:6px 14px;margin:5px 0}.sub a.dl:hover{background:#17472f}.sub span{margin-left:auto;color:var(--mut)}
+.sub{border-bottom:1px solid var(--line);font-size:15px}.sub .w{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;min-height:46px}.sub a{font-weight:600;padding:8px 0}.sub a.dl{background:#1d5a40;color:#fff;text-decoration:none;border-radius:8px;padding:6px 14px;margin:5px 0}.sub a.dl:hover{background:#17472f}.sub span{color:var(--mut)}#prog{margin-left:auto}#ai:empty{display:none}#ai{display:flex;gap:16px}#ai a{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
-<div class="sub"><div class="w"><a href="#trang-chu">Mục lục giáo trình</a><a class="dl" href="Giao-trinh-Binh-dan-hoc-AI-xa-La-Lay.pdf" download title="Tệp PDF, 188 trang, 3,0 MB">Tải giáo trình</a><span id="prog"></span></div></div>
+<div class="sub"><div class="w"><a href="#trang-chu">Mục lục giáo trình</a><a class="dl" href="Giao-trinh-Binh-dan-hoc-AI-xa-La-Lay.pdf" download title="Tệp PDF, 188 trang, 3,0 MB">Tải giáo trình</a><span id="prog"></span><span id="ai"></span></div></div>
 <main id="app"><p class="w" style="padding-block:40px">Đang mở giáo trình…</p></main>
 <style>
 .hero{background:#dcebe0 url(../../anh/hero.jpg) center 60%/cover;color:#17261f}
@@ -98,6 +98,18 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   <div><h3>Chuyên mục</h3><ul style="padding-left:18px;margin:0"><li><a href="../#bai-hoc">Bình dân học AI</a></li><li><a href="../#an-toan">An toàn số</a></li><li><a href="../#hoi-dap">Hỏi đáp</a></li><li><a href="../#lien-he">Liên hệ, hỗ trợ</a></li><li><a href="./">Bộ kỹ năng số</a></li></ul></div>
   <p class="copy">Bản mẫu thử nghiệm, chờ lãnh đạo UBND xã cho ý kiến trước khi đưa vào sử dụng.</p>
 </div></footer>
+<style>
+.tkb{border:2px solid var(--gold);border-radius:10px;padding:6px 24px 20px;margin-top:44px;scroll-margin-top:110px}.tkb h2{margin:16px 0 6px}
+.tk{padding-block:30px 70px}.tk>*{max-width:760px}.tk .tkb{margin-top:16px}#tke>*{max-width:none}.tk h1{font-size:clamp(27px,4.4vw,36px);margin:4px 0 14px}.tk h2{font-size:23px;margin:30px 0 8px}
+.tk table{border-collapse:collapse;width:100%;font-size:16px}.tk th{background:var(--navy);color:#fff;text-align:left}.tk th,.tk td{padding:9px 11px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.cuon{overflow-x:auto}
+.tk dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 18px}.tk dt{color:var(--mut)}.tk dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#tkf>label,#tkf .hai>label,#ph>label:not(.t){display:block;font-weight:600;margin-top:14px}#tkf i{font-weight:400;font-style:normal;color:var(--mut)}#tkf input:not([type=radio]):not([type=checkbox]),#tkf select{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-weight:400;font-size:16px}
+#tkf details{margin:8px 0 0 30px}#tkf summary{color:var(--acc);cursor:pointer;padding:6px 0}#tkf details h2{font-size:18px;margin:14px 0 4px}#tkf .hai{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:end}#tkf fieldset{border:0;padding:0;margin:14px 0 0}#tkf legend{font-weight:600;padding:0}#tkf .t{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:10px}#tkf .t input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--navy)}#tkf [hidden]{display:none!important}
+.lk{border:0;background:none;color:var(--acc);text-decoration:underline;padding:6px 2px}.do2{color:var(--red)}.btn.do3{background:#a63d23}.tkl{color:var(--red);font-weight:600}.tkl:empty{display:none}.tkw{background:var(--pan);border-radius:8px;padding:12px 16px}
+.thu{border:0;border-radius:12px;padding:20px 24px;max-width:420px;background:var(--bg);color:var(--ink)}.thu::backdrop{background:rgba(0,0,0,.5)}.thu h2{margin:0}.thu .btn{display:block;width:100%;text-align:left;margin-top:10px}.thu small{display:block;font-weight:400;color:var(--mut)}
+@media(max-width:560px){#tkf .hai{grid-template-columns:1fr}.tkb{padding-inline:16px}.tk th,.tk td{padding:8px 7px;font-size:15px}#prog{margin-left:0}}
+</style>
+<script src="cau-hinh.js"></script><script src="tai-khoan.js"></script>
 <script>
 {
 const KEY='lalay-giao-trinh-v1',PASS=70,ROOT='../#';
@@ -105,7 +117,7 @@ let D=[],S={};
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(TK.khoa(KEY),JSON.stringify(S))}catch(e){}};
 const best=k=>S[k]&&S[k].best;
 // văn bản đơn giản -> HTML
 const md=t=>{const L=t.split('\n');let h='',i=0;
@@ -122,7 +134,7 @@ const md=t=>{const L=t.split('\n');let h='',i=0;
 const shuf=(a,seed)=>{a=[...a];let s=seed;for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=Math.floor(s/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const right=(q,a)=>q.t=='mc'?a===0:q.t=='match'?!!a&&q.p.every((p,i)=>a[i]===p[1]):a===q.a;
 const full=(q,a)=>q.t=='match'?!!a&&q.p.every((p,i)=>a[i]):a!==undefined;
-const quiz=(k,Q,title)=>{const st=S[k]=S[k]||{};st.seed=st.seed||1+Math.floor(Math.random()*1e6);st.a=st.a||{};const dn=st.done;let ok=0;
+const quiz=(k,Q,title)=>{if(!TK.ok)return TK.cong(Q.length);const st=S[k]=S[k]||{};st.seed=st.seed||1+Math.floor(Math.random()*1e6);st.a=st.a||{};const dn=st.done;let ok=0;
   const h=Q.map((q,n)=>{const a=st.a[n],r=right(q,a);if(r)ok++;let b='';
     if(q.t=='match'){const op=shuf(q.p.map(p=>p[1]),st.seed+n);b=q.p.map((p,i)=>`<label class="m"><span>${esc(p[0])}</span><select data-n="${n}" data-i="${i}" ${dn?'disabled':''}><option value="">Chọn ý phù hợp</option>${op.map(o=>`<option ${a&&a[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select><small>${a&&a[i]&&a[i].length>40?esc(a[i]):''}</small></label>${dn&&!(a&&a[i]===p[1])?`<p class="ex">Đáp án: ${esc(p[1])}</p>`:''}`).join('')}
     else{const op=q.t=='mc'?shuf(q.o.map((o,i)=>[o,i]),st.seed+n):q.t=='yn'?[['Có',true],['Không',false]]:[['Đúng',true],['Sai',false]];
@@ -146,13 +158,13 @@ const home=()=>{const K=keys(),nx=K.find(k=>!(best(k)>=PASS))||K[0],any=K.some(k
 const nav=k=>{const K=keys(),i=K.indexOf(k),nm=x=>x[0]=='k'?'Kiểm tra chương '+x.slice(1):'Bài '+x.slice(1).replace('-','.');return `<div class="act">${i>0?`<a class="btn l" href="#${K[i-1]}">Trước: ${nm(K[i-1])}</a>`:''}${i<K.length-1?`<a class="btn" href="#${K[i+1]}">Tiếp: ${nm(K[i+1])}</a>`:'<a class="btn" href="#trang-chu">Về mục lục</a>'}</div>`};
 const side=(c,k)=>`<nav class="side" aria-label="Các bài trong chương"><h2>Chương ${c.n}. ${esc(c.t)}</h2><ul class="ls">${c.L.map((l,i)=>item(c,l,i,k=='b'+c.n+'-'+(i+1))).join('')}${test(c,k=='k'+c.n)}</ul></nav>`;
 const find=k=>{let m;if(m=/^b(\d+)-(\d+)$/.exec(k)){const c=D[m[1]-1],l=c&&c.L[m[2]-1];return l&&{c,l,i:+m[2],q:l.q}}if(m=/^k(\d+)$/.exec(k)){const c=D[m[1]-1];return c&&{c,q:c.k}}};
-const page=k=>{const f=find(k);if(!f)return home();const{c,l,i}=f;let b;
+const page=k=>{const tr=TK.trang(k);if(tr){app.innerHTML=tr;return}const f=find(k);if(!f)return home();const{c,l,i}=f;let b;
   if(l){const src=l.at?`<a href="${ROOT}at-${l.at}">An toàn số, bài ${l.at}</a>`:l.src.map(s=>`<a href="${ROOT}bai-${s[0]}">Bài ${s[0]}. ${esc(s[1])}</a>`).join('; ');
     b=`<p class="kick">Chương ${c.n}, bài ${c.n}.${i}</p><h1>${esc(l.t)}</h1><div class="goal"><b>Học xong bài này, bạn có thể</b><ul>${l.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${l.s.map(x=>`<h2>${esc(x[0])}</h2>${md(x[1])}`).join('')}<div class="do"><h2>Thực hành</h2>${md(l.do)}</div><p class="src">Biên soạn từ: ${src}</p>${quiz(k,l.q,'Kiểm tra bài '+c.n+'.'+i)}`}
   else b=`<p class="kick">Chương ${c.n}</p><h1>Kiểm tra chương: ${esc(c.t)}</h1><p>Các câu đầu là tình huống vận dụng. Nên học hết các bài trong chương trước khi làm.</p>${quiz(k,c.k,'Đề kiểm tra chương '+c.n)}`;
   app.innerHTML=`<div class="w les">${side(c,k)}<article class="body">${b}${nav(k)}</article></div>`};
 const cur=()=>location.hash.slice(1);
-const prog=()=>{const K=keys();document.getElementById('prog').textContent=`Đã đạt ${K.filter(k=>best(k)>=PASS).length}/${K.length} bài kiểm tra`};
+const prog=()=>{const K=keys();document.getElementById('ai').innerHTML=TK.dau();document.getElementById('prog').textContent=!TK.ok?'':`Đã đạt ${K.filter(k=>best(k)>=PASS).length}/${K.length} bài kiểm tra`};
 const go=()=>{page(cur());prog();scrollTo(0,0)};
 app.addEventListener('change',e=>{const t=e.target,n=t.dataset.n;if(n===undefined)return;const st=S[cur()];if(t.dataset.i!==undefined){st.a[n]=st.a[n]||{};st.a[n][t.dataset.i]=t.value;t.nextElementSibling.textContent=t.value.length>40?t.value:''}else st.a[n]=t.value=='true'?true:t.value=='false'?false:+t.value;t.closest('.q').classList.remove('miss');save()});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -160,12 +172,13 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
   const k=b.dataset.send||b.dataset.again;if(!k)return;const st=S[k],Q=find(k).q;
   if(b.dataset.send){const ms=Q.map((q,n)=>full(q,st.a[n])?-1:n).filter(n=>n>=0);
     if(ms.length){ms.forEach(n=>document.getElementById('q'+n).classList.add('miss'));document.getElementById('note').textContent=`Còn ${ms.length} câu chưa trả lời: ${ms.map(n=>n+1).join(', ')}.`;document.getElementById('q'+ms[0]).scrollIntoView({block:'center'});return}
-    const p=Math.round(Q.filter((q,n)=>right(q,st.a[n])).length/Q.length*100);st.done=1;st.best=Math.max(st.best||0,p)}
+    const p=Math.round(Q.filter((q,n)=>right(q,st.a[n])).length/Q.length*100);st.done=1;st.best=Math.max(st.best||0,p);TK.ghi(k,p)}
   else{st.done=0;st.a={};st.seed=0}
   save();page(k);prog();document.getElementById(b.dataset.send?'res':'kiem-tra').scrollIntoView({block:'start'})});
 addEventListener('hashchange',go);
-const start=()=>{try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  fetch('giao-trinh.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;go()}).catch(()=>{app.innerHTML='<p class="w" style="padding-block:40px">Chưa tải được nội dung giáo trình. Kiểm tra kết nối mạng rồi mở lại trang.</p>'})};
+const nap=()=>{S={};try{S=JSON.parse(localStorage.getItem(TK.khoa(KEY)))||{}}catch(e){}};
+const start=()=>{nap();
+  fetch('giao-trinh.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;go();TK.mo({khoaGoc:KEY,dat:PASS,keys,chuong:()=>D,nap,S:()=>S,luu:save,ve:()=>{const y=scrollY;page(cur());prog();scrollTo(0,y)}})}).catch(()=>{app.innerHTML='<p class="w" style="padding-block:40px">Chưa tải được nội dung giáo trình. Kiểm tra kết nối mạng rồi mở lại trang.</p>'})};
 start();
 {const m=document.querySelector('nav.menu'),a=m.querySelector('[aria-current]');m.scrollLeft=a.offsetLeft+a.offsetWidth}
 }
