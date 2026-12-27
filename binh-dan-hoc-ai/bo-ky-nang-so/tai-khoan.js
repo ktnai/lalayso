@@ -50,6 +50,7 @@ const TK=window.TK={
   khoa:k=>TK.on?`${k}-${TK.user?TK.user.uid:'khach'}`:k,
   /* api: keys(), chuong(), dat, nap() nạp trạng thái theo người dùng, S() trạng thái, luu(), ve() vẽ lại */
   async mo(a){api=a;ve=a.ve;if(!TK.on)return;
+    if(XT)document.querySelectorAll('a[href="./"]').forEach(x=>x.href='./?xem-truoc'); /* giữ chế độ xem trước khi bấm menu */
     try{B=C.thu?gia():await fire()}catch(e){TK.loi=true;TK.san=true;ve();return}
     B.watch(async u=>{TK.user=u;TK.hs=null;TK.loi=false;TK.laQT=false;TK.chan=false;edit=false;
       if(u)try{[TK.hs,TK.laQT]=await Promise.all([B.read(u.uid),B.laQT()]);TK.chan=XT&&!TK.laQT;if(TK.hs&&!TK.hs.dongY)TK.hs=null}catch(e){TK.loi=true}
@@ -64,7 +65,7 @@ const TK=window.TK={
     if(TK.chan)return khung(`<h2>Chưa mở đăng ký</h2><p>Tính năng này đang được chạy thử nội bộ.</p><div class="act"><button class="btn l" data-tk="ra">Đăng xuất</button></div>`);
     return phieu()},
   dau(){ /* góc phải thanh phụ */
-    if(!TK.on||!TK.san||TK.loi)return'';return TK.user?`${TK.qt?'<a href="#thong-ke">Thống kê</a>':''}<a href="#tai-khoan">${esc((TK.hs||TK.user).ten||'Tài khoản')}</a>`:'<a href="#tai-khoan">Đăng nhập</a>'},
+    if(!TK.on||!TK.san||TK.loi)return'';return TK.user?`${TK.qt?'<a class="tkq" href="#thong-ke">Thống kê</a>':''}<a href="#tai-khoan">${esc((TK.hs||TK.user).ten||'Tài khoản')}</a>`:'<a href="#tai-khoan">Đăng nhập</a>'},
   trang(k){if(!TK.on)return null;
     if(k=='thong-bao')return tb();
     if(k=='tai-khoan')return`<div class="w tk"><h1>Tài khoản học tập</h1>${!TK.ok||edit?TK.san&&TK.user&&!TK.loi&&!TK.chan?phieu():TK.cong2():hoso()}</div>`;
@@ -87,7 +88,7 @@ const phieu=()=>{const h=TK.hs||{ten:C.thu?'':TK.user.ten};return khung(`<h2>${T
 ${loi()}<div class="act"><button class="btn">${TK.hs?'Lưu thay đổi':'Hoàn tất đăng ký'}</button>${TK.hs?'<button type="button" class="btn l" data-tk="thoi">Thôi</button>':''}</div></form>`)};
 const hoso=()=>{const h=TK.hs,kq=h.ketQua||{},K=api.keys(),n=K.filter(k=>kq[k]&&kq[k].diem>=api.dat).length,cho=Object.keys(ls.get('lalay-cho-'+TK.user.uid)||{}).length;
   return`<dl><dt>Họ và tên</dt><dd>${esc(h.ten)}</dd><dt>Tài khoản Google</dt><dd>${esc(TK.user.email)}</dd><dt>Thôn</dt><dd>${esc(h.thon)}</dd><dt>Đối tượng</dt><dd>${esc(h.doiTuong)}</dd>${h.donVi?`<dt>Đơn vị</dt><dd>${esc(h.donVi)}</dd>`:''}${h.sdt?`<dt>Điện thoại</dt><dd>${esc(h.sdt)}</dd>`:''}${h.phuHuynh?`<dt>Người giám hộ</dt><dd>${esc(h.phuHuynh)}</dd>`:''}<dt>Đã đạt</dt><dd>${n}/${K.length} bài kiểm tra</dd></dl>
-${cho?`<p class="tkw">Có ${cho} kết quả chưa gửi lên được. Trang sẽ tự gửi lại khi có mạng.</p>`:''}${loi()}<div class="act"><a class="btn" href="#trang-chu">Học tiếp</a><button class="btn l" data-tk="sua">Sửa thông tin</button><button class="btn l" data-tk="ra">Đăng xuất</button></div>
+${cho?`<p class="tkw">Có ${cho} kết quả chưa gửi lên được. Trang sẽ tự gửi lại khi có mạng.</p>`:''}${loi()}<div class="act"><a class="btn" href="#trang-chu">Học tiếp</a>${TK.qt?'<a class="btn" href="#thong-ke">Xem thống kê</a>':''}<button class="btn l" data-tk="sua">Sửa thông tin</button><button class="btn l" data-tk="ra">Đăng xuất</button></div>
 <h2>Rút lại đồng ý</h2><p>Bạn có thể xóa tài khoản bất cứ lúc nào. Thông tin đăng ký và toàn bộ kết quả sẽ bị xóa, không lấy lại được.</p><p id="xoa"><button class="lk do2" data-tk="xoa">Xóa tài khoản và dữ liệu</button></p>`};
 const tb=()=>`<div class="w tk"><h1>Thông báo xử lý dữ liệu cá nhân</h1>${tbn()}</div>`;
 const tbn=()=>`<p class="tkw">Dự thảo, chờ người có thẩm quyền duyệt.</p>
