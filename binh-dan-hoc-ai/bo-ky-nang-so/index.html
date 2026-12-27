@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ kỹ năng số – Giáo trình Bình dân học AI xã La Lay</title>
+<link rel="icon" type="image/png" href="../../anh/favicon.png">
+<meta name="description" content="Giáo trình Bình dân học AI xã La Lay: 11 chương, 61 bài, có bài kiểm tra tự chấm sau mỗi bài và mỗi chương.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1713);--surface:light-dark(#fff,#16211b);--ink:light-dark(#17261f,#e6eee9);--mut:light-dark(#53645b,#9fb1a7);--muted:var(--mut);--navy:#1d5a40;--brand:light-dark(#1d5a40,#5cc493);--acc:var(--brand);--accent:#e9a91c;--line:light-dark(#d3dcd4,#2c3e34);--pan:light-dark(#e6efe8,#1c2c23);--soft:var(--pan);--gold:#e9a91c;--warn:#b5462b;--red:light-dark(#a63d23,#f2a08a);--ok:light-dark(#0f6b3e,#7fd9a8);--okb:light-dark(#d5efdf,#12352a);--nob:light-dark(#fbe7e1,#3d221b);--display:"Lexend","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",sans-serif;line-height:1.25;text-wrap:balance}
+a{color:var(--acc)}.w,.wrap{max-width:1160px;margin:auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-block;min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+.btn.l{background:var(--pan);color:var(--ink)}
+html{scroll-padding-top:90px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.ps{background:#0f2a1e;color:#d6e3da;font:600 13px/1 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}.ps .wrap{display:flex;align-items:center;gap:4px;min-height:38px;overflow-x:auto;max-width:1160px;margin:0 auto;padding:0 20px}.ps a{color:#d6e3da;text-decoration:none;padding:7px 12px;border-radius:7px;white-space:nowrap}.ps a:hover{background:rgba(255,255,255,.1)}.ps a.home{color:#fff;font-weight:800;letter-spacing:.06em;margin-right:6px}.ps a[aria-current="page"]{background:#e9a91c;color:#17261f}</style>
+<div class="ps"><nav class="wrap" aria-label="Các chuyên mục La Lay số"><a class="home" href="../../">LA LAY SỐ</a><a href="../../binh-dan-hoc-ai/" aria-current="page">Bình dân học AI</a><a href="../../dich-vu-cong/">Dịch vụ công</a><a href="../../ban-do/">Bản đồ số</a><a href="../../bao-cao/">Báo cáo</a><a href="../../tthc/">Thủ tục</a><a href="../../quan-ly-cong-viec/">Công việc</a></nav></div>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-img{display:block;width:72px;height:54px;object-fit:cover;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.logo b{font-family:var(--display);font-size:19px;line-height:1.1}.logo small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+nav.menu{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.menu a{white-space:nowrap;padding:8px 9px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+nav.menu a:hover{background:var(--soft)}nav.menu a[aria-current="page"]{color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+.hot{background:var(--warn);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+@media (max-width:1180px){nav.menu{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.hot{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../#trang-chu" aria-label="Trang chủ Bình dân học AI xã La Lay">
+    <img class="logo-img" src="../../anh/logo.jpg" width="72" height="54" alt="Logo xã La Lay">
+    <span><b>Bình dân học AI</b><small>Xã La Lay · tỉnh Quảng Trị</small></span>
+  </a>
+  <nav class="menu" aria-label="Menu chính">
+    <a href="../#trang-chu">Trang chủ</a><a href="../#bai-hoc">Bình dân học AI</a><a href="../#an-toan">An toàn số</a><a href="../#hoi-dap">Hỏi đáp</a><a href="../#lien-he">Liên hệ</a><a href="./" aria-current="page">Bộ kỹ năng số</a>
+  </nav>
+  <span class="hot" title="Cập nhật số điện thoại chính thức">Hỗ trợ: [số điện thoại]</span>
+</div></header>
+
+<style>
+.top h1,.top a{line-height:1.25}.logo span{line-height:1.5}.logo b{display:inline-block}.ps a,nav.menu a{flex:none}
+.sub{border-bottom:1px solid var(--line);font-size:15px}.sub .w{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;min-height:46px}.sub a{font-weight:600;padding:8px 0}.sub span{margin-left:auto;color:var(--mut)}
+</style>
+<div class="sub"><div class="w"><a href="#trang-chu">Mục lục giáo trình</a><span id="prog"></span></div></div>
+<main id="app"><p class="w" style="padding-block:40px">Đang mở giáo trình…</p></main>
+<style>
+.hero{background:#dcebe0 url(../../anh/hero.jpg) center 60%/cover;color:#17261f}
+.hero .w{padding-block:44px 92px}.hero div div{max-width:620px;background:rgba(255,255,255,.9);border-radius:12px;padding:24px 28px}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 10px;color:#1d5a40}.hero p{margin:0 0 18px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px;border-bottom:1px solid var(--line)}
+.how b{display:block;font-family:Lexend,sans-serif}.how p{margin:2px 0 0;font-size:15.5px;color:var(--mut)}
+.find{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px;margin:4px 0 18px}
+.ch{display:grid;grid-template-columns:250px 1fr;gap:28px;padding-block:26px;border-top:1px solid var(--line)}
+.ch h3{margin:0 0 6px;font-size:21px}.ch p{margin:0;color:var(--mut);font-size:15.5px}.ch small{color:var(--red);font-weight:600;font-size:15px}
+.ls{list-style:none;margin:0;padding:0}.ls a{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-radius:7px;text-decoration:none;color:inherit}
+.ls a:hover{background:var(--pan)}.ls i{font-style:normal;color:var(--mut);flex:0 0 40px;font-variant-numeric:tabular-nums}
+.ls em{flex:none;margin-left:auto;font-style:normal;font-size:14.5px;white-space:nowrap;color:var(--mut)}.ls em.d{color:var(--ok);font-weight:600}
+.ls .t{font-weight:600;color:var(--acc)}
+@media(max-width:820px){.how{grid-template-columns:1fr 1fr}.ch{grid-template-columns:1fr;gap:10px}.hero div div{padding:20px}}
+/* bài học */
+.les{display:grid;grid-template-columns:270px minmax(0,740px);gap:48px;padding-block:30px 70px}
+.side{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 116px);overflow:auto;font-size:15.5px}.side h2{font-size:17px;margin:0 0 8px}
+.side .ls a{padding:8px;gap:8px}.side .ls i{flex-basis:32px}.side .ls em{font-size:13.5px}.side .on{background:var(--pan);font-weight:600}
+.body h1{font-size:clamp(27px,4.4vw,36px);margin:4px 0 14px}.body h2{font-size:23px;margin:34px 0 8px}.kick{color:var(--red);font-weight:600;margin:0}
+.goal{background:var(--pan);border-radius:10px;padding:16px 20px}.goal ul{margin:4px 0 0;padding-left:20px}
+.body table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}.body th{text-align:left;background:var(--navy);color:#fff}.body th,.body td{padding:9px 11px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.pr{background:var(--pan);border-radius:10px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:flex-start}.pr p{margin:0;flex:1}.pr button{flex:none;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:4px 12px;font-size:14.5px}
+.do{border:2px solid var(--gold);border-radius:10px;padding:4px 20px 14px;margin-top:34px}.do h2{margin-top:14px}
+.src{font-size:15px;color:var(--mut);margin-top:22px}
+/* kiểm tra */
+.quiz{margin-top:44px;border-top:4px solid var(--navy);padding-top:8px}
+.q{border:0;margin:0;padding:20px 0;border-bottom:1px solid var(--line)}.q legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:8px}.q legend+*{clear:both}
+.o{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer}.o:hover{background:var(--pan)}
+.o input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--navy)}.o.r{background:var(--okb);border-color:var(--ok)}.o.x{background:var(--nob);border-color:var(--red)}
+.m small{grid-column:2;font-size:15px;color:var(--mut)}.m small:empty{display:none}.m{display:grid;grid-template-columns:2fr 3fr;gap:12px;align-items:center;margin-top:8px}.m select{width:100%;min-height:46px;padding:8px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px}
+.ex{margin:10px 0 0;font-size:16px}.ex b.g{color:var(--ok)}.ex b.b{color:var(--red)}.miss legend{color:var(--red)}
+.res{background:var(--pan);border-radius:10px;padding:18px 20px;margin-top:20px}.res strong{font:700 34px Lexend,sans-serif}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+@media(max-width:940px){.les{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;order:2;border-top:1px solid var(--line);padding-top:20px}}
+@media(max-width:560px){.how{grid-template-columns:1fr;gap:12px}.m{grid-template-columns:1fr;gap:4px}.m small{grid-column:1}.pr{display:block}.pr button{margin-top:10px}.body th,.body td{padding:8px 7px;font-size:15px}}
+@media print{.top,.side,.act,.pr button{display:none}.les{display:block}}
+</style>
+<style>
+footer{background:#0f2a1e;color:#d6e3da;padding:36px 0 26px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}footer p,footer li{font-size:14px;margin:4px 0}footer a{color:var(--accent)}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:13px;opacity:.75}
+</style>
+<footer><div class="wrap">
+  <div><h3>Bình dân học AI xã La Lay</h3><p>Chuyên mục tuyên truyền, hướng dẫn cán bộ và người dân xã La Lay tiếp cận, sử dụng trí tuệ nhân tạo (AI) an toàn, đúng cách, hưởng ứng phong trào “Bình dân học vụ số”.</p></div>
+  <div><h3>Đơn vị thực hiện</h3><p>Ủy ban nhân dân xã La Lay</p><p>Phòng Văn hóa – Xã hội</p><p>Địa chỉ: Thôn A Rong, xã La Lay, tỉnh Quảng Trị</p></div>
+  <div><h3>Chuyên mục</h3><ul style="padding-left:18px;margin:0"><li><a href="../#bai-hoc">Bình dân học AI</a></li><li><a href="../#an-toan">An toàn số</a></li><li><a href="../#hoi-dap">Hỏi đáp</a></li><li><a href="../#lien-he">Liên hệ, hỗ trợ</a></li><li><a href="./">Bộ kỹ năng số</a></li></ul></div>
+  <p class="copy">Giáo trình biên soạn từ 109 bài học AI và 12 bài An toàn số trên La Lay số. Giá, hạn mức, tính năng của các công cụ nêu theo thời điểm đăng bài gốc và có thể đã thay đổi. Điểm số chỉ lưu trên máy của người học.</p>
+  <p class="copy" style="border:0;padding:0">Bản mẫu thử nghiệm, chờ lãnh đạo UBND xã cho ý kiến trước khi đưa vào sử dụng.</p>
+</div></footer>
+<script>
+{
+const KEY='lalay-giao-trinh-v1',PASS=70,ROOT='../#';
+let D=[],S={};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const best=k=>S[k]&&S[k].best;
+// văn bản đơn giản -> HTML
+const md=t=>{const L=t.split('\n');let h='',i=0;
+  const run=(re)=>{const a=[];while(i<L.length&&re.test(L[i]))a.push(L[i++]);return a};
+  while(i<L.length){const l=L[i];
+    if(l[0]=='|'){const r=run(/^\|/).map(x=>x.slice(1).split('|').map(c=>inl(c.trim())));
+      h+='<div class="scroll"><table><thead><tr>'+r[0].map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+r.slice(1).map(x=>'<tr>'+x.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>'}
+    else if(/^- /.test(l))h+='<ul>'+run(/^- /).map(x=>`<li>${inl(x.slice(2))}</li>`).join('')+'</ul>';
+    else if(/^\d+\. /.test(l))h+=`<ol start="${parseInt(l)}">`+run(/^\d+\. /).map(x=>`<li>${inl(x.replace(/^\d+\. /,''))}</li>`).join('')+'</ol>';
+    else if(l[0]=='>'){h+=`<div class="pr"><p>${inl(l.slice(2))}</p><button data-copy>Sao chép</button></div>`;i++}
+    else{h+=`<p>${inl(l)}</p>`;i++}}
+  return h};
+// xáo trộn có hạt giống để giữ nguyên thứ tự khi mở lại
+const shuf=(a,seed)=>{a=[...a];let s=seed;for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=Math.floor(s/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const right=(q,a)=>q.t=='mc'?a===0:q.t=='match'?!!a&&q.p.every((p,i)=>a[i]===p[1]):a===q.a;
+const full=(q,a)=>q.t=='match'?!!a&&q.p.every((p,i)=>a[i]):a!==undefined;
+const quiz=(k,Q,title)=>{const st=S[k]=S[k]||{};st.seed=st.seed||1+Math.floor(Math.random()*1e6);st.a=st.a||{};const dn=st.done;let ok=0;
+  const h=Q.map((q,n)=>{const a=st.a[n],r=right(q,a);if(r)ok++;let b='';
+    if(q.t=='match'){const op=shuf(q.p.map(p=>p[1]),st.seed+n);b=q.p.map((p,i)=>`<label class="m"><span>${esc(p[0])}</span><select data-n="${n}" data-i="${i}" ${dn?'disabled':''}><option value="">Chọn ý phù hợp</option>${op.map(o=>`<option ${a&&a[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select><small>${a&&a[i]&&a[i].length>40?esc(a[i]):''}</small></label>${dn&&!(a&&a[i]===p[1])?`<p class="ex">Đáp án: ${esc(p[1])}</p>`:''}`).join('')}
+    else{const op=q.t=='mc'?shuf(q.o.map((o,i)=>[o,i]),st.seed+n):q.t=='yn'?[['Có',true],['Không',false]]:[['Đúng',true],['Sai',false]];
+      const good=q.t=='mc'?0:q.a;b=op.map(([o,v])=>`<label class="o ${dn?(v===good?'r':v===a?'x':''):''}"><input type="radio" name="${k}-${n}" data-n="${n}" value="${v}" ${v===a?'checked':''} ${dn?'disabled':''}><span>${esc(o)}</span></label>`).join('')}
+    return `<fieldset class="q" id="q${n}"><legend>Câu ${n+1}. ${esc(q.q)}</legend><div>${b}</div>${dn?`<p class="ex"><b class="${r?'g':'b'}">${r?'Đúng.':'Chưa đúng.'}</b> ${esc(q.e.replace(/^(Đúng|Sai)\.\s*/,''))}</p>`:''}</fieldset>`}).join('');
+  const pc=Math.round(ok/Q.length*100);
+  return `<section class="quiz" id="kiem-tra"><h2>${title}</h2><p>${Q.length} câu, đạt khi đúng từ ${PASS}%. Làm lại bao nhiêu lần cũng được.</p>${dn?`<div class="res" id="res" tabindex="-1"><strong>${ok}/${Q.length}</strong><br>${ok==Q.length?'Đúng tất cả. Bạn đã nắm chắc nội dung này.':pc>=PASS?'Đạt. Xem lại phần giải thích ở các câu chưa đúng rồi học tiếp.':'Chưa đạt. Đọc lại nội dung liên quan đến các câu sai rồi làm lại.'}</div>`:''}${h}
+  <p id="note" role="status"></p><div class="act">${dn?`<button class="btn" data-again="${k}">Làm lại</button>`:`<button class="btn" data-send="${k}">Nộp bài</button>`}</div></section>`};
+const mark=k=>{const b=best(k);return b===undefined?'':`<em class="${b>=PASS?'d':''}">${b>=PASS?'Đạt':'Đã làm'} ${b}%</em>`};
+const item=(c,l,i,on)=>`<li><a href="#b${c.n}-${i+1}" class="${on?'on':''}" ${on?'aria-current="page"':''}><i>${c.n}.${i+1}</i><span>${esc(l.t)}</span>${mark('b'+c.n+'-'+(i+1))}</a></li>`;
+const test=(c,on)=>`<li><a class="t ${on?'on':''}" href="#k${c.n}"><i></i><span>Bài kiểm tra chương ${c.n}</span>${mark('k'+c.n)}</a></li>`;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const list=f=>{const w=plain(f||'');return D.map(c=>{const hit=c.L.map((l,i)=>[l,i]).filter(([l])=>!w||plain(c.t+' '+l.t+' '+l.s.map(x=>x[0]+' '+x[1]).join(' ')).includes(w));
+  return hit.length?`<section class="ch"><div><small>Chương ${c.n}</small><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div><ul class="ls">${hit.map(([l,i])=>item(c,l,i)).join('')}${w?'':test(c)}</ul></section>`:''}).join('')||'<p>Không có bài nào chứa từ này. Thử một từ ngắn hơn.</p>'};
+const keys=()=>D.flatMap(c=>[...c.L.map((l,i)=>`b${c.n}-${i+1}`),'k'+c.n]);
+const home=()=>{const K=keys(),nx=K.find(k=>!(best(k)>=PASS))||K[0],any=K.some(k=>best(k)!==undefined),nb=D.reduce((s,c)=>s+c.L.length,0);
+  app.innerHTML=`<section class="hero"><div class="w"><div><p class="kick">Bộ kỹ năng số</p><h1>Giáo trình Bình dân học AI</h1><p>${D.length} chương, ${nb} bài cho cán bộ và người dân xã La Lay, từ câu hỏi đầu tiên với AI đến tự bảo vệ mình trên mạng.</p><a class="btn" href="#${nx}">${any?'Học tiếp':'Bắt đầu Bài 1.1'}</a></div></div></section>
+  <div class="w"><section class="how"><div><b>Đọc bài</b><p>Mỗi bài có mục tiêu, nội dung ngắn và câu lệnh mẫu.</p></div><div><b>Làm thử</b><p>Phần thực hành gắn với việc ở nhà, ở thôn, ở cơ quan.</p></div><div><b>Kiểm tra bài</b><p>Tự chấm, có giải thích từng câu.</p></div><div><b>Kiểm tra chương</b><p>Mười câu, có tình huống vận dụng.</p></div></section>
+  <h2>Các chương</h2><label for="find">Tìm bài theo từ khóa</label><input class="find" id="find" type="search" placeholder="Ví dụ: Excel, lừa đảo, làm nhạc"><div id="list">${list()}</div></div>`;
+  document.getElementById('find').addEventListener('input',e=>{document.getElementById('list').innerHTML=list(e.target.value.trim())})};
+const nav=k=>{const K=keys(),i=K.indexOf(k),nm=x=>x[0]=='k'?'Kiểm tra chương '+x.slice(1):'Bài '+x.slice(1).replace('-','.');return `<div class="act">${i>0?`<a class="btn l" href="#${K[i-1]}">Trước: ${nm(K[i-1])}</a>`:''}${i<K.length-1?`<a class="btn" href="#${K[i+1]}">Tiếp: ${nm(K[i+1])}</a>`:'<a class="btn" href="#trang-chu">Về mục lục</a>'}</div>`};
+const side=(c,k)=>`<nav class="side" aria-label="Các bài trong chương"><h2>Chương ${c.n}. ${esc(c.t)}</h2><ul class="ls">${c.L.map((l,i)=>item(c,l,i,k=='b'+c.n+'-'+(i+1))).join('')}${test(c,k=='k'+c.n)}</ul></nav>`;
+const find=k=>{let m;if(m=/^b(\d+)-(\d+)$/.exec(k)){const c=D[m[1]-1],l=c&&c.L[m[2]-1];return l&&{c,l,i:+m[2],q:l.q}}if(m=/^k(\d+)$/.exec(k)){const c=D[m[1]-1];return c&&{c,q:c.k}}};
+const page=k=>{const f=find(k);if(!f)return home();const{c,l,i}=f;let b;
+  if(l){const src=l.at?`<a href="${ROOT}at-${l.at}">An toàn số, bài ${l.at}</a>`:l.src.map(s=>`<a href="${ROOT}bai-${s[0]}">Bài ${s[0]}. ${esc(s[1])}</a>`).join('; ');
+    b=`<p class="kick">Chương ${c.n}, bài ${c.n}.${i}</p><h1>${esc(l.t)}</h1><div class="goal"><b>Học xong bài này, bạn có thể</b><ul>${l.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${l.s.map(x=>`<h2>${esc(x[0])}</h2>${md(x[1])}`).join('')}<div class="do"><h2>Thực hành</h2>${md(l.do)}</div><p class="src">Biên soạn từ: ${src}</p>${quiz(k,l.q,'Kiểm tra bài '+c.n+'.'+i)}`}
+  else b=`<p class="kick">Chương ${c.n}</p><h1>Kiểm tra chương: ${esc(c.t)}</h1><p>Các câu đầu là tình huống vận dụng. Nên học hết các bài trong chương trước khi làm.</p>${quiz(k,c.k,'Đề kiểm tra chương '+c.n)}`;
+  app.innerHTML=`<div class="w les">${side(c,k)}<article class="body">${b}${nav(k)}</article></div>`};
+const cur=()=>location.hash.slice(1);
+const prog=()=>{const K=keys();document.getElementById('prog').textContent=`Đã đạt ${K.filter(k=>best(k)>=PASS).length}/${K.length} bài kiểm tra`};
+const go=()=>{page(cur());prog();scrollTo(0,0)};
+app.addEventListener('change',e=>{const t=e.target,n=t.dataset.n;if(n===undefined)return;const st=S[cur()];if(t.dataset.i!==undefined){st.a[n]=st.a[n]||{};st.a[n][t.dataset.i]=t.value;t.nextElementSibling.textContent=t.value.length>40?t.value:''}else st.a[n]=t.value=='true'?true:t.value=='false'?false:+t.value;t.closest('.q').classList.remove('miss');save()});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('copy' in b.dataset){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Đã sao chép'},()=>{b.textContent='Hãy bôi đen để chép'});return}
+  const k=b.dataset.send||b.dataset.again;if(!k)return;const st=S[k],Q=find(k).q;
+  if(b.dataset.send){const ms=Q.map((q,n)=>full(q,st.a[n])?-1:n).filter(n=>n>=0);
+    if(ms.length){ms.forEach(n=>document.getElementById('q'+n).classList.add('miss'));document.getElementById('note').textContent=`Còn ${ms.length} câu chưa trả lời: ${ms.map(n=>n+1).join(', ')}.`;document.getElementById('q'+ms[0]).scrollIntoView({block:'center'});return}
+    const p=Math.round(Q.filter((q,n)=>right(q,st.a[n])).length/Q.length*100);st.done=1;st.best=Math.max(st.best||0,p)}
+  else{st.done=0;st.a={};st.seed=0}
+  save();page(k);prog();document.getElementById(b.dataset.send?'res':'kiem-tra').scrollIntoView({block:'start'})});
+addEventListener('hashchange',go);
+const start=()=>{try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  fetch('giao-trinh.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;go()}).catch(()=>{app.innerHTML='<p class="w" style="padding-block:40px">Chưa tải được nội dung giáo trình. Kiểm tra kết nối mạng rồi mở lại trang.</p>'})};
+start();
+{const m=document.querySelector('nav.menu'),a=m.querySelector('[aria-current]');m.scrollLeft=a.offsetLeft+a.offsetWidth}
+}
+</script></body></html>
